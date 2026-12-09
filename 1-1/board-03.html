@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 작용 반작용과 운동량 보존 (물리학 Ⅰ-1 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #h03-quiz .opt, #h03-check .opt { font-size: 27px; padding: 14px 22px; }
+  .pairs { width: 100%; border-collapse: separate; border-spacing: 0 10px; font-size: 26px; }
+  .pairs th { text-align: left; font-size: 22px; color: var(--mute); padding: 0 16px; }
+  .pairs td { background: #fff; padding: 12px 16px; line-height: 1.4; }
+  .pairs td:first-child { border-radius: 14px 0 0 14px; font-weight: 800; width: 230px; }
+  .pairs td:last-child { border-radius: 0 14px 14px 0; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="h03-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="기체를 아래로 내뿜으며 위로 올라가는 로켓">
+      <g transform="translate(800 40)">
+        <path d="M0 0 C40 40 50 120 50 200 L50 330 L-50 330 L-50 200 C-50 120 -40 40 0 0 Z" fill="#e9ecef"/>
+        <path d="M-50 260 L-100 340 L-50 330 Z M50 260 L100 340 L50 330 Z" fill="#e03131"/>
+        <circle cx="0" cy="130" r="22" fill="#74c0fc"/>
+        <path d="M-40 335 Q0 470 40 335 Z" fill="#ffa94d"/>
+        <path d="M-22 335 Q0 420 22 335 Z" fill="#ffe066"/>
+      </g>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 로켓의 모양과 크기는 실제와 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">물리학 · Ⅰ 힘과 에너지 · Ⅰ-1 힘과 운동 · 03</p>
+    <h1>작용 반작용과 운동량 보존</h1>
+    <p class="sub" data-step="1">밀 것이 없는 우주에서 로켓은 무엇을 밀고 나아갈까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 두 물체가 서로 주고받는 힘, 그리고 충돌과 발사에서 보존되는 양을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">우주에는 밀 공기도 땅도 없습니다. 로켓은 무엇을 밀까요? 끝에 답하겠다고 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="h03-hook" data-title="첫 추리 — 트럭과 승용차" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>큰 트럭과 작은 승용차가 부딪쳤다</h2>
+  <div class="cols">
+    <div class="card">
+      <p>짐을 실은 트럭(질량이 승용차의 몇 배)과 승용차가 정면으로 부딪쳤다.</p>
+      <p class="mt">승용차는 크게 튕겨 나가고 트럭은 조금 느려졌다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>부딪치는 순간, 트럭이 승용차에 준 힘과 승용차가 트럭에 준 힘 가운데 <b>어느 쪽이 클까?</b></p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 끝에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>트럭과 승용차가 부딪치는 장면을 떠올리게 합니다.</p>
+    <p data-at="1">첫 추리는 답을 주지 않습니다. 어느 쪽 힘이 큰지와 까닭을 한 문장으로 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="h03-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>주고받는 힘, 보존되는 양</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">작용 반작용</li>
+        <li data-k="②">운동량과 충격량</li>
+        <li data-k="③">운동량 보존과 발사체</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 덩어리로 갑니다. 작용 반작용, 운동량과 충격량, 운동량 보존입니다.</p>
+  </aside>
+</section>
+
+<!-- 4 작용 반작용 -->
+<section class="slide" id="h03-ar" data-title="작용 반작용 법칙" data-part="① 작용 반작용">
+  <p class="kicker">① 작용 반작용 · 스케이트를 탄 두 사람</p>
+  <h2>민 사람도 밀려난다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 280" aria-label="스케이트를 탄 두 사람이 서로 미는 힘의 화살표">
+      <defs>
+        <marker id="h03a-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+        <marker id="h03a-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+      </defs>
+      <line x1="60" y1="240" x2="1340" y2="240" stroke="#a5d8ff" stroke-width="6"/>
+      <circle cx="600" cy="90" r="30" fill="#74c0fc"/><rect x="572" y="120" width="56" height="110" rx="14" fill="#74c0fc"/>
+      <circle cx="800" cy="100" r="26" fill="#ffa8a8"/><rect x="776" y="126" width="48" height="104" rx="14" fill="#ffa8a8"/>
+      <line x1="628" y1="150" x2="776" y2="150" stroke="#495057" stroke-width="6"/>
+      <text x="600" y="270" font-size="22" font-weight="800" fill="#1c3a5e" text-anchor="middle">A</text>
+      <text x="800" y="270" font-size="22" font-weight="800" fill="#1c3a5e" text-anchor="middle">B</text>
+      <g data-step="1"><line x1="830" y1="180" x2="1100" y2="180" stroke="#e03131" stroke-width="8" marker-end="url(#h03a-ar)"/><text x="965" y="165" font-size="24" font-weight="800" fill="#e03131" text-anchor="middle">A가 B를 미는 힘</text></g>
+      <g data-step="2"><line x1="570" y1="180" x2="300" y2="180" stroke="#1971c2" stroke-width="8" marker-end="url(#h03a-ab)"/><text x="435" y="165" font-size="24" font-weight="800" fill="#1971c2" text-anchor="middle">B가 A를 미는 힘</text></g>
+    </svg>
+  </div>
+  <div class="cols">
+    <div class="card" data-step="3"><p>두 힘은 크기가 같고 방향이 반대 = <b class="blank" data-n="1" data-step="3">작용 반작용 법칙</b></p></div>
+    <div class="card" data-step="4"><p>두 힘은 서로 <b class="blank" data-n="2" data-step="4">다른</b> 물체에 작용한다 (A가 받는 힘, B가 받는 힘)</p></div>
+  </div>
+  <aside class="script">
+    <p>얼음 위의 A가 B를 밉니다.</p>
+    <p data-at="1">A가 B를 미는 힘, 오른쪽.</p>
+    <p data-at="2">그런데 A도 왼쪽으로 밀려납니다. B가 A를 미는 힘이 있기 때문이에요.</p>
+    <p data-at="3">빈칸 1번, 작용 반작용 법칙. 두 힘은 크기가 같고 방향이 반대입니다.</p>
+    <p data-at="4">빈칸 2번, 다른. 하나는 B가, 하나는 A가 받습니다. 이것이 오늘의 열쇠입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 상쇄? -->
+<section class="slide soft" id="h03-cancel" data-title="작용 반작용은 상쇄될까" data-part="① 작용 반작용">
+  <p class="kicker">① 작용 반작용 · 책상 위의 책</p>
+  <h2>힘의 평형과 작용 반작용은 다르다</h2>
+  <table class="pairs">
+    <tr><th>짝</th><th>두 힘</th><th>힘을 받는 물체</th></tr>
+    <tr data-step="1"><td>힘의 평형</td><td>지구가 책을 당기는 힘(중력) ↔ 책상이 책을 떠받치는 힘</td><td>둘 다 <b>책</b> → 더하면 0</td></tr>
+    <tr data-step="2"><td>작용 반작용</td><td>책이 책상을 누르는 힘 ↔ 책상이 책을 떠받치는 힘</td><td><b>책상</b>과 <b>책</b> → 각각 따로</td></tr>
+  </table>
+  <p class="big center mt" data-step="3">작용과 반작용은 서로 다른 물체에 작용하므로 더해서 <b class="blank" data-n="3" data-step="3">상쇄되지</b> 않는다</p>
+  <aside class="script">
+    <p>책상 위의 책에도 힘의 짝이 두 종류 있습니다.</p>
+    <p data-at="1">중력과 책상이 떠받치는 힘은 둘 다 책이 받는 힘이라 더하면 0, 힘의 평형입니다.</p>
+    <p data-at="2">책이 책상을 누르는 힘과 책상이 책을 떠받치는 힘은 작용 반작용입니다. 받는 물체가 서로 달라요.</p>
+    <p data-at="3">빈칸 3번, 상쇄되지 않는다. 작용과 반작용이 한 물체에서 서로 지워진다는 생각은 흔한 오해입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 트럭과 승용차 -->
+<section class="slide" id="h03-truck" data-title="첫 추리의 답" data-part="① 작용 반작용">
+  <p class="kicker">① 작용 반작용 · 첫 추리의 답</p>
+  <h2>힘은 같지만, 속도 변화는 다르다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>부딪치는 순간의 힘</h3><p>트럭이 승용차에 준 힘과 승용차가 트럭에 준 힘의 크기는 <b class="blank" data-n="4" data-step="1">같다</b>.</p></div>
+    <div class="card" data-step="2"><h3>속도 변화(가속도)</h3><p>a = F / m → 같은 힘이면 질량이 작은 <b>승용차</b>의 가속도가 훨씬 크다.</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">‘무거운 쪽이 더 세게 민다’는 오해 — 다른 것은 힘이 아니라 질량</p>
+  <aside class="script">
+    <p>첫 추리를 확인합니다.</p>
+    <p data-at="1">빈칸 4번, 같다. 작용 반작용이니까요.</p>
+    <p data-at="2">승용차가 크게 튕겨 나간 까닭은 힘이 커서가 아니라 질량이 작아서입니다. 지난 시간의 a = F/m이 여기서 쓰입니다.</p>
+    <p data-at="3">그래서 작은 차일수록 탑승자를 보호하는 장치가 더 중요합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 운동량 -->
+<section class="slide soft" id="h03-p" data-title="운동량" data-part="② 운동량과 충격량">
+  <p class="kicker">② 운동량과 충격량 · 멈추기 어려운 정도</p>
+  <h2>질량과 속도를 함께 보는 양</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p class="big"><b class="blank" data-n="5" data-step="1">운동량</b> p = mv</p>
+      <p class="mt">단위 kg·m/s · 속도처럼 <b>방향</b>이 있는 양</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>야구공 0.15 kg × 40 m/s = 6 kg·m/s</p>
+      <p class="mt">자동차 1000 kg × 20 m/s = 20000 kg·m/s</p>
+      <p class="mt">→ 운동량이 클수록 멈추게 하기 어렵다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>빠른 야구공과 천천히 가는 자동차, 어느 쪽이 멈추기 어려울까요?</p>
+    <p data-at="1">빈칸 5번, 운동량. 질량과 속도의 곱이고 방향이 있습니다. 오른쪽으로 가면 +, 왼쪽이면 −로 씁니다.</p>
+    <p data-at="2">계산해 보면 자동차의 운동량이 훨씬 큽니다.</p>
+  </aside>
+</section>
+
+<!-- 8 충격량 -->
+<section class="slide" id="h03-imp" data-title="충격량" data-part="② 운동량과 충격량">
+  <p class="kicker">② 운동량과 충격량 · 힘 × 시간</p>
+  <h2>운동량을 바꾸는 것</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="힘-시간 그래프와 그 아래 넓이가 충격량임을 나타낸 그림">
+        <line x1="80" y1="340" x2="720" y2="340" stroke="#1c3a5e" stroke-width="3"/>
+        <line x1="80" y1="340" x2="80" y2="30" stroke="#1c3a5e" stroke-width="3"/>
+        <text x="400" y="380" font-size="20" fill="#1c3a5e" text-anchor="middle">시간</text>
+        <text x="90" y="24" font-size="20" fill="#1c3a5e">힘</text>
+        <path d="M200 340 C260 340 280 80 360 80 C440 80 460 340 520 340 Z" fill="#ffd8a8" stroke="#e8590c" stroke-width="4"/>
+        <g data-step="1"><text x="360" y="230" font-size="26" font-weight="900" fill="#a63c00" text-anchor="middle">넓이 = 충격량</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">물체가 받은 힘 × 힘을 받은 시간 = <b class="blank" data-n="6" data-step="1">충격량</b> (FΔt)</p>
+      <p class="mt big" data-step="2">충격량 = 운동량의 변화량</p>
+      <p class="mt" data-step="2">FΔt = Δp = m(v − v₀)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>공을 칠 때 배트가 주는 힘은 짧은 시간 동안 커졌다가 작아집니다. 힘-시간 그래프입니다.</p>
+    <p data-at="1">빈칸 6번, 충격량. 힘과 시간의 곱, 그래프로는 아래 넓이입니다.</p>
+    <p data-at="2">충격량은 운동량의 변화량과 같습니다. F = ma에 a = Δv/Δt를 넣으면 나옵니다. 칠판에 함께 유도해 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 9 에어백 -->
+<section class="slide soft" id="h03-bag" data-title="에어백의 원리" data-part="② 운동량과 충격량">
+  <p class="kicker">② 운동량과 충격량 · 에어백</p>
+  <h2>같은 운동량 변화, 시간을 늘리면 힘이 줄어든다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="넓이가 같은 두 힘-시간 그래프: 에어백이 없으면 짧고 높고, 있으면 길고 낮다">
+        <line x1="80" y1="340" x2="720" y2="340" stroke="#1c3a5e" stroke-width="3"/>
+        <line x1="80" y1="340" x2="80" y2="30" stroke="#1c3a5e" stroke-width="3"/>
+        <text x="400" y="380" font-size="20" fill="#1c3a5e" text-anchor="middle">시간</text>
+        <text x="90" y="24" font-size="20" fill="#1c3a5e">힘</text>
+        <rect x="120" y="60" width="40" height="280" fill="#ff8787"/>
+        <text x="170" y="80" font-size="20" font-weight="800" fill="#c92a2a">에어백 없음</text>
+        <g data-step="1"><rect x="240" y="312" width="400" height="28" fill="#74c0fc"/><text x="440" y="300" font-size="20" font-weight="800" fill="#1864ab" text-anchor="middle">에어백 있음 (시간 10배)</text></g>
+        <text x="710" y="24" font-size="17" fill="#5c677d" text-anchor="end">두 사각형의 넓이(충격량)는 같다</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>멈출 때의 운동량 변화(충격량)는 같다.</p>
+      <p class="mt" data-step="1">에어백이 부딪치는 <b class="blank" data-n="7" data-step="1">시간</b>을 늘린다</p>
+      <p class="mt" data-step="2">시간이 10배 → 받는 평균 힘은 <b class="blank" data-n="8" data-step="2">1/10</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>달리던 사람이 멈출 때 운동량 변화는 에어백이 있든 없든 같습니다. 그래서 두 그래프의 넓이는 같아요.</p>
+    <p data-at="1">에어백은 빈칸 7번, 충돌 시간을 늘립니다. 그래프가 낮고 길어집니다.</p>
+    <p data-at="2">FΔt가 일정하니 시간이 10배면 평균 힘은 빈칸 8번, 10분의 1입니다. 낙법, 푹신한 매트, 번지 점프 줄도 같은 원리예요.</p>
+  </aside>
+</section>
+
+<!-- 10 충돌 -->
+<section class="slide" id="h03-col" data-title="두 수레의 충돌" data-part="③ 운동량 보존">
+  <p class="kicker">③ 운동량 보존 · 붙어 버리는 충돌</p>
+  <h2>충돌 전과 후, 운동량의 합은?</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="2 kg 수레가 3 m/s로 정지한 1 kg 수레에 부딪혀 함께 2 m/s로 움직이는 그림">
+      <defs><marker id="h03c-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker></defs>
+      <text x="40" y="60" font-size="24" font-weight="900" fill="#1c3a5e">충돌 전</text>
+      <line x1="40" y1="140" x2="1360" y2="140" stroke="#adb5bd" stroke-width="3"/>
+      <rect x="200" y="80" width="140" height="60" rx="10" fill="#4dabf7"/><text x="270" y="118" font-size="22" font-weight="800" fill="#fff" text-anchor="middle">2 kg</text>
+      <line x1="350" y1="70" x2="530" y2="70" stroke="#e8590c" stroke-width="7" marker-end="url(#h03c-a)"/><text x="440" y="56" font-size="22" font-weight="800" fill="#e8590c" text-anchor="middle">3 m/s</text>
+      <rect x="760" y="90" width="100" height="50" rx="10" fill="#ff8787"/><text x="810" y="122" font-size="22" font-weight="800" fill="#fff" text-anchor="middle">1 kg</text>
+      <text x="810" y="72" font-size="20" fill="#5c677d" text-anchor="middle">정지</text>
+      <g data-step="2">
+        <text x="40" y="210" font-size="24" font-weight="900" fill="#1c3a5e">충돌 후</text>
+        <line x1="40" y1="290" x2="1360" y2="290" stroke="#adb5bd" stroke-width="3"/>
+        <rect x="700" y="230" width="140" height="60" rx="10" fill="#4dabf7"/><rect x="840" y="240" width="100" height="50" rx="10" fill="#ff8787"/>
+        <line x1="950" y1="222" x2="1080" y2="222" stroke="#e8590c" stroke-width="7" marker-end="url(#h03c-a)"/><text x="1015" y="208" font-size="22" font-weight="800" fill="#e8590c" text-anchor="middle">v = ?</text>
+      </g>
+    </svg>
+  </div>
+  <div class="cols">
+    <div class="card" data-step="1"><p>충돌 전 운동량의 합 = 2 × 3 + 1 × 0 = <b class="blank" data-n="9" data-step="1">6</b> kg·m/s</p></div>
+    <div class="card" data-step="3"><p>충돌 후 (2 + 1) × v = 6 → v = <b class="blank" data-n="10" data-step="3">2</b> m/s</p></div>
+  </div>
+  <aside class="script">
+    <p>2 kg 수레가 3 m/s로 달려와 멈춰 있는 1 kg 수레와 부딪혀 붙어 버립니다.</p>
+    <p data-at="1">충돌 전 운동량의 합은 빈칸 9번, 6 kg·m/s입니다.</p>
+    <p data-at="2">붙어서 함께 움직입니다. 속도는 얼마일까요?</p>
+    <p data-at="3">운동량의 합이 그대로 6이라면 3 kg × v = 6, 빈칸 10번, 2 m/s입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 보존 법칙 -->
+<section class="slide soft" id="h03-cons" data-title="운동량 보존 법칙" data-part="③ 운동량 보존">
+  <p class="kicker">③ 운동량 보존 · 왜 보존될까</p>
+  <h2>작용 반작용이 운동량 보존을 만든다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>충돌하는 동안</h3><p>두 수레는 같은 시간 동안 크기가 같고 방향이 반대인 힘(작용 반작용)을 주고받는다.</p></div>
+    <div class="card" data-step="2"><h3>그래서</h3><p>받은 충격량도 크기가 같고 방향이 반대 → 한쪽이 얻은 운동량 = 다른 쪽이 잃은 운동량</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">외력이 없으면 충돌 전후 운동량의 합은 일정 = <b class="blank" data-n="11" data-step="3">운동량 보존 법칙</b></p>
+  <aside class="script">
+    <p>왜 6이 그대로일까요?</p>
+    <p data-at="1">부딪치는 동안 두 수레는 작용 반작용 힘을 주고받습니다. 시간도 같아요.</p>
+    <p data-at="2">그러니 충격량이 크기는 같고 방향이 반대입니다. 2 kg 수레는 6에서 4로 2만큼 잃고, 1 kg 수레는 0에서 2로 2만큼 얻었어요.</p>
+    <p data-at="3">빈칸 11번, 운동량 보존 법칙. 마찰 같은 바깥 힘이 없을 때 성립합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 로켓 -->
+<section class="slide" id="h03-rocket" data-title="로켓과 발사체" data-part="③ 운동량 보존">
+  <p class="kicker">③ 운동량 보존 · 표지의 질문</p>
+  <h2>로켓은 자기가 내뿜는 기체를 민다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 700 420" aria-label="로켓이 기체를 아래로 밀어내고 그 반작용으로 위로 올라가는 힘 화살표">
+        <defs>
+          <marker id="h03r-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+          <marker id="h03r-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+        </defs>
+        <path d="M250 40 C280 70 288 120 288 170 L288 260 L212 260 L212 170 C212 120 220 70 250 40 Z" fill="#dee2e6" stroke="#495057" stroke-width="2"/>
+        <path d="M222 262 Q250 360 278 262 Z" fill="#ffa94d"/>
+        <g data-step="1"><line x1="300" y1="290" x2="300" y2="400" stroke="#e03131" stroke-width="7" marker-end="url(#h03r-ar)"/><text x="320" y="360" font-size="22" font-weight="800" fill="#e03131">로켓이 기체를 미는 힘</text></g>
+        <g data-step="2"><line x1="200" y1="200" x2="200" y2="60" stroke="#1971c2" stroke-width="7" marker-end="url(#h03r-ab)"/><text x="30" y="110" font-size="22" font-weight="800" fill="#1971c2">기체가 로켓을</text><text x="30" y="138" font-size="22" font-weight="800" fill="#1971c2">미는 힘</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="2">기체를 뒤로 밀어낸 힘의 <b class="blank" data-n="12" data-step="2">반작용</b>으로 로켓은 앞으로 나아간다 → 밀 공기가 없는 우주에서도 된다.</p>
+      <p class="mt" data-step="3">운동량으로 보면: 처음 합 0 = 뒤로 간 기체의 운동량 + 앞으로 간 로켓의 운동량</p>
+      <p class="mt" data-step="4">다 탄 단을 떼어 내면(단 분리) 가벼워진 로켓이 같은 힘으로 더 크게 가속한다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>표지의 질문에 답합니다. 로켓은 무엇을 밀까요?</p>
+    <p data-at="1">로켓은 연료를 태운 기체를 아래로 세게 밀어냅니다.</p>
+    <p data-at="2">빈칸 12번, 반작용. 기체도 로켓을 위로 밉니다. 공기를 미는 것이 아니라 자기가 내뿜는 기체를 미는 것이라 우주에서도 됩니다.</p>
+    <p data-at="3">운동량으로도 설명됩니다. 처음 합이 0이니 기체가 뒤로 가는 만큼 로켓이 앞으로 갑니다.</p>
+    <p data-at="4">누리호 같은 발사체가 여러 단으로 나뉘어 다 쓴 단을 떼어 내는 까닭도 a = F/m에서 보입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide" id="h03-check" data-title="확인 — 말과 수레" data-part="③ 운동량 보존">
+  <p class="kicker">확인 · “말이 수레를 끄는 힘 = 수레가 말을 끄는 힘”</p>
+  <h2>두 힘이 같다면, 수레는 왜 움직일까?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 사실은 말이 수레를 끄는 힘이 더 크다</div>
+    <div class="opt right" data-step="1">㉡ 두 힘은 서로 다른 물체(수레, 말)에 작용하므로 상쇄되지 않는다</div>
+    <div class="opt wrong" data-step="1">㉢ 두 힘이 상쇄되므로 실제로는 움직이지 않는다</div>
+  </div>
+  <p class="big center mt2" data-step="2">수레가 움직이는지는 <span class="c-orange">수레가 받는 힘들</span>만 더해서 판단한다</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉡. 말이 끄는 힘은 수레가, 수레가 끄는 힘은 말이 받습니다.</p>
+    <p data-at="2">수레가 받는 힘(말이 끄는 힘, 마찰력)만 더해 알짜힘이 0보다 크면 수레는 가속합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide soft" id="h03-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>주고받는 힘은 같고, 운동량의 합은 보존된다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>작용 반작용</b>: 크기 같고 방향 반대, 서로 다른 물체에 작용 → 상쇄되지 않는다</li>
+    <li data-k="2" data-step="2"><b>운동량</b> p = mv(방향 있음), <b>충격량</b> FΔt = 운동량의 변화량</li>
+    <li data-k="3" data-step="3">에어백: 충돌 시간을 늘려 받는 힘을 줄인다</li>
+    <li data-k="4" data-step="4">외력이 없으면 <b>운동량 보존</b> (2 kg·3 m/s + 1 kg 정지 → 함께 2 m/s) · 로켓은 기체를 밀어낸 반작용으로 나아간다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">처음 적은 첫 추리, 트럭과 승용차 가운데 어느 쪽 힘이 큰지 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide" id="h03-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 질량 0.5 kg인 공이 8 m/s로 움직일 때 운동량의 크기는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 4 kg·m/s</div>
+        <div class="opt wrong" data-step="1">㉡ 16 kg·m/s</div>
+        <div class="opt wrong" data-step="1">㉢ 8.5 kg·m/s</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 얼음 위에 멈춰 있던 60 kg인 사람과 40 kg인 사람이 서로 밀었다. 60 kg인 사람이 2 m/s로 밀려나면, 40 kg인 사람은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 반대쪽으로 2 m/s</div>
+        <div class="opt right" data-step="2">㉡ 반대쪽으로 3 m/s</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 0.5 × 8 = 4 kg·m/s.</p>
+    <p data-at="2">2번은 ㉡. 처음 합이 0이니 60 × 2 = 40 × v, v = 3 m/s 반대 방향입니다.</p>
+  </aside>
+</section>
+
+<!-- 16 다음 -->
+<section class="slide dark" id="h03-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>풍선 로켓과 달걀 떨어뜨리기</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>빨대를 끼운 실에 부푼 풍선을 붙이고 입구를 놓아 보자. 풍선은 무엇을 밀고 나아갈까? 달걀을 같은 높이에서 단단한 바닥과 푹신한 수건 위에 떨어뜨리면 결과가 왜 다를까? 충격량과 시간으로 설명해 보자.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 단원 · Ⅰ-2 에너지와 열</h3><p>01 역학적 에너지 보존 — 힘과 운동에서 에너지로 넘어갑니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에 풍선 로켓으로 작용 반작용을 확인하게 합니다. 달걀 실험은 깨질 수 있으니 비닐봉지에 넣어 시연합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

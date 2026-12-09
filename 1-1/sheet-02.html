@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 등가속도 운동 (물리학 Ⅰ-1 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-02.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">물리학 · Ⅰ-1 힘과 운동 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 등가속도 운동</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 가속도와 F = ma</h2>
+  <ul>
+    <li>단위 시간 동안의 속도 변화 → <b class="blank" data-n="1">가속도</b> <span class="formula">a = Δv / Δt</span> (단위 m/s²)</li>
+    <li>0 → 20 m/s를 4 s 만에: a = 20 ÷ 4 = <b class="blank" data-n="2">5</b> m/s²</li>
+    <li>가속도는 알짜힘에 비례, 질량에 반비례 → <b class="blank" data-n="3">뉴턴 운동 제2법칙</b> <span class="formula">F = ma</span></li>
+    <li>질량 1000 kg 자동차에 알짜힘 2000 N → a = <b class="blank" data-n="4">2</b> m/s²</li>
+    <li>브레이크를 밟은 자동차: 앞으로 움직이지만 알짜힘은 운동과 <b class="blank" data-n="5">반대</b> 방향 → 속력이 줄어든다 (‘움직이는 쪽으로 늘 힘이 있어야 한다’는 오해)</li>
+  </ul>
+
+  <h2>② 등가속도 직선 운동</h2>
+  <ul>
+    <li>알짜힘이 일정 → 가속도 일정 → <b class="blank" data-n="6">등가속도 직선 운동</b></li>
+    <li><span class="formula">v = v₀ + at</span> &nbsp; <span class="formula">s = v₀t + ½at²</span> &nbsp; <span class="formula">v² − v₀² = 2as</span></li>
+    <li>v-t 그래프: 기울기 = 가속도, 그래프 아래 <b class="blank" data-n="7">넓이</b> = 이동 거리</li>
+    <li>20 m/s에서 a = −5 m/s²로 제동 → 4 s 뒤 정지, 이동 거리 ½ × 20 × 4 = <b class="blank" data-n="8">40</b> m (검산: 0 − 20² = 2 × (−5) × s)</li>
+  </ul>
+
+  <h2>③ 정지 거리와 안전거리</h2>
+  <ul>
+    <li>정지 거리 = 반응 거리(처음 속력 × 반응 시간) + <b class="blank" data-n="9">제동 거리</b>(브레이크를 밟은 뒤 멈출 때까지)</li>
+  </ul>
+  <table>
+    <tr><th>속력 (a = 5 m/s², 반응 시간 1 s 가정)</th><th>10 m/s</th><th>20 m/s</th><th>30 m/s</th></tr>
+    <tr><th>반응 거리</th><td>10 m</td><td>20 m</td><td>30 m</td></tr>
+    <tr><th>제동 거리 (v² ÷ 2a)</th><td>10 m</td><td>40 m</td><td>90 m</td></tr>
+  </table>
+  <ul>
+    <li>제동 거리는 속력의 제곱에 비례 → 속력 2배면 <b class="blank" data-n="10">4</b> 배 · 반응 거리는 속력에 비례 → <b class="blank" data-n="11">2</b> 배</li>
+    <li>앞차와 정지 거리보다 길게 유지하는 거리 → <b class="blank" data-n="12">안전거리</b> (빠를 때, 빗길·눈길, 반응이 늦을 때 더 길게)</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 질량 2 kg인 물체에 알짜힘 6 N이 작용하면 가속도는? <span class="ans">→ ㉡ 3 m/s²</span><br>
+      ㉠ 12 m/s² &nbsp; ㉡ 3 m/s² &nbsp; ㉢ 0.33 m/s²</p>
+    <p>2. 정지해 있던 물체가 2 m/s²로 3 s 동안 가속하면 이동 거리는? <span class="ans">→ ㉡ 9 m</span><br>
+      ㉠ 6 m &nbsp; ㉡ 9 m &nbsp; ㉢ 18 m</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>속력이 두 배면 제동 거리는 몇 배일까? 오늘 배운 낱말 두 개 이상을 넣어 까닭과 함께 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 물리학 Ⅰ-1 02 등가속도 운동</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

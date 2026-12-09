@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 에너지 준위 (물리학 Ⅲ-2 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 14px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 30px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="띄엄띄엄한 에너지 준위 사다리에서 전자가 아래로 내려오며 빛을 내고, 수소의 선 스펙트럼이 나타난다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">물리학 · Ⅲ-2 물질의 이해 · 01</p>
+    <h1>에너지 준위</h1>
+    <p class="sub" data-step="1">띄엄띄엄한 빛의 선이 원자 속 계단을 알려 준다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 원자가 내는 빛을 보고, 그 빛으로 원자 속 전자의 에너지를 거꾸로 추리합니다.</p>
+    <p data-at="1">빛의 선이 띄엄띄엄 나타난다는 사실 하나가, 원자 속 전자가 계단 같은 에너지만 가진다는 증거가 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="전자의 에너지는?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>원자 속 전자는 어떤 에너지든 가질 수 있을까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>네온사인은 붉은 주황빛, 나트륨등은 노란빛을 냅니다. 오로라도 부딪치는 기체에 따라 초록, 빨강, 보라로 색이 다릅니다. 기체마다 정해진 색의 빛을 내는 셈이죠.</p>
+      <p class="big mt">원자 속 전자의 에너지와 원자핵까지의 거리는?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 아무 거리에서나 돌 수 있고 에너지도 아무 값이나 된다</div>
+        <div class="opt">㉡ 정해진 몇 개의 궤도와 에너지만 가질 수 있다</div>
+        <div class="opt">㉢ 모든 전자가 원자핵에 붙어 있다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>행성이 태양 둘레를 아무 거리에서나 돌 수 있듯, 전자도 그럴 것 같다는 생각을 먼저 꺼내게 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 한 문장씩 듣습니다. 답은 주지 않습니다. 오늘 빛의 선을 증거로 답을 찾습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>선 스펙트럼</b><span>특정 파장의 빛만 밝은 선으로</span></div>
+    <div class="card"><b>에너지 준위</b><span>전자가 가질 수 있는 정해진 에너지</span></div>
+    <div class="card"><b>양자화</b><span>띄엄띄엄한 값만 허용됨</span></div>
+    <div class="card"><b>보어 원자 모형</b><span>정해진 궤도에서만 도는 전자</span></div>
+    <div class="card"><b>광자 방출</b><span>준위 차이만큼의 빛을 낸다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 스펙트럼 -->
+<section class="slide" id="s-spec" data-title="연속 스펙트럼과 선 스펙트럼" data-part="① 선 스펙트럼">
+  <p class="kicker">① 선 스펙트럼 · 분광기로 빛을 나누어 보면</p>
+  <h2>수소가 내는 빛은 몇 개의 선으로만 나타난다</h2>
+  <svg id="spSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="햇빛은 빨강에서 보라까지 끊김 없이 이어지는 띠, 수소 방전관의 빛은 검은 바탕에 빨강, 청록, 파랑, 보라 네 개의 선"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">햇빛처럼 모든 색이 끊김 없이 이어진 띠 → <b class="blank" data-n="1" data-step="1">연속 스펙트럼</b></p>
+    <p class="cap" data-step="2">특정 파장의 빛만 밝은 선으로 띄엄띄엄 → <b class="blank" data-n="2" data-step="2">선 스펙트럼</b></p>
+  </div>
+  <aside class="script">
+    <p>분광기는 빛을 파장별로 나누어 보여 줍니다.</p>
+    <p data-at="1">빈칸 1번, 연속 스펙트럼. 햇빛이나 백열전구 빛은 빨강부터 보라까지 끊김 없이 이어집니다.</p>
+    <p data-at="2">빈칸 2번, 선 스펙트럼. 수소 기체를 넣은 방전관의 빛은 네 개의 선만 보입니다. 656, 486, 434, 410 nm입니다. 방전관은 고전압이라 만지지 않고, 쓴 뒤에는 뜨거우니 식을 때까지 기다립니다.</p>
+  </aside>
+</section>
+
+<!-- 5 원소의 지문 -->
+<section class="slide soft" id="s-finger" data-title="원소마다 다른 선" data-part="① 선 스펙트럼">
+  <p class="kicker">① 선 스펙트럼 · 원소마다 다른 무늬</p>
+  <h2>선의 위치는 원소마다 정해져 있다</h2>
+  <svg id="fgSvg" viewBox="0 0 1400 390" width="1400" height="390" aria-label="수소, 헬륨, 나트륨의 선 스펙트럼은 선의 위치가 서로 다르다"></svg>
+  <p class="cap" data-step="2">원소마다 고유한 선 스펙트럼 → 빛만 보고도 원소를 알아내는 <b class="blank" data-n="3" data-step="2">지문</b> (별의 성분 분석, 불꽃 반응)</p>
+  <aside class="script">
+    <p>수소, 헬륨, 나트륨의 빛을 나란히 놓았습니다.</p>
+    <p data-at="1">선의 개수도 위치도 다릅니다. 나트륨은 589 nm 근처 노란 선이 두드러져서 나트륨등이 노랗게 보입니다.</p>
+    <p data-at="2">빈칸 3번, 지문. 사람마다 지문이 다르듯 원소마다 선 스펙트럼이 다릅니다. 그래서 멀리 있는 별빛만 보고도 별에 어떤 원소가 있는지 압니다. 헬륨은 실제로 태양 빛의 스펙트럼에서 먼저 발견되었어요.</p>
+  </aside>
+</section>
+
+<!-- 6 계단 비유 -->
+<section class="slide" id="s-stair" data-title="계단 위의 공" data-part="② 에너지 준위">
+  <p class="kicker">② 에너지 준위 · 계단과 비탈</p>
+  <h2>계단 위의 공은 띄엄띄엄한 높이에만 놓인다</h2>
+  <svg id="stSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="비탈 위 공은 아무 높이에나 놓일 수 있지만, 계단 위 공은 계단 높이에만 놓여 위치 에너지가 정해진 몇 가지 값만 가진다"></svg>
+  <p class="cap" data-step="2">에너지가 정해진 띄엄띄엄한 값만 가질 수 있는 것 → 에너지의 <b class="blank" data-n="4" data-step="2">양자화</b></p>
+  <aside class="script">
+    <p>비탈 위에서는 공을 아무 높이에나 놓을 수 있습니다. 위치 에너지가 연속적으로 바뀌죠.</p>
+    <p data-at="1">계단 위에서는 공이 계단 높이에만 놓입니다. 바닥을 기준으로 위치 에너지가 몇 가지일까요? 계단 수만큼, 정해진 값뿐입니다.</p>
+    <p data-at="2">빈칸 4번, 양자화. 에너지가 띄엄띄엄한 값만 가질 수 있다는 뜻입니다. 원자 속 전자의 에너지가 이렇다는 것이 오늘의 핵심입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 보어 모형 -->
+<section class="slide soft" id="s-bohr" data-title="보어의 원자 모형" data-part="② 에너지 준위">
+  <p class="kicker">② 에너지 준위 · 보어의 수소 원자 모형</p>
+  <h2>전자는 정해진 궤도에서만 돌 수 있다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;align-items:center">
+    <svg id="bhSvg" viewBox="0 0 640 440" width="640" height="440" aria-label="원자핵 둘레에 n=1, 2, 3 궤도가 있고 전자는 궤도 위에만 있을 수 있으며 궤도 사이에는 있을 수 없다"></svg>
+    <div class="lines">
+      <p data-step="1">전자는 아무 거리가 아니라 특정한 <b class="blank" data-n="5" data-step="1">궤도</b>에서만 존재한다</p>
+      <p data-step="2">각 궤도에서 전자가 가지는 정해진 에너지 → <b class="blank" data-n="6" data-step="2">에너지 준위</b></p>
+      <p data-step="3">원자핵에 가까운 궤도부터 양자수 n = 1, 2, 3, … · n이 클수록 에너지가 크다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>러더퍼드 모형처럼 전자가 행성처럼 아무 궤도나 돈다면, 빛을 내며 에너지를 잃고 원자핵 쪽으로 끌려 들어가야 합니다. 그러면 빛도 연속 스펙트럼이 되어야 하죠. 실제와 다릅니다.</p>
+    <p data-at="1">빈칸 5번, 궤도. 보어는 전자가 특정한 궤도에서만 존재할 수 있다고 했습니다. 궤도 사이 공간에는 있을 수 없습니다.</p>
+    <p data-at="2">빈칸 6번, 에너지 준위. 궤도마다 전자의 에너지가 정해져 있습니다.</p>
+    <p data-at="3">원자핵에 가까운 궤도부터 n = 1, 2, 3이라 하고 n을 양자수라고 합니다. n이 클수록 에너지 준위가 높습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 수소 에너지 준위 사다리 -->
+<section class="slide" id="s-ladder" data-title="수소의 에너지 준위" data-part="② 에너지 준위">
+  <p class="kicker">② 에너지 준위 · 수소 원자의 에너지 사다리</p>
+  <h2>계단 간격은 위로 갈수록 좁아진다</h2>
+  <div class="cols" style="grid-template-columns:760px 1fr;align-items:center">
+    <svg id="ldSvg" viewBox="0 0 760 450" width="760" height="450" aria-label="수소의 에너지 준위: n=1 −13.6 eV, n=2 −3.40 eV, n=3 −1.51 eV, n=4 −0.85 eV, n=5 −0.54 eV, 맨 위 0 eV. 위로 갈수록 간격이 좁아진다"></svg>
+    <div class="lines">
+      <p data-step="1">에너지는 음(−)의 값: 0 eV는 전자가 원자에서 떨어져 나간 상태</p>
+      <p data-step="2">준위 사이 간격은 모두 같지 않고, n이 커질수록 <b class="blank" data-n="7" data-step="2">좁아진다</b></p>
+      <p data-step="3" style="font-size:24px;color:#5f6b80">1 eV = 1.6 × 10⁻¹⁹ J (전자 하나를 1 V로 가속할 때 얻는 에너지)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>수소 원자의 에너지 준위를 사다리로 그렸습니다. 단위 eV는 전자볼트예요.</p>
+    <p data-at="1">값이 모두 음수입니다. 0 eV가 전자가 원자에서 완전히 떨어져 나간 상태이고, 묶여 있는 전자는 그보다 에너지가 낮기 때문입니다. 가장 낮은 n = 1이 −13.6 eV입니다.</p>
+    <p data-at="2">빈칸 7번, 좁아진다. n = 1과 2 사이는 10.2 eV인데, 2와 3 사이는 1.89 eV, 3과 4 사이는 0.66 eV입니다. 간격이 모두 같은 계단이 아니에요.</p>
+    <p data-at="3">1 eV는 1.6 × 10⁻¹⁹ J입니다. 원자 하나의 에너지라 J보다 eV가 편합니다.</p>
+  </aside>
+</section>
+
+<!-- 9 전이 -->
+<section class="slide soft" id="s-trans" data-title="전이할 때 빛을 내거나 흡수한다" data-part="③ 선 스펙트럼의 해석">
+  <p class="kicker">③ 선 스펙트럼의 해석 · 계단을 오르내리는 전자</p>
+  <h2>준위 사이를 옮길 때만 그 차이만큼 빛을 주고받는다</h2>
+  <div class="cols" style="grid-template-columns:860px 1fr;align-items:center">
+    <svg id="trSvg" viewBox="0 0 860 420" width="860" height="420" aria-label="왼쪽: 전자가 광자를 흡수해 높은 준위로 올라간다. 오른쪽: 전자가 낮은 준위로 내려오며 광자를 방출한다"></svg>
+    <div class="lines">
+      <p data-step="1">낮은 준위 → 높은 준위: 에너지 <b class="blank" data-n="8" data-step="1">흡수</b></p>
+      <p data-step="2">높은 준위 → 낮은 준위: 에너지 <b class="blank" data-n="9" data-step="2">방출</b></p>
+      <p data-step="3">두 준위의 에너지 차만큼의 <b class="blank" data-n="10" data-step="3">광자</b> 하나</p>
+      <p data-step="3"><span class="fml">E = E<sub>위</sub> − E<sub>아래</sub> = hf</span></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>전자가 한 준위에 머무는 동안에는 빛을 내지 않습니다. 준위를 옮길 때, 이것을 전이라고 하는데, 그때만 에너지를 주고받습니다.</p>
+    <p data-at="1">빈칸 8번, 흡수. 아래 준위에서 위 준위로 올라가려면 그 차이만큼 에너지를 받아야 합니다.</p>
+    <p data-at="2">빈칸 9번, 방출. 위 준위에서 아래로 내려오면 그 차이만큼 에너지를 내놓습니다.</p>
+    <p data-at="3">빈칸 10번, 광자. 이 에너지는 광자 하나로 나옵니다. 지난 시간의 E = hf가 여기서 다시 쓰입니다. 에너지 차가 정해져 있으니 광자의 진동수도 정해집니다.</p>
+  </aside>
+</section>
+
+<!-- 10 수소 선 계산 -->
+<section class="slide" id="s-calc" data-title="수소의 빨간 선 656 nm" data-part="③ 선 스펙트럼의 해석">
+  <p class="kicker">③ 선 스펙트럼의 해석 · 계산으로 확인</p>
+  <h2>n = 3 → 2 전이가 수소의 빨간 선을 만든다</h2>
+  <svg id="ccSvg" viewBox="0 0 1400 390" width="1400" height="390" aria-label="n=3에서 2로 1.89 eV 빨간 656 nm, 4에서 2로 2.55 eV 청록 486 nm, 5에서 2로 2.86 eV 파랑 434 nm, 2에서 1로 10.2 eV 자외선 122 nm"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="2">에너지 차가 클수록 진동수는 크고 파장은 <b class="blank" data-n="11" data-step="2">짧아진다</b></p>
+    <p class="cap" data-step="3">n = 1로 떨어지는 빛은 에너지가 커서 눈에 안 보이는 <b class="blank" data-n="12" data-step="3">자외선</b></p>
+  </div>
+  <aside class="script">
+    <p>사다리의 에너지 값으로 수소의 선을 계산해 봅니다.</p>
+    <p data-at="1">n = 3에서 2로 내려오면 −1.51 − (−3.40) = 1.89 eV. 이 광자의 파장은 약 656 nm, 바로 수소의 빨간 선입니다. 4에서 2는 2.55 eV로 486 nm, 5에서 2는 2.86 eV로 434 nm입니다.</p>
+    <p data-at="2">빈칸 11번, 짧아진다. E = hf이므로 에너지 차가 클수록 진동수가 크고 파장은 짧습니다.</p>
+    <p data-at="3">빈칸 12번, 자외선. 2에서 1로 떨어지면 10.2 eV, 파장 약 122 nm라 눈에 보이지 않습니다. 관찰된 선과 계산이 딱 맞는다는 것이 보어 모형의 큰 성공이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 논증 -->
+<section class="slide soft" id="s-arg" data-title="선 스펙트럼이 증거다" data-part="③ 선 스펙트럼의 해석">
+  <p class="kicker">③ 선 스펙트럼의 해석 · 관찰에서 주장으로</p>
+  <h2>띄엄띄엄한 선은 띄엄띄엄한 에너지 준위의 증거다</h2>
+  <svg id="agSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="관찰: 선 스펙트럼, 근거: 방출되는 광자 에너지가 몇 가지뿐이고 그것은 준위 사이 에너지 차, 주장: 전자의 에너지 준위는 양자화되어 있다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="2">준위가 띄엄띄엄 → 가능한 <b class="blank" data-n="13" data-step="2">에너지 차</b>가 몇 가지뿐 → 특정 파장의 선만</p>
+    <p class="cap" data-step="3">보어 모형의 한계: 전자가 많은 원자는 설명 못 함 → 오늘날 <b class="blank" data-n="14" data-step="3">전자구름</b> 모형</p>
+  </div>
+  <aside class="script">
+    <p>관찰한 사실에서 주장으로 가는 길을 정리해 봅니다.</p>
+    <p data-at="1">관찰: 수소 기체는 특정 파장의 선만 냅니다. 각 선은 정해진 에너지의 광자입니다.</p>
+    <p data-at="2">빈칸 13번, 에너지 차. 광자 에너지는 두 준위의 에너지 차입니다. 준위가 연속이라면 에너지 차도 아무 값이나 가능해 연속 스펙트럼이 되어야 합니다. 선만 나온다는 것은 준위가 띄엄띄엄, 곧 양자화되어 있다는 증거입니다.</p>
+    <p data-at="3">빈칸 14번, 전자구름. 보어 모형은 수소는 잘 설명하지만 전자가 여럿인 원자는 전자끼리의 상호작용 때문에 잘 설명하지 못합니다. 오늘날은 전자가 있을 확률을 구름처럼 나타내는 모형을 씁니다. 그래도 에너지 준위가 양자화되어 있다는 생각은 그대로 이어집니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 4 → 2 전이" data-part="③ 선 스펙트럼의 해석">
+  <p class="kicker">확인</p>
+  <h2>4 → 2 전이의 빛을 3 → 2 전이의 빛과 비교하면?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt right" data-step="1">㉠ 광자 에너지가 크고 파장이 짧다</div>
+      <div class="opt wrong" data-step="1">㉡ 광자 에너지가 작고 파장이 길다</div>
+      <div class="opt wrong" data-step="1">㉢ 준위 간격이 모두 같으므로 똑같다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>사다리를 떠올리며 30초 생각하게 합니다.</p>
+    <p data-at="1">㉠입니다. 4 → 2는 2.55 eV, 3 → 2는 1.89 eV로 에너지 차가 더 큽니다. 그래서 파장이 486 nm로 656 nm보다 짧습니다. 준위 간격은 모두 같지 않아요.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>띄엄띄엄한 빛의 선 = 띄엄띄엄한 에너지 준위</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">기체 원자의 빛은 <b>선 스펙트럼</b> · 원소마다 달라 원소를 확인하는 지문</li>
+    <li data-k="2" data-step="2">전자는 정해진 궤도의 <b>에너지 준위</b>만 가진다(<b>양자화</b>) · 간격은 위로 갈수록 좁다</li>
+    <li data-k="3" data-step="3">높은 준위 → 낮은 준위: 에너지 차만큼의 <b>광자 방출</b> (E = hf) · 올라갈 때는 흡수</li>
+    <li data-k="4" data-step="4">수소 3 → 2: 1.89 eV, 656 nm 빨간 선 · 에너지 차가 클수록 파장이 짧다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <p class="cap" style="margin:0 0 18px">수소의 에너지 준위: n = 1 −13.6 eV · n = 2 −3.40 eV · n = 3 −1.51 eV</p>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. n = 2 → 1 전이에서 방출되는 광자의 에너지는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 3.40 eV</div>
+        <div class="opt right" data-step="1">㉡ 10.2 eV</div>
+        <div class="opt wrong" data-step="1">㉢ 17.0 eV</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. n = 1의 전자를 n = 3으로 올리려면?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 12.1 eV를 흡수해야 한다</div>
+        <div class="opt wrong" data-step="2">㉡ 12.1 eV를 방출해야 한다</div>
+        <div class="opt wrong" data-step="2">㉢ 1.51 eV를 흡수해야 한다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. −3.40 − (−13.6) = 10.2 eV입니다. 둘을 더한 17.0은 부호를 놓친 답이에요.</p>
+    <p data-at="2">2번은 ㉠. 위로 올라가니 흡수이고, −1.51 − (−13.6) = 12.09, 약 12.1 eV입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>교실 조명의 빛을 나누어 보자</h2>
+  <div class="cols">
+    <div class="card"><h3>간이 분광기로 조명 보기</h3><p>간이 분광기(또는 CD 뒷면)로 교실 형광등, LED 조명, 창밖 하늘빛을 차례로 보세요. 연속 스펙트럼인가요, 밝은 선이 보이나요? 태양을 직접 보지는 마세요. 생각해 볼 질문: 오로라의 색이 부딪치는 기체에 따라 다른 까닭은?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 에너지띠와 반도체</h3><p>원자가 수없이 모인 고체에서는 에너지 준위가 어떻게 될까? 도체, 부도체, 반도체가 갈리는 까닭을 따라갑니다.</p></div>
+  </div>
+  <aside class="script"><p>형광등은 수은 기체의 선이 섞여 보이는 경우가 많고, LED는 띠 모양이 넓게 보입니다. 오로라 질문은 원소마다 에너지 준위가 달라 내는 빛의 파장이 다르다는 것과 연결하는 열린 질문입니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  /* 파장(nm) → 대략의 색 */
+  function wl(nm) {
+    var r = 0, g = 0, b = 0;
+    if (nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; } else if (nm < 510) { g = 1; b = (510 - nm) / 20; } else if (nm < 580) { r = (nm - 510) / 70; g = 1; } else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else { r = 1; }
+    function c(v) { return Math.round(255 * Math.max(0, Math.min(1, v))); }
+    return "rgb(" + c(r) + "," + c(g) + "," + c(b) + ")";
+  }
+  /* 스펙트럼 띠: x0~x0+w 가 380~720 nm */
+  function band(x0, y, w, h, lines, label, step) {
+    var s = "<g" + (step ? " data-step='" + step + "'" : "") + "><rect x='" + x0 + "' y='" + y + "' width='" + w + "' height='" + h + "' fill='#111'/>";
+    lines.forEach(function (nm) { var x = x0 + (nm - 380) / 340 * w; s += "<rect x='" + (x - 3).toFixed(1) + "' y='" + y + "' width='6' height='" + h + "' fill='" + wl(nm) + "'/>"; });
+    if (label) s += "<text x='" + (x0 - 16) + "' y='" + (y + h / 2 + 8) + "' font-size='24' font-weight='900' fill='#343a40' text-anchor='end'>" + label + "</text>";
+    return s + "</g>";
+  }
+  function axis(x0, y, w) {
+    var s = "";
+    [400, 450, 500, 550, 600, 650, 700].forEach(function (nm) { var x = x0 + (nm - 380) / 340 * w; s += "<line x1='" + x + "' y1='" + y + "' x2='" + x + "' y2='" + (y + 8) + "' stroke='#868e96' stroke-width='2'/><text x='" + x + "' y='" + (y + 30) + "' font-size='18' fill='#868e96' text-anchor='middle'>" + nm + "</text>"; });
+    return s + "<text x='" + (x0 + w + 10) + "' y='" + (y + 30) + "' font-size='18' fill='#868e96'>nm</text>";
+  }
+  var H = [410, 434, 486, 656];
+
+  /* 표지 */
+  (function () {
+    var h = "", ys = [440, 250, 170, 128, 96];
+    ys.forEach(function (y, i) { h += "<line x1='160' y1='" + y + "' x2='560' y2='" + y + "' stroke='#adb5bd' stroke-width='4'/><text x='140' y='" + (y + 8) + "' font-size='24' font-weight='800' fill='#adb5bd' text-anchor='end'>n=" + (i + 1) + "</text>"; });
+    h += "<path d='M300 170 V242' stroke='#ff6b6b' stroke-width='6'/><path d='M288 230 L300 248 L312 230 Z' fill='#ff6b6b'/>";
+    h += "<path d='M420 128 V242' stroke='#3bc9db' stroke-width='6'/><path d='M408 230 L420 248 L432 230 Z' fill='#3bc9db'/>";
+    h += "<g data-step='1'>";
+    var x0 = 760, w = 760;
+    h += "<rect x='" + x0 + "' y='150' width='" + w + "' height='140' fill='#000' stroke='#495057' stroke-width='2'/>";
+    H.forEach(function (nm) { var x = x0 + (nm - 380) / 340 * w; h += "<rect x='" + (x - 4) + "' y='150' width='8' height='140' fill='" + wl(nm) + "'/>"; });
+    h += "<text x='" + (x0 + w / 2) + "' y='330' font-size='24' font-weight='800' fill='#ced4da' text-anchor='middle'>수소의 선 스펙트럼</text></g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 연속 vs 선 */
+  (function () {
+    var x0 = 260, w = 1040, h = "<defs><linearGradient id='sp-g' x1='0' x2='1' y1='0' y2='0'>";
+    for (var nm = 380; nm <= 720; nm += 20) h += "<stop offset='" + ((nm - 380) / 340).toFixed(3) + "' stop-color='" + wl(nm) + "'/>";
+    h += "</linearGradient></defs>";
+    h += "<g data-step='1'><rect x='" + x0 + "' y='30' width='" + w + "' height='110' fill='url(#sp-g)'/><text x='" + (x0 - 16) + "' y='94' font-size='24' font-weight='900' fill='#343a40' text-anchor='end'>햇빛</text></g>";
+    h += band(x0, 190, w, 110, H, "수소 기체", 2);
+    h += "<g data-step='2'>";
+    H.forEach(function (nm) { var x = x0 + (nm - 380) / 340 * w; h += "<text x='" + x + "' y='182' font-size='19' font-weight='800' fill='#495057' text-anchor='middle'>" + nm + "</text>"; });
+    h += "</g>" + axis(x0, 310, w);
+    $("spSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 원소마다 다른 선 (헬륨 447, 471, 492, 502, 588, 668 · 나트륨 589.0, 589.6) */
+  (function () {
+    var x0 = 260, w = 1040, h = "";
+    h += band(x0, 20, w, 80, H, "수소");
+    h += band(x0, 130, w, 80, [447, 471, 492, 502, 588, 668], "헬륨", 1);
+    h += band(x0, 240, w, 80, [589.0, 589.6], "나트륨", 1);
+    h += axis(x0, 330, w);
+    h += "<text x='1390' y='388' font-size='17' fill='#868e96' text-anchor='end'>밝은 선 위주로 그림(희미한 선은 생략)</text>";
+    $("fgSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 비탈과 계단 */
+  (function () {
+    var h = "<path d='M60 340 L560 90 L560 340 Z' fill='#e9ecef' stroke='#868e96' stroke-width='3'/><circle cx='300' cy='191' r='20' fill='#f59f00'/><circle cx='420' cy='131' r='20' fill='#f59f00' opacity='.5'/><circle cx='180' cy='251' r='20' fill='#f59f00' opacity='.5'/>";
+    h += "<text x='310' y='370' font-size='22' font-weight='900' fill='#495057' text-anchor='middle'>비탈: 아무 높이나 가능(연속)</text>";
+    h += "<g data-step='1'><path d='M780 340 V280 H880 V220 H980 V160 H1080 V100 H1180 V340 Z' fill='#e9ecef' stroke='#868e96' stroke-width='3'/>";
+    [[830, 258], [930, 198], [1030, 138], [1130, 78]].forEach(function (p, i) { h += "<circle cx='" + p[0] + "' cy='" + p[1] + "' r='20' fill='#f59f00'/><text x='" + p[0] + "' y='" + (p[1] + 70) + "' font-size='20' font-weight='900' fill='#495057' text-anchor='middle'>" + (i + 1) + "</text>"; });
+    h += "<text x='1060' y='370' font-size='22' font-weight='900' fill='#495057' text-anchor='middle'>계단: 정해진 높이만(띄엄띄엄)</text>";
+    h += "<line x1='1220' y1='340' x2='1220' y2='60' stroke='#7048e8' stroke-width='4'/><text x='1236' y='70' font-size='20' font-weight='900' fill='#7048e8'>위치 에너지</text>";
+    [280, 220, 160, 100].forEach(function (y) { h += "<line x1='1210' y1='" + y + "' x2='1230' y2='" + y + "' stroke='#7048e8' stroke-width='4'/>"; });
+    h += "</g>";
+    $("stSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 보어 궤도 (크기 비율은 실제와 다름) */
+  (function () {
+    var cx = 320, cy = 220, R = [60, 120, 190], h = "";
+    h += "<g data-step='1'><circle cx='" + cx + "' cy='" + cy + "' r='205' fill='#fff0f6' opacity='.6'/><text x='" + cx + "' y='" + (cy - 148) + "' font-size='18' font-weight='800' fill='#c2255c' text-anchor='middle' style='paint-order:stroke' stroke='#fff0f6' stroke-width='8'>궤도 사이: 전자가 있을 수 없음</text></g>";
+    R.forEach(function (r, i) { h += "<circle cx='" + cx + "' cy='" + cy + "' r='" + r + "' fill='none' stroke='#1c7ed6' stroke-width='3'/><text x='" + (cx + r * 0.72 + 8) + "' y='" + (cy + r * 0.72 + 6) + "' font-size='20' font-weight='900' fill='#1864ab'>n=" + (i + 1) + "</text>"; });
+    h += "<circle cx='" + cx + "' cy='" + cy + "' r='16' fill='#e03131'/><text x='" + cx + "' y='" + (cy + 7) + "' font-size='20' font-weight='900' fill='#fff' text-anchor='middle'>+</text>";
+    h += "<g data-step='1'><circle cx='" + (cx + 120) + "' cy='" + cy + "' r='12' fill='#1c7ed6'/><text x='" + (cx + 120) + "' y='" + (cy + 6) + "' font-size='18' font-weight='900' fill='#fff' text-anchor='middle'>−</text></g>";
+    h += "<g data-step='3'><text x='630' y='430' font-size='17' fill='#868e96' text-anchor='end'>궤도 크기 비율은 실제와 다름</text></g>";
+    $("bhSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 수소 에너지 사다리 (n≥2 구간은 80 px/eV, n=1 은 끊어 그림) */
+  (function () {
+    var E = [-13.6, -3.40, -1.51, -0.85, -0.54], top = 40, k = 80, h = "";
+    function Y(e) { return top - e * k; }
+    h += "<line x1='170' y1='" + top + "' x2='520' y2='" + top + "' stroke='#495057' stroke-width='3' stroke-dasharray='10 6'/><text x='150' y='" + (top + 7) + "' font-size='20' font-weight='900' fill='#495057' text-anchor='end'>n=∞</text><text x='540' y='" + (top + 7) + "' font-size='20' font-weight='800' fill='#495057'>0 eV</text>";
+    for (var i = 1; i < E.length; i++) { var y = Y(E[i]); h += "<line x1='170' y1='" + y + "' x2='520' y2='" + y + "' stroke='#1c7ed6' stroke-width='4'/><text x='150' y='" + (y + 7) + "' font-size='20' font-weight='900' fill='#1864ab' text-anchor='end'>n=" + (i + 1) + "</text><text x='540' y='" + (y + 7) + "' font-size='20' font-weight='800' fill='#1864ab'>" + E[i].toFixed(2) + " eV</text>"; }
+    var y1 = 420; h += "<line x1='170' y1='" + y1 + "' x2='520' y2='" + y1 + "' stroke='#1c7ed6' stroke-width='4'/><text x='150' y='" + (y1 + 7) + "' font-size='20' font-weight='900' fill='#1864ab' text-anchor='end'>n=1</text><text x='540' y='" + (y1 + 7) + "' font-size='20' font-weight='800' fill='#1864ab'>−13.6 eV</text>";
+    h += "<path d='M60 " + (Y(-3.40) + 30) + " V" + (y1 - 20) + "' stroke='#868e96' stroke-width='3'/><text x='60' y='" + ((Y(-3.40) + y1) / 2 + 8) + "' font-size='26' font-weight='900' fill='#868e96' text-anchor='middle' style='paint-order:stroke' stroke='#fff' stroke-width='8'>≈</text>";
+    h += "<g data-step='2'>";
+    [[1, 0, "10.2"], [2, 1, "1.89"], [3, 2, "0.66"]].forEach(function (g, j) {
+      var ya = g[1] === 0 ? y1 : Y(E[g[1]]), yb = Y(E[g[0]]), x = 250 + j * 90;
+      h += "<line x1='" + x + "' y1='" + (yb + 4) + "' x2='" + x + "' y2='" + (ya - 4) + "' stroke='#e8590c' stroke-width='4'/>";
+      h += "<text x='" + (x + 8) + "' y='" + ((ya + yb) / 2 + 7 + (j === 2 ? -2 : 0)) + "' font-size='19' font-weight='900' fill='#e8590c'>" + g[2] + "</text>";
+    });
+    h += "</g><text x='750' y='446' font-size='17' fill='#868e96' text-anchor='end'>n=2와 n=1 사이는 줄여 그림(≈)</text>";
+    $("ldSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 흡수와 방출 */
+  (function () {
+    var h = "<defs>" + mk("tr-a", "#2f9e44") + mk("tr-b", "#e03131") + "</defs>";
+    function lad(x0) { var s = ""; [[340, "아래 준위"], [120, "위 준위"]].forEach(function (p) { s += "<line x1='" + x0 + "' y1='" + p[0] + "' x2='" + (x0 + 260) + "' y2='" + p[0] + "' stroke='#1c7ed6' stroke-width='5'/><text x='" + (x0 + 270) + "' y='" + (p[0] + 7) + "' font-size='19' font-weight='800' fill='#1864ab'>" + p[1] + "</text>"; }); return s; }
+    function wv(x0, y, x1) { var d = "M" + x0 + " " + y; for (var x = x0; x <= x1; x += 4) d += " L" + x + " " + (y - 12 * Math.sin((x - x0) / 9)).toFixed(1); return d; }
+    h += "<g data-step='1'>" + lad(40) + "<circle cx='170' cy='340' r='14' fill='#1c7ed6' opacity='.35'/><line x1='170' y1='320' x2='170' y2='142' stroke='#2f9e44' stroke-width='5' marker-end='url(#tr-a)'/><circle cx='170' cy='120' r='14' fill='#1c7ed6'/>";
+    h += "<path d='" + wv(10, 250, 140) + "' stroke='#2f9e44' stroke-width='4' fill='none'/><text x='20' y='220' font-size='20' font-weight='900' fill='#2f9e44'>광자 흡수</text><text x='170' y='400' font-size='22' font-weight='900' fill='#2f9e44' text-anchor='middle'>(가) 흡수</text></g>";
+    h += "<g data-step='2'>" + lad(470) + "<circle cx='600' cy='120' r='14' fill='#1c7ed6' opacity='.35'/><line x1='600' y1='140' x2='600' y2='318' stroke='#e03131' stroke-width='5' marker-end='url(#tr-b)'/><circle cx='600' cy='340' r='14' fill='#1c7ed6'/>";
+    h += "<path d='" + wv(620, 230, 840) + "' stroke='#e03131' stroke-width='4' fill='none'/><text x='700' y='200' font-size='20' font-weight='900' fill='#e03131'>광자 방출</text><text x='600' y='400' font-size='22' font-weight='900' fill='#e03131' text-anchor='middle'>(나) 방출</text></g>";
+    $("trSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 전이와 선 맞추기 */
+  (function () {
+    var E = [-13.6, -3.40, -1.51, -0.85, -0.54], top = 30, k = 70, h = "";
+    function Y(e) { return top - e * k; }
+    for (var i = 1; i < E.length; i++) { var y = Y(E[i]); h += "<line x1='90' y1='" + y + "' x2='520' y2='" + y + "' stroke='#1c7ed6' stroke-width='3'/><text x='80' y='" + (y + 7) + "' font-size='19' font-weight='900' fill='#1864ab' text-anchor='end'>n=" + (i + 1) + "</text>"; }
+    var y1 = 360; h += "<line x1='90' y1='" + y1 + "' x2='520' y2='" + y1 + "' stroke='#1c7ed6' stroke-width='3'/><text x='80' y='" + (y1 + 7) + "' font-size='19' font-weight='900' fill='#1864ab' text-anchor='end'>n=1</text><text x='540' y='" + (y1 + 7) + "' font-size='18' fill='#868e96'>(간격 줄임)</text>";
+    var T = [[3, 1.89, 656, 1], [4, 2.55, 486, 1], [5, 2.86, 434, 1]], x0 = 700, w = 660;
+    h += "<g data-step='1'><rect x='" + x0 + "' y='60' width='" + w + "' height='90' fill='#111'/>";
+    T.forEach(function (t, j) {
+      var x = 150 + j * 80, col = wl(t[2]), xs = x0 + (t[2] - 380) / 340 * w;
+      h += "<line x1='" + x + "' y1='" + Y(E[t[0] - 1]) + "' x2='" + x + "' y2='" + (Y(E[1]) - 10) + "' stroke='" + col + "' stroke-width='6'/><path d='M" + (x - 9) + " " + (Y(E[1]) - 16) + " L" + x + " " + (Y(E[1]) - 2) + " L" + (x + 9) + " " + (Y(E[1]) - 16) + " Z' fill='" + col + "'/>";
+      h += "<rect x='" + (xs - 4) + "' y='60' width='8' height='90' fill='" + col + "'/>";
+      h += "<text x='" + xs + "' y='" + (214 + j * 30) + "' font-size='19' font-weight='900' fill='#343a40' text-anchor='middle'>" + t[0] + "→2 · " + t[1] + " eV · " + t[2] + " nm</text>";
+    });
+    h += "</g>" + axis(x0, 150, w);
+    h += "<g data-step='3'><line x1='420' y1='" + (Y(E[1]) + 4) + "' x2='420' y2='" + (y1 - 14) + "' stroke='#7048e8' stroke-width='6' stroke-dasharray='10 6'/><path d='M411 " + (y1 - 20) + " L420 " + (y1 - 4) + " L429 " + (y1 - 20) + " Z' fill='#7048e8'/><text x='440' y='" + (y1 - 50) + "' font-size='20' font-weight='900' fill='#7048e8'>2→1 · 10.2 eV · 122 nm (자외선)</text></g>";
+    $("ccSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 관찰 → 근거 → 주장 + 전자구름 */
+  (function () {
+    var h = "<defs>" + mk("ag-a", "#495057") + "</defs>", box = [[20, "관찰", "기체 원자는 특정 파장의", "선 스펙트럼만 낸다", "#1c7ed6", 1], [440, "근거", "광자 에너지 = 두 준위의", "에너지 차(몇 가지뿐)", "#e8590c", 2], [860, "주장", "전자의 에너지 준위는", "양자화되어 있다", "#2f9e44", 2]];
+    box.forEach(function (b, i) {
+      h += "<g data-step='" + b[5] + "'><rect x='" + b[0] + "' y='30' width='360' height='160' rx='20' fill='#fff' stroke='" + b[4] + "' stroke-width='4'/><text x='" + (b[0] + 180) + "' y='76' font-size='26' font-weight='900' fill='" + b[4] + "' text-anchor='middle'>" + b[1] + "</text><text x='" + (b[0] + 180) + "' y='120' font-size='21' font-weight='800' fill='#343a40' text-anchor='middle'>" + b[2] + "</text><text x='" + (b[0] + 180) + "' y='152' font-size='21' font-weight='800' fill='#343a40' text-anchor='middle'>" + b[3] + "</text>";
+      if (i) h += "<line x1='" + (b[0] - 56) + "' y1='110' x2='" + (b[0] - 8) + "' y2='110' stroke='#495057' stroke-width='5' marker-end='url(#ag-a)'/>";
+      h += "</g>";
+    });
+    h += "<g data-step='3'><defs><radialGradient id='ag-c'><stop offset='0' stop-color='#4dabf7' stop-opacity='.85'/><stop offset='1' stop-color='#4dabf7' stop-opacity='0'/></radialGradient></defs><circle cx='1300' cy='245' r='52' fill='url(#ag-c)'/><circle cx='1300' cy='245' r='6' fill='#e03131'/><text x='1230' y='252' font-size='20' font-weight='900' fill='#1864ab' text-anchor='end'>전자구름 모형</text></g>";
+    $("agSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 물질의 자성 (물리학 Ⅱ-2 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .gtab { border-collapse: collapse; font-size: 27px; margin-top: 16px; width: 100%; }
+  .gtab th, .gtab td { border: 3px solid var(--line); padding: 11px 18px; text-align: left; line-height: 1.4; }
+  .gtab th { background: var(--soft); font-weight: 900; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cv-svg" viewBox="0 -60 1600 690" aria-label="작은 화살표 모양의 원자 자석들이 한쪽은 제멋대로, 다른 쪽은 한 방향으로 나란히 늘어서 있다"></svg>
+  </div>
+  <p class="kicker">물리학 · Ⅱ-2 자기 · 01</p>
+  <h1>물질의 자성</h1>
+  <p class="sub">철은 붙고 알루미늄은 안 붙는 까닭, 그리고 자석을 밀어내는 물질</p>
+  <aside class="script">
+    <p>오늘은 물질이 자석에 어떻게 반응하는지에 따라 세 무리로 나누고, 그 차이를 원자 자석으로 설명합니다. 하드디스크와 자기 부상 열차에 어떻게 쓰이는지도 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="금속이면 다 붙을까" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>금속이면 모두 자석에 붙을까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>강한 자석을 차례로 가져가 본다.</p>
+      <p class="mt">철 못 · 알루미늄 캔 · 구리 동전 · 니켈 조각</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 모두 금속이니 모두 붙는다</div>
+        <div class="opt">㉡ 붙는 것도, 붙지 않는 것도 있다</div>
+        <div class="opt">㉢ 붙지 않는 금속은 자석과 아무 상호작용이 없다</div>
+      </div>
+      <p class="small mt" data-step="1">고른 까닭을 한 문장으로 말해 보세요. 답은 수업 중에 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>‘금속은 자석에 붙는다’고 생각하는 학생이 많아요. ㉠㉡㉢ 가운데 하나에 손을 들게 합니다.</p>
+    <p data-at="1">㉡과 ㉢을 고른 학생에게 까닭을 묻고 답은 주지 않습니다. ㉢은 수업 끝까지 붙들고 갈 질문이에요.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>자기화</b><span>물질이 자석의 성질을 띠는 것</span></div>
+    <div class="card"><b>강자성체</b><span>강하게 자기화되고 자성이 남는 물질</span></div>
+    <div class="card"><b>상자성체</b><span>같은 방향으로 약하게 자기화되는 물질</span></div>
+    <div class="card"><b>반자성체</b><span>반대 방향으로 약하게 자기화되는 물질</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 원자 자석 -->
+<section class="slide" id="s-atom" data-title="원자 자석" data-part="① 자성의 근원">
+  <p class="kicker">① 자성의 근원</p>
+  <h2>원자 하나하나가 작은 자석처럼 행동한다</h2>
+  <div class="cols">
+    <div class="card">
+      <p data-step="1">자석 주위에 자기력이 작용하는 공간 = <b class="blank" data-n="1" data-step="1">자기장</b> (N극에서 나와 S극으로 들어가는 자기력선으로 나타낸다)</p>
+      <p class="mt" data-step="2">원자 속 전자의 운동 때문에 원자는 작은 자석처럼 행동한다 = <b class="blank" data-n="2" data-step="2">원자 자석</b></p>
+    </div>
+    <div class="card yel" data-step="3">
+      <h3>보통 물질이 자석이 아닌 까닭</h3>
+      <p>원자 자석들의 방향이 제멋대로 흩어져 있어 서로의 효과가 상쇄된다.</p>
+      <p class="mt">외부 자기장을 걸면 이 방향들이 달라진다 → 물질마다 반응이 다르다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지난 단원의 전기장처럼 자석 주위에도 장이 있어요.</p>
+    <p data-at="1">빈칸 1번, 자기장. 자기력선은 N극에서 나와 S극으로 들어갑니다.</p>
+    <p data-at="2">빈칸 2번, 원자 자석. 원자 속 전자의 운동이 원자 하나를 아주 작은 자석으로 만들어요. 고등학교에서는 원자가 작은 자석처럼 행동한다는 정도로 이해하면 됩니다.</p>
+    <p data-at="3">보통은 방향이 제멋대로라 전체로는 자석이 아니에요.</p>
+  </aside>
+</section>
+
+<!-- 5 자기화 -->
+<section class="slide" id="s-magnetize" data-title="자기화" data-part="① 자성의 근원">
+  <p class="kicker">① 외부 자기장 속의 물질</p>
+  <h2>자기장 속에서 원자 자석의 방향이 바뀐다</h2>
+  <div class="art">
+    <svg id="s5-svg" viewBox="0 0 1400 330" aria-label="왼쪽은 원자 자석 화살표가 제멋대로인 물질, 오른쪽은 외부 자기장 속에서 원자 자석이 자기장 방향으로 정렬된 물질"></svg>
+  </div>
+  <p data-step="1">물질이 외부 자기장 속에서 자석의 성질을 띠게 되는 것 = <b class="blank" data-n="3" data-step="1">자기화</b></p>
+  <p data-step="2">자기화되는 방향과 세기, 자기장을 없앴을 때의 모습에 따라 물질을 세 가지로 나눈다.</p>
+  <aside class="script">
+    <p>왼쪽은 외부 자기장이 없을 때, 원자 자석이 제멋대로입니다.</p>
+    <p data-at="1">빈칸 3번, 자기화. 외부 자기장을 걸면 원자 자석이 그 방향으로 돌아서며 물질 전체가 자석의 성질을 띠어요.</p>
+    <p data-at="2">얼마나 세게, 어느 방향으로 자기화되느냐에 따라 세 무리로 나눕니다.</p>
+  </aside>
+</section>
+
+<!-- 6 강자성체 -->
+<section class="slide" id="s-ferro" data-title="강자성체" data-part="② 세 가지 자성체">
+  <p class="kicker">② 강자성체</p>
+  <h2>자기 구역이 한 방향으로 정렬되며 강하게 자기화된다</h2>
+  <div class="art">
+    <svg id="s6-svg" viewBox="0 0 1400 320" aria-label="강자성체 속 여러 자기 구역. 처음에는 구역마다 방향이 다르고, 외부 자기장을 걸면 모든 구역이 같은 방향으로 정렬되며, 자기장을 없애도 대부분 정렬이 남는다"></svg>
+  </div>
+  <p data-step="1">원자 자석이 같은 방향으로 모여 있는 작은 영역 = <b class="blank" data-n="4" data-step="1">자기 구역</b></p>
+  <p data-step="2">외부 자기장 방향으로 강하게 자기화되는 물질 = <b class="blank" data-n="5" data-step="2">강자성체</b> (예: <b class="blank" data-n="6" data-step="2">철</b>, 니켈, 코발트)</p>
+  <p data-step="3">외부 자기장을 없애도 자성이 <b class="blank" data-n="7" data-step="3">남는다</b> → 영구 자석이 될 수 있다.</p>
+  <aside class="script">
+    <p>철 속을 확대하면 원자 자석이 같은 방향으로 모여 있는 작은 영역들이 있어요.</p>
+    <p data-at="1">빈칸 4번, 자기 구역. 구역끼리는 방향이 달라 전체로는 자석이 아닙니다.</p>
+    <p data-at="2">빈칸 5번 강자성체, 6번 철. 외부 자기장을 걸면 구역들이 그 방향으로 정렬돼 강하게 자기화돼요.</p>
+    <p data-at="3">빈칸 7번, 남는다. 자석에 문지른 클립이 잠시 자석이 되는 까닭입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 상자성체·반자성체 -->
+<section class="slide" id="s-para" data-title="상자성체와 반자성체" data-part="② 세 가지 자성체">
+  <p class="kicker">② 상자성체와 반자성체</p>
+  <h2>약하게, 같은 방향으로 · 약하게, 반대 방향으로</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <h3>같은 방향으로 약하게 자기화</h3>
+      <p>= <b class="blank" data-n="8" data-step="1">상자성체</b> (예: 알루미늄, 마그네슘)</p>
+      <p class="mt">자석 쪽으로 아주 약하게 끌린다. 자기장을 없애면 자성이 바로 사라진다.</p>
+    </div>
+    <div class="card blue" data-step="2">
+      <h3>반대 방향으로 약하게 자기화</h3>
+      <p>= <b class="blank" data-n="9" data-step="2">반자성체</b> (예: 구리, 금, 물)</p>
+      <p class="mt">자석을 가까이 하면 약하게 <b class="blank" data-n="10" data-step="3">밀려난다</b>. 자기장을 없애면 자성이 사라진다.</p>
+    </div>
+  </div>
+  <p class="mt" data-step="3">첫 추리의 답: ㉡ — 그리고 붙지 않는 금속도 자석과 상호작용한다(상자성체는 약하게 끌리고, 반자성체는 약하게 밀린다).</p>
+  <aside class="script">
+    <p>알루미늄 캔과 구리 동전은 자석에 붙지 않았죠. 하지만 아무 반응이 없는 것은 아니에요.</p>
+    <p data-at="1">빈칸 8번, 상자성체. 같은 방향으로 아주 약하게 자기화돼 너무 약해서 손으로는 느끼기 어려울 만큼 끌립니다.</p>
+    <p data-at="2">빈칸 9번, 반자성체. 반대 방향으로 자기화돼요.</p>
+    <p data-at="3">빈칸 10번, 밀려난다. 첫 추리 ㉢의 생각은 틀렸습니다. 다음 장면의 저울 실험으로 확인해 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 8 저울 실험 -->
+<section class="slide" id="s-scale" data-title="저울로 확인하기" data-part="② 세 가지 자성체">
+  <p class="kicker">② 저울로 확인하기</p>
+  <h2>저울 위 물체 위쪽에 강한 자석을 가까이 하면</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="저울 눈금 변화 막대: 강자성체는 눈금이 크게 줄고, 상자성체는 조금 줄고, 반자성체는 조금 늘어난다">
+      <line x1="700" y1="30" x2="700" y2="300" stroke="#495057" stroke-width="4"/>
+      <text x="700" y="22" font-size="22" font-weight="800" fill="#495057" text-anchor="middle">눈금 변화 0</text>
+      <g font-size="28" font-weight="900" fill="#161b28">
+        <text x="300" y="90" text-anchor="end">강자성체(철)</text><rect data-step="1" x="340" y="60" width="360" height="44" rx="8" fill="#e03131"/><text data-step="1" x="330" y="140" font-size="22" fill="#e03131">크게 줄어든다 — 위로 강하게 끌림</text>
+        <text x="300" y="190" text-anchor="end">상자성체(알루미늄)</text><rect data-step="2" x="640" y="160" width="60" height="44" rx="8" fill="#f59f00"/><text data-step="2" x="420" y="190" font-size="22" fill="#f59f00">조금 줄어든다</text>
+        <text x="300" y="275" text-anchor="end">반자성체(구리·물)</text><rect data-step="3" x="700" y="245" width="60" height="44" rx="8" fill="#1971c2"/><text data-step="3" x="780" y="275" font-size="22" fill="#1971c2">조금 늘어난다 — 아래로 밀림</text>
+      </g>
+      <text x="1400" y="320" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 막대 길이는 크기 비교용 개념도 · 실제 상자성·반자성 변화는 아주 작다</text>
+    </svg>
+  </div>
+  <p data-step="3">끌리는지 밀리는지로 강자성체·상자성체·반자성체를 구별할 수 있다.</p>
+  <aside class="script">
+    <p>전자저울 위에 물체를 올리고 위쪽에서 강한 자석을 가까이 가져가는 실험입니다.</p>
+    <p data-at="1">철은 위로 강하게 끌려 저울 눈금이 크게 줄어요.</p>
+    <p data-at="2">알루미늄은 아주 조금 줄어듭니다. 정밀한 저울이 있어야 보여요.</p>
+    <p data-at="3">구리나 물은 아래로 밀려 눈금이 조금 늘어납니다. 반자성체도 분명히 자석과 상호작용하죠.</p>
+  </aside>
+</section>
+
+<!-- 9 비교표 -->
+<section class="slide" id="s-table" data-title="세 자성체 비교" data-part="② 세 가지 자성체">
+  <p class="kicker">② 한눈에 비교</p>
+  <h2>세 가지 자성체</h2>
+  <table class="gtab">
+    <tr><th></th><th>강자성체</th><th>상자성체</th><th>반자성체</th></tr>
+    <tr><td>자기화 방향</td><td>외부 자기장과 같은 방향</td><td>같은 방향</td><td>반대 방향</td></tr>
+    <tr data-step="1"><td>자기화 세기</td><td>강하다</td><td>약하다</td><td>약하다</td></tr>
+    <tr data-step="1"><td>자석과의 힘</td><td>강하게 끌림</td><td>약하게 끌림</td><td>약하게 밀림</td></tr>
+    <tr data-step="2"><td>자기장을 없애면</td><td>자성이 남는다</td><td>사라진다</td><td>사라진다</td></tr>
+    <tr data-step="2"><td>예</td><td>철, 니켈, 코발트</td><td>알루미늄, 마그네슘</td><td>구리, 금, 물</td></tr>
+  </table>
+  <aside class="script">
+    <p>세 자성체를 표로 정리합니다. 학생들이 학습지에 그대로 옮기게 해도 좋아요.</p>
+    <p data-at="1">세기와 힘의 방향을 짝지어 기억하게 합니다.</p>
+    <p data-at="2">자성이 남는 것은 강자성체뿐입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 활용 -->
+<section class="slide" id="s-use" data-title="자성체의 활용" data-part="③ 생활과 산업 속 자성체">
+  <p class="kicker">③ 생활과 산업 속 자성체</p>
+  <h2>자성을 기록하고, 띄우고, 들여다보다</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card" data-step="1"><h3>💾 기록하기</h3><p>얇은 강자성체 막의 자기화 방향으로 0과 1을 기록하고, 자성이 남아 정보가 저장된다 → <b class="blank" data-n="11" data-step="1">하드디스크</b>, 교통카드 뒷면 띠</p></div>
+    <div class="card yel" data-step="2"><h3>🚄 띄우기</h3><p>자기장을 강하게 밀어내는 <b class="blank" data-n="12" data-step="2">초전도체</b>나 전자석의 자기력으로 물체를 띄운다 → 자기 부상</p></div>
+    <div class="card blue" data-step="3"><h3>🩻 들여다보기</h3><p>강한 자기장 속에서 몸속 원자핵이 내는 신호로 영상을 만든다 → <b class="blank" data-n="13" data-step="3">자기 공명 영상</b>(MRI) 장치</p></div>
+  </div>
+  <p class="small mt" data-step="3">MRI 검사실에 철로 된 물건을 가지고 들어가면 강하게 끌려 위험하다 — 강자성체의 성질 때문이다.</p>
+  <aside class="script">
+    <p>자성체는 생활과 산업 곳곳에 쓰여요.</p>
+    <p data-at="1">빈칸 11번, 하드디스크. 강자성체는 자성이 남으니 정보를 저장할 수 있습니다.</p>
+    <p data-at="2">빈칸 12번, 초전도체. 자기장을 완전히 밀어내는 성질로 자석 위에 뜹니다. 자기 부상 열차는 전자석의 힘을 함께 써요.</p>
+    <p data-at="3">빈칸 13번, 자기 공명 영상. 아주 강한 자기장을 쓰기 때문에 검사실에 철 물건을 가지고 들어가면 안 되는 까닭도 오늘 배운 강자성체로 설명할 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="확인" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>옳은 문장에 손을 드세요</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="opts">
+        <div class="opt">1. 금속은 모두 강자성체이다</div>
+        <div class="opt">2. 강자성체는 외부 자기장을 없애도 자성이 남는다</div>
+        <div class="opt">3. 반자성체는 자석과 아무 상호작용이 없다</div>
+        <div class="opt">4. 상자성체는 외부 자기장과 같은 방향으로 약하게 자기화된다</div>
+      </div>
+    </div>
+    <div class="card yel" data-step="1">
+      <h3>답: 2, 4</h3>
+      <p>1 → 알루미늄(상자성체), 구리(반자성체)도 금속이다.</p>
+      <p>3 → 반자성체는 자석에 약하게 밀린다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>네 문장을 차례로 읽고 옳다고 생각하면 손을 들게 합니다.</p>
+    <p data-at="1">2와 4가 옳습니다. 1과 3은 오늘 짚은 오개념이에요.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">원자는 작은 자석처럼 행동하고, 외부 자기장 속에서 물질은 자기화된다.</li>
+    <li data-k="2">강자성체는 자기 구역이 정렬되어 강하게 자기화되고 자성이 남는다(철·니켈·코발트).</li>
+    <li data-k="3">상자성체는 같은 방향으로 약하게, 반자성체는 반대 방향으로 약하게 자기화된다.</li>
+    <li data-k="4">하드디스크, 자기 부상, 자기 공명 영상 장치에 자성체가 쓰인다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 정보를 오래 저장하는 하드디스크의 기록 막으로 알맞은 물질은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">강자성체</div>
+        <div class="opt wrong" data-step="1">상자성체</div>
+        <div class="opt wrong" data-step="1">반자성체</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 물방울에 아주 강한 자석을 가까이 하면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 자석 쪽으로 끌려온다</div>
+        <div class="opt right" data-step="2">㉡ 자석에서 약하게 밀려난다</div>
+        <div class="opt wrong" data-step="2">㉢ 아무 일도 일어나지 않는다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 강자성체. 자기장을 없애도 자성이 남아야 기록이 유지됩니다.</p>
+    <p data-at="2">2번은 ㉡. 물은 반자성체예요. 아주 강한 자석으로 개구리를 띄운 실험도 이 성질을 이용한 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="생각해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">생각해 보기</p>
+  <h2>교실 활동 · 다음 시간</h2>
+  <div class="cols">
+    <div class="card"><h3>자석 분류 활동</h3><p>클립, 알루미늄 포일, 동전, 연필심, 스테인리스 숟가락에 자석을 대 보고 붙는 것과 붙지 않는 것으로 나눈 뒤, 붙지 않는 것은 어느 자성체일지 이야기해 보세요.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 전류의 자기 작용</h3><p>전류가 흐르는 도선 주위에도 자기장이 생길까요? 스피커와 전동기의 원리를 찾아봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>모둠별로 물건을 나누게 합니다. 스테인리스는 종류에 따라 붙기도 하고 안 붙기도 해서 좋은 토론 거리가 됩니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 원자 자석·자기 구역 그림: 한 번 그린다 */
+  (function () {
+    function arrow(x, y, ang, col, len, w) {
+      var r = ang * Math.PI / 180, dx = Math.cos(r) * len / 2, dy = Math.sin(r) * len / 2, hx = x + dx, hy = y + dy, a1 = r + 2.6, a2 = r - 2.6;
+      return "<line x1='" + (x - dx).toFixed(1) + "' y1='" + (y - dy).toFixed(1) + "' x2='" + hx.toFixed(1) + "' y2='" + hy.toFixed(1) + "' stroke='" + col + "' stroke-width='" + w + "' stroke-linecap='round'/>" +
+             "<polygon points='" + hx.toFixed(1) + "," + hy.toFixed(1) + " " + (hx + Math.cos(a1) * 12).toFixed(1) + "," + (hy + Math.sin(a1) * 12).toFixed(1) + " " + (hx + Math.cos(a2) * 12).toFixed(1) + "," + (hy + Math.sin(a2) * 12).toFixed(1) + "' fill='" + col + "'/>";
+    }
+    function rnd(i) { var x = Math.sin(i * 91.7 + 3.1) * 43758.5453; return x - Math.floor(x); }
+    /* 표지 */
+    var cv = "<g transform='translate(0,150)'>";
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) { cv += arrow(430 + c * 60, 330 + r * 50, rnd(r * 6 + c) * 360, "#adb5bd", 40, 4); cv += arrow(900 + c * 60, 330 + r * 50, 0, "#ff8787", 40, 4); }
+    cv += "</g><text x='1400' y='330' font-size='20' fill='#9aa4b5' text-anchor='end'>⚠ 원자 자석은 화살표로 나타낸 모형</text>";
+    document.getElementById("cv-svg").innerHTML = cv;
+    /* 장면 5: 자기화 */
+    var s = "<defs><marker id='s5-ar' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#1971c2'/></marker></defs>";
+    s += "<rect x='80' y='40' width='420' height='250' rx='16' fill='#f1f3f5' stroke='#adb5bd' stroke-width='3'/>";
+    for (var r2 = 0; r2 < 4; r2++) for (var c2 = 0; c2 < 6; c2++) s += arrow(130 + c2 * 64, 85 + r2 * 56, rnd(100 + r2 * 6 + c2) * 360, "#495057", 40, 4);
+    s += "<text x='290' y='320' font-size='24' font-weight='800' fill='#161b28' text-anchor='middle'>외부 자기장 없음</text>";
+    s += "<g data-step='1'><rect x='820' y='40' width='420' height='250' rx='16' fill='#fff5f5' stroke='#ff8787' stroke-width='3'/>";
+    for (var r3 = 0; r3 < 4; r3++) for (var c3 = 0; c3 < 6; c3++) s += arrow(870 + c3 * 64, 85 + r3 * 56, (rnd(200 + r3 * 6 + c3) - 0.5) * 30, "#e03131", 40, 4);
+    s += "<line x1='600' y1='165' x2='760' y2='165' stroke='#1971c2' stroke-width='6' marker-end='url(#s5-ar)'/><text x='680' y='145' font-size='22' font-weight='800' fill='#1971c2' text-anchor='middle'>외부 자기장</text>";
+    s += "<text x='1030' y='320' font-size='24' font-weight='800' fill='#161b28' text-anchor='middle'>자기장 방향으로 정렬</text></g>";
+    s += "<text x='1400' y='20' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 원자 자석 수와 정렬 정도는 모형</text>";
+    document.getElementById("s5-svg").innerHTML = s;
+    /* 장면 6: 자기 구역 */
+    function domains(x0, mode, step) {
+      var g = "<g" + (step != null ? " data-step='" + step + "'" : "") + ">";
+      var angs = mode === 0 ? [0, 90, 200, 300] : mode === 1 ? [0, 0, 0, 0] : [0, 0, 0, 40];
+      var cells = [[0, 0], [1, 0], [0, 1], [1, 1]];
+      cells.forEach(function (p, k) {
+        var x = x0 + p[0] * 160, y = 50 + p[1] * 120;
+        g += "<rect x='" + x + "' y='" + y + "' width='156' height='116' fill='" + (mode === 0 ? "#f1f3f5" : "#fff5f5") + "' stroke='#868e96' stroke-width='2'/>";
+        for (var i = 0; i < 2; i++) for (var j = 0; j < 2; j++) g += arrow(x + 44 + i * 68, y + 34 + j * 48, angs[k], mode === 0 ? "#495057" : "#e03131", 36, 4);
+      });
+      return g + "</g>";
+    }
+    var t = domains(60, 0, null) + "<text x='220' y='310' font-size='22' font-weight='800' fill='#161b28' text-anchor='middle'>처음: 구역마다 방향이 다름</text>";
+    t += "<g data-step='2'>" + domains(520, 1, null) + "<text x='680' y='310' font-size='22' font-weight='800' fill='#161b28' text-anchor='middle'>외부 자기장 → 모두 정렬</text></g>";
+    t += "<g data-step='3'>" + domains(980, 2, null) + "<text x='1140' y='310' font-size='22' font-weight='800' fill='#161b28' text-anchor='middle'>자기장 제거 → 대부분 남음</text></g>";
+    t += "<text x='1400' y='24' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 자기 구역 크기·수는 모형</text>";
+    document.getElementById("s6-svg").innerHTML = t;
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

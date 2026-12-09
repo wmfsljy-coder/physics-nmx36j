@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 빛의 굴절 (물리학 Ⅲ-1 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 14px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 27px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 20px; }
+  table.tb { border-collapse: collapse; font-size: 25px; }
+  table.tb td, table.tb th { border: 2px solid #c9d1dd; padding: 8px 16px; text-align: center; }
+  table.tb th { background: #eef2f8; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="나란한 빛이 볼록 렌즈를 지나 한 점에 모인다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">물리학 · Ⅲ-1 빛의 이해 · 02</p>
+    <h1>빛의 굴절</h1>
+    <p class="sub" data-step="1">빛이 꺾이는 까닭에서 반도체 회로를 새기는 렌즈까지</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 빛이 꺾이는 현상, 굴절을 봅니다. 볼록 렌즈가 상을 맺는 원리까지 이어집니다.</p>
+    <p data-at="1">그리고 이 원리가 스마트폰 속 반도체 회로를 새기는 데까지 쓰인다는 것을 확인합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="물에 들어간 빛은?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>물컵 속 빨대는 왜 꺾여 보일까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>물이 든 컵에 빨대를 꽂으면 수면에서 빨대가 꺾여 보입니다. 빨대에서 온 빛이 물에서 공기로 나오며 진행 방향이 바뀌기 때문이에요.</p>
+      <p class="big mt">빛이 물과 공기의 경계를 지날 때 빛의 속력은?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 그대로이고 방향만 바뀐다</div>
+        <div class="opt">㉡ 매질에 따라 속력이 달라진다</div>
+        <div class="opt">㉢ 빛은 꺾이지 않고 눈의 착각이다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>빨대가 꺾여 보이는 경험을 먼저 떠올리게 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 한 문장씩 듣습니다. 답은 주지 않습니다. 오늘 끝에 다시 고르게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>굴절</b><span>매질이 바뀌며 빛의 진행 방향이 꺾임</span></div>
+    <div class="card"><b>굴절률</b><span>매질 속에서 빛이 얼마나 느려지는지</span></div>
+    <div class="card"><b>볼록 렌즈</b><span>나란한 빛을 한 점에 모은다</span></div>
+    <div class="card"><b>실상</b><span>실제 빛이 모여 생기는 상</span></div>
+    <div class="card"><b>노광 공정</b><span>렌즈로 회로 무늬를 줄여 새긴다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 굴절 -->
+<section class="slide" id="s-refr" data-title="경계에서 꺾이는 빛" data-part="① 굴절">
+  <p class="kicker">① 빛의 굴절 · 공기에서 물로 비스듬히 들어가는 빛</p>
+  <h2>매질이 바뀌는 경계에서 빛의 진행 방향이 꺾인다</h2>
+  <div class="cols" style="grid-template-columns:760px 1fr;align-items:center">
+    <svg id="rfSvg" viewBox="0 0 760 440" width="760" height="440" aria-label="공기에서 물로 비스듬히 들어간 빛이 경계면에서 법선 쪽으로 꺾인다"></svg>
+    <div class="lines">
+      <p data-step="1">빛이 닿은 점에서 경계면에 수직으로 그은 기준선 → <b class="blank" data-n="1" data-step="1">법선</b></p>
+      <p data-step="2">매질이 바뀌며 진행 방향이 꺾이는 현상 → <b class="blank" data-n="2" data-step="2">굴절</b></p>
+      <p data-step="3">공기 → 물: 굴절한 빛이 법선 쪽으로 더 가까워진다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>공기에서 물로 비스듬히 빛을 비춘 모습입니다.</p>
+    <p data-at="1">빈칸 1번, 법선. 각도는 경계면이 아니라 이 법선을 기준으로 잽니다.</p>
+    <p data-at="2">빈칸 2번, 굴절. 빛이 경계에서 꺾여 진행합니다.</p>
+    <p data-at="3">공기에서 물로 들어갈 때는 법선 쪽으로 더 가까워지게 꺾입니다. 거꾸로 물에서 공기로 나올 때는 법선에서 멀어지게 꺾이죠. 빨대가 꺾여 보이는 까닭입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 속력과 굴절률 -->
+<section class="slide soft" id="s-speed" data-title="꺾이는 까닭은 속력" data-part="① 굴절">
+  <p class="kicker">① 빛의 굴절 · 왜 꺾일까</p>
+  <h2>물속에서 빛이 느려지기 때문에 꺾인다</h2>
+  <svg id="spSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="나란히 행진하던 줄이 비스듬히 진흙밭에 들어가면 먼저 들어간 쪽이 느려져 방향이 꺾인다. 빛의 파면도 물에서 느려져 꺾인다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">매질에 따라 빛의 <b class="blank" data-n="3" data-step="1">속력</b>이 달라져 경계에서 꺾인다</p>
+    <p class="cap" data-step="2">진공 속 빛의 속력 ÷ 매질 속 빛의 속력 → <b class="blank" data-n="4" data-step="2">굴절률</b> (물 약 1.33)</p>
+  </div>
+  <aside class="script">
+    <p>운동장에서 나란히 행진하던 줄이 비스듬히 진흙밭에 들어간다고 해 봅시다.</p>
+    <p data-at="1">먼저 진흙에 들어간 쪽이 느려지니 줄 전체가 방향을 틀게 됩니다. 빈칸 3번, 속력. 빛도 물속에서 느려지기 때문에 꺾입니다. 속력은 그대로이고 방향만 바뀐다는 생각은 틀렸어요.</p>
+    <p data-at="2">빈칸 4번, 굴절률. 진공 속 빛의 속력을 매질 속 빛의 속력으로 나눈 값입니다. 물은 약 1.33이라, 물속에서 빛의 속력은 진공의 약 4분의 3이에요. 굴절률 차이가 클수록 더 많이 꺾입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 초점 -->
+<section class="slide" id="s-focus" data-title="볼록 렌즈와 초점" data-part="② 볼록 렌즈">
+  <p class="kicker">② 볼록 렌즈 · 가운데가 두꺼운 렌즈</p>
+  <h2>광축에 나란한 빛은 렌즈를 지나 한 점에 모인다</h2>
+  <svg id="fcSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="광축에 나란히 들어온 빛이 볼록 렌즈에서 굴절해 초점 F에 모인다. 렌즈에서 초점까지가 초점 거리"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">광축에 나란한 빛이 굴절한 뒤 모이는 점 → <b class="blank" data-n="5" data-step="1">초점</b></p>
+    <p class="cap" data-step="2">렌즈 중심에서 초점까지의 거리 → <b class="blank" data-n="6" data-step="2">초점 거리</b></p>
+  </div>
+  <aside class="script">
+    <p>볼록 렌즈의 두 면에서 빛이 굴절합니다. 렌즈의 가장자리로 갈수록 더 많이 꺾여요.</p>
+    <p data-at="1">빈칸 5번, 초점. 광축에 나란히 들어온 빛이 렌즈를 지나 한 점에 모입니다. 햇빛을 돋보기로 모으던 그 점이에요. 햇빛을 모은 점을 눈으로 직접 보거나 종이를 오래 태우지 않게 합니다.</p>
+    <p data-at="2">빈칸 6번, 초점 거리. 렌즈 중심에서 초점까지의 거리입니다. 초점은 렌즈 양쪽에 같은 거리로 하나씩 있어요.</p>
+  </aside>
+</section>
+
+<!-- 7 광선 작도 -->
+<section class="slide" id="s-rays" data-title="세 광선으로 상 찾기" data-part="② 볼록 렌즈">
+  <p class="kicker">② 볼록 렌즈 · 물체 끝에서 나온 빛 세 줄기를 따라가면</p>
+  <h2>초점 바깥의 물체는 거꾸로 선 상을 맺는다</h2>
+  <svg id="rySvg" viewBox="0 0 1400 440" width="1400" height="440" aria-label="물체 끝에서 나온 세 광선: 광축에 나란한 빛은 뒤 초점을 지나고, 렌즈 중심을 지나는 빛은 직진하고, 앞 초점을 지난 빛은 광축에 나란히 나간다. 세 빛이 만나는 곳에 거꾸로 선 실상이 생긴다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="2">렌즈 중심을 지나는 빛은 꺾이지 않고 <b class="blank" data-n="7" data-step="2">직진</b>한다</p>
+    <p class="cap" data-step="4">실제 빛이 모여 생긴 거꾸로 선 상 → <b class="blank" data-n="8" data-step="4">실상</b> (스크린에 맺힌다)</p>
+  </div>
+  <aside class="script">
+    <p>물체 끝, 화살표 꼭대기에서 나온 빛 중 길을 알기 쉬운 세 줄기를 따라갑니다.</p>
+    <p data-at="1">첫째, 광축에 나란히 들어간 빛은 렌즈를 지나 뒤쪽 초점을 지납니다.</p>
+    <p data-at="2">둘째, 빈칸 7번, 직진. 렌즈 중심을 지나는 빛은 거의 꺾이지 않고 곧장 갑니다.</p>
+    <p data-at="3">셋째, 앞쪽 초점을 지나 렌즈에 들어간 빛은 광축에 나란히 나갑니다.</p>
+    <p data-at="4">세 빛이 한 점에서 만납니다. 빈칸 8번, 실상. 실제 빛이 모인 상이라 스크린에 맺히고, 거꾸로 서 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 물체 위치와 상 -->
+<section class="slide soft" id="s-trend" data-title="물체가 초점에 다가가면" data-part="② 볼록 렌즈">
+  <p class="kicker">② 볼록 렌즈 · 물체를 렌즈 쪽으로 옮겨 가며</p>
+  <h2>물체가 초점에 가까워질수록 상은 멀어지고 커진다</h2>
+  <div class="cols" style="grid-template-columns:900px 1fr;align-items:center">
+    <svg id="trSvg" viewBox="0 0 900 430" width="900" height="430" aria-label="물체 거리가 초점 거리의 3배, 2배, 1.5배일 때 실상의 거리와 크기: 작은 상, 같은 크기, 큰 상"></svg>
+    <div>
+      <table class="tb">
+        <tr><th>물체 거리</th><th>상 거리</th><th>상의 크기</th></tr>
+        <tr data-step="1"><td>3f</td><td>1.5f</td><td>절반, 거꾸로</td></tr>
+        <tr data-step="1"><td>2f</td><td>2f</td><td>같음, 거꾸로</td></tr>
+        <tr data-step="2"><td>1.5f</td><td>3f</td><td>2배, 거꾸로</td></tr>
+      </table>
+      <p class="cap mt" data-step="2">초점에 다가갈수록 상이 멀어지고 <b class="blank" data-n="9" data-step="2">커진다</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>같은 렌즈 앞에서 물체만 렌즈 쪽으로 옮겨 봅니다. f는 초점 거리예요.</p>
+    <p data-at="1">초점 거리의 3배에 두면 렌즈 뒤 1.5배 자리에 절반 크기의 실상, 2배에 두면 2배 자리에 같은 크기의 실상이 생깁니다.</p>
+    <p data-at="2">빈칸 9번, 커진다. 1.5배까지 다가가면 상은 3배 거리로 멀어지고 2배로 커집니다. 초점에 더 다가갈수록 상은 더 멀리, 더 크게 생겨요. 슬라이드 영사기나 빔 프로젝터가 이 원리입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 돋보기 -->
+<section class="slide" id="s-mag" data-title="초점 안쪽 — 돋보기" data-part="② 볼록 렌즈">
+  <p class="kicker">② 볼록 렌즈 · 물체가 초점보다 가까이 있으면</p>
+  <h2>빛이 모이지 않고 퍼져, 바로 선 큰 상이 보인다</h2>
+  <svg id="mgSvg" viewBox="0 0 1400 420" width="1400" height="420" aria-label="초점 안쪽 물체에서 나온 빛은 렌즈를 지나도 퍼져 나가고, 그 빛을 거꾸로 이은 곳에 바로 선 확대된 상이 보인다"></svg>
+  <p class="cap" data-step="2">빛이 실제로 모이지 않고, 퍼지는 빛을 거꾸로 이은 곳에 보이는 상 → <b class="blank" data-n="10" data-step="2">허상</b> (바로 선, 확대) — 돋보기</p>
+  <aside class="script">
+    <p>이번에는 물체를 초점 안쪽에 둡니다. 초점 거리의 절반 자리예요.</p>
+    <p data-at="1">렌즈를 지난 빛이 모이지 않고 퍼져 나갑니다. 스크린을 어디에 두어도 상이 맺히지 않아요.</p>
+    <p data-at="2">빈칸 10번, 허상. 눈은 퍼지는 빛을 거꾸로 이은 곳, 점선이 만나는 곳에서 빛이 온다고 보고 바로 선 큰 상을 봅니다. 이 경우 물체의 2배 크기예요. 돋보기가 이 원리입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 렌즈 절반 가리기 -->
+<section class="slide soft" id="s-half" data-title="렌즈 절반을 가리면" data-part="② 볼록 렌즈">
+  <p class="kicker">② 볼록 렌즈 · 오개념 확인</p>
+  <h2>렌즈 아래 절반을 가려도 상은 모두 맺힌다</h2>
+  <svg id="hfSvg" viewBox="0 0 1400 420" width="1400" height="420" aria-label="렌즈 아래 절반을 가려도 물체 끝에서 나온 빛이 위쪽 절반을 지나 같은 자리에 모여 상 전체가 맺히고 다만 어두워진다"></svg>
+  <p class="cap" data-step="2">물체의 각 점에서 나온 빛은 렌즈 전체로 퍼져 들어가므로, 상의 일부가 사라지지 않고 상 전체가 <b class="blank" data-n="11" data-step="2">어두워진다</b></p>
+  <aside class="script">
+    <p>렌즈 아래 절반을 종이로 가리면 상의 아래쪽 절반이 사라질까요? 잠깐 예상하게 합니다.</p>
+    <p data-at="1">물체 꼭대기에서 나온 빛은 렌즈 위쪽에도, 아래쪽에도 들어갑니다. 아래쪽을 가려도 위쪽을 지난 빛이 같은 자리에 모입니다.</p>
+    <p data-at="2">빈칸 11번, 어두워진다. 물체의 모든 점이 같은 식이라 상 전체가 그대로 맺히고, 모이는 빛의 양이 줄어 어두워질 뿐입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 노광 공정 -->
+<section class="slide" id="s-litho" data-title="반도체 회로를 새기는 렌즈" data-part="③ 첨단 기술">
+  <p class="kicker">③ 볼록 렌즈와 첨단 기술 · 포토 리소그래피</p>
+  <h2>렌즈로 회로 무늬를 줄여 웨이퍼에 새긴다</h2>
+  <div class="cols" style="grid-template-columns:720px 1fr;align-items:center">
+    <svg id="ltSvg" viewBox="0 0 720 440" width="720" height="440" aria-label="빛이 회로 무늬가 그려진 마스크를 지나 축소 투영 렌즈를 거쳐 감광액을 바른 웨이퍼에 작은 무늬로 맺힌다"></svg>
+    <div class="lines">
+      <p data-step="1">빛으로 회로 무늬를 웨이퍼에 옮기는 공정 → <b class="blank" data-n="12" data-step="1">노광 공정</b>(포토 리소그래피)</p>
+      <p data-step="2">볼록 렌즈가 마스크 무늬의 <b class="blank" data-n="13" data-step="2">축소</b>된 실상을 웨이퍼 위에 맺는다</p>
+      <p data-step="3">회로 <b class="blank" data-n="14" data-step="3">선폭</b>이 가늘수록 한 장의 웨이퍼에 더 많은 소자 → 성능 향상</p>
+      <p data-step="3" style="font-size:24px;color:#5f6b80">디스플레이 화소의 스위치(박막 트랜지스터)도 이렇게 만든다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>오늘 배운 실상이 첨단 기술의 한가운데에 있습니다.</p>
+    <p data-at="1">빈칸 12번, 노광 공정. 빛을 쬐어 회로 무늬를 웨이퍼의 감광액에 옮기는 단계예요.</p>
+    <p data-at="2">빈칸 13번, 축소. 물체가 초점 거리의 2배보다 멀리 있으면 작은 실상이 생겼죠. 마스크의 무늬를 볼록 렌즈로 줄여 웨이퍼에 맺습니다.</p>
+    <p data-at="3">빈칸 14번, 선폭. 더 가늘게 새길수록 같은 웨이퍼에서 더 많은 소자를 만들 수 있어, 기업들이 렌즈와 빛을 놓고 기술 경쟁을 합니다. 디스플레이의 화소 스위치도 이 공정으로 만듭니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 빛이 물에 들어가면" data-part="③ 첨단 기술">
+  <p class="kicker">확인</p>
+  <h2>빛이 공기에서 물로 비스듬히 들어갈 때</h2>
+  <div class="card">
+    <p class="q">일어나는 일로 옳은 것은?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 속력은 그대로이고 방향만 바뀐다</div>
+      <div class="opt right" data-step="1">㉡ 속력이 느려지고, 법선 쪽으로 꺾인다</div>
+      <div class="opt wrong" data-step="1">㉢ 속력이 빨라지고, 법선에서 멀어지게 꺾인다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 동안 생각하게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. 물의 굴절률은 약 1.33이라 물속에서 빛이 느려지고, 그 때문에 법선 쪽으로 꺾입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>속력이 바뀌어 꺾이고, 렌즈는 상을 맺는다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">매질이 바뀌면 빛의 속력이 달라져 경계에서 꺾인다(<b>굴절</b>) · 굴절률 = 진공 속 속력 ÷ 매질 속 속력</li>
+    <li data-k="2" data-step="2">볼록 렌즈: 나란한 빛을 <b>초점</b>에 모은다 · 중심을 지나는 빛은 직진</li>
+    <li data-k="3" data-step="3">초점 밖 물체 → 거꾸로 선 <b>실상</b>(초점에 가까울수록 멀고 크다) · 초점 안 → 바로 선 허상</li>
+    <li data-k="4" data-step="4">렌즈 일부를 가리면 어두워질 뿐 · <b>노광 공정</b>은 축소된 실상으로 회로를 새긴다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 실상을 맺고 있는 물체를 초점 쪽으로 조금 옮기면 상은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 렌즈에서 멀어지고 커진다</div>
+        <div class="opt wrong" data-step="1">㉡ 렌즈에 가까워지고 작아진다</div>
+        <div class="opt wrong" data-step="1">㉢ 위치와 크기가 그대로다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 굴절률이 1.5인 유리 속 빛의 속력은 진공의 몇 배?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 1.5배</div>
+        <div class="opt right" data-step="2">㉡ 약 0.67배(2/3)</div>
+        <div class="opt wrong" data-step="2">㉢ 0.5배</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 초점에 가까워질수록 상은 멀어지고 커집니다.</p>
+    <p data-at="2">2번은 ㉡. 굴절률 = 진공 속 속력 ÷ 유리 속 속력이므로, 유리 속 속력은 진공의 1 ÷ 1.5, 약 0.67배입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>창밖 풍경을 종이 위에 맺어 보자</h2>
+  <div class="cols">
+    <div class="card"><h3>볼록 렌즈로 실상 맺기</h3><p>교실 안쪽에서 볼록 렌즈를 창 쪽으로 들고, 렌즈 뒤 흰 종이를 앞뒤로 옮겨 창밖 풍경을 선명하게 맺어 보세요. 상은 어느 쪽으로 서 있나요? 렌즈 반쪽을 손으로 가리면? 생각해 볼 질문: 물속에서 눈을 뜨면 왜 흐릿하게 보일까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 빛과 물질의 이중성</h3><p>빛은 파동일까, 입자일까? 광전 효과와 물질파, 전자 현미경과 이미지 센서까지 따라갑니다.</p></div>
+  </div>
+  <aside class="script"><p>렌즈로 태양을 직접 보지 않도록 주의시킵니다. 물속 질문은 눈의 수정체와 물의 굴절률 차가 줄어드는 것과 연결해 보게 하는 열린 질문입니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  /* 얇은 볼록 렌즈 모양(중심 cx, 광축 cy, 반높이 hh) */
+  function lens(cx, cy, hh, fill) { return "<path d='M" + cx + " " + (cy - hh) + " Q" + (cx + 34) + " " + cy + " " + cx + " " + (cy + hh) + " Q" + (cx - 34) + " " + cy + " " + cx + " " + (cy - hh) + " Z' fill='" + (fill || "#a5d8ff") + "' stroke='#1971c2' stroke-width='3' opacity='.85'/>"; }
+  function arrowUp(x, y0, h, col, w) { var tip = y0 - h, s = h > 0 ? 1 : -1; return "<line x1='" + x + "' y1='" + y0 + "' x2='" + x + "' y2='" + (tip + s * 14) + "' stroke='" + col + "' stroke-width='" + (w || 6) + "'/><path d='M" + (x - 12) + " " + (tip + s * 18) + " L" + x + " " + tip + " L" + (x + 12) + " " + (tip + s * 18) + " Z' fill='" + col + "'/>"; }
+  /* 얇은 렌즈 식으로 상 위치 계산(그림용): b = a·f/(a − f), 배율 = −b/a */
+  function img(a, f) { var b = a * f / (a - f); return { b: b, m: -b / a }; }
+
+  /* 표지 */
+  (function () {
+    var h = lens(800, 260, 200, "#4dabf7");
+    [-150, -90, -30, 30, 90, 150].forEach(function (y) { h += "<path d='M120 " + (260 + y) + " H800 L1180 260' stroke='#ffd43b' stroke-width='4' fill='none' opacity='.9'/>"; });
+    h += "<g data-step='1'><circle cx='1180' cy='260' r='14' fill='#fff3bf'/><text x='1180' y='220' font-size='26' font-weight='900' fill='#ffd43b' text-anchor='middle'>초점</text></g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 공기 → 물 굴절 (입사각 50°, 굴절각: sin r = sin50°/1.33) */
+  (function () {
+    var cx = 380, cy = 210, L = 230, i = 50 * Math.PI / 180, r = Math.asin(Math.sin(i) / 1.33);
+    var h = "<defs>" + mk("rf-a", "#f59f00") + "</defs><rect x='0' y='0' width='760' height='" + cy + "' fill='#f8f9fa'/><rect x='0' y='" + cy + "' width='760' height='" + (440 - cy) + "' fill='#d0ebff'/><line x1='0' y1='" + cy + "' x2='760' y2='" + cy + "' stroke='#1971c2' stroke-width='3'/>";
+    h += "<text x='20' y='40' font-size='24' font-weight='900' fill='#495057'>공기</text><text x='20' y='" + (cy + 40) + "' font-size='24' font-weight='900' fill='#1864ab'>물</text>";
+    h += "<path d='M" + (cx - L * Math.sin(i)).toFixed(1) + " " + (cy - L * Math.cos(i)).toFixed(1) + " L" + cx + " " + cy + "' stroke='#f59f00' stroke-width='7' marker-end='url(#rf-a)'/>";
+    h += "<g data-step='1'><line x1='" + cx + "' y1='" + (cy - 190) + "' x2='" + cx + "' y2='" + (cy + 210) + "' stroke='#495057' stroke-width='3' stroke-dasharray='10 7'/><text x='" + (cx + 10) + "' y='" + (cy - 172) + "' font-size='22' font-weight='900' fill='#495057'>법선</text></g>";
+    h += "<g data-step='2'><path d='M" + cx + " " + cy + " L" + (cx + L * Math.sin(r)).toFixed(1) + " " + (cy + L * Math.cos(r)).toFixed(1) + "' stroke='#f59f00' stroke-width='7' marker-end='url(#rf-a)'/>";
+    h += "<path d='M" + cx + " " + cy + " L" + (cx + 190 * Math.sin(i)).toFixed(1) + " " + (cy + 190 * Math.cos(i)).toFixed(1) + "' stroke='#adb5bd' stroke-width='3' stroke-dasharray='8 6'/><text x='" + (cx + 190 * Math.sin(i) + 8).toFixed(1) + "' y='" + (cy + 190 * Math.cos(i) - 6).toFixed(1) + "' font-size='18' font-weight='800' fill='#868e96'>꺾이지 않았다면</text></g>";
+    h += "<g data-step='3'><path d='M" + cx + " " + (cy - 70) + " A70 70 0 0 0 " + (cx - 70 * Math.sin(i)).toFixed(1) + " " + (cy - 70 * Math.cos(i)).toFixed(1) + "' fill='none' stroke='#e8590c' stroke-width='3'/><text x='" + (cx - 12) + "' y='" + (cy - 84) + "' font-size='20' font-weight='900' fill='#e8590c' text-anchor='end'>입사각</text>";
+    h += "<path d='M" + cx + " " + (cy + 70) + " A70 70 0 0 0 " + (cx + 70 * Math.sin(r)).toFixed(1) + " " + (cy + 70 * Math.cos(r)).toFixed(1) + "' fill='none' stroke='#1971c2' stroke-width='3'/><text x='" + (cx - 12) + "' y='" + (cy + 100) + "' font-size='20' font-weight='900' fill='#1971c2' text-anchor='end'>굴절각(더 작다)</text></g>";
+    $("rfSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 행진하는 줄과 빛의 파면 */
+  (function () {
+    var h = "<rect x='0' y='0' width='660' height='360' fill='#f8f9fa'/><path d='M0 220 L660 120 V360 H0 Z' fill='#e9c46a' opacity='.5'/><text x='640' y='190' font-size='22' font-weight='900' fill='#8a5a00' text-anchor='end'>진흙밭(느림)</text><text x='30' y='40' font-size='22' font-weight='900' fill='#495057'>운동장(빠름)</text>";
+    /* 행진 줄: 경계 위에서는 간격 넓게, 아래에서는 간격 좁게 */
+    for (var k = 0; k < 6; k++) { var y = 50 + k * 36; h += "<line x1='" + (60 + k * 30) + "' y1='" + (y + 40) + "' x2='" + (260 + k * 30) + "' y2='" + y + "' stroke='#495057' stroke-width='5'/>"; }
+    h += "<g data-step='1'>";
+    for (var j = 0; j < 4; j++) { var yy = 260 + j * 24; h += "<line x1='" + (330 + j * 30) + "' y1='" + (yy + 14) + "' x2='" + (480 + j * 30) + "' y2='" + (yy - 8) + "' stroke='#c92a2a' stroke-width='5'/>"; }
+    h += "<rect x='16' y='318' width='400' height='34' rx='8' fill='#fff' opacity='.9'/><text x='26' y='343' font-size='20' font-weight='900' fill='#c92a2a'>먼저 들어간 쪽이 느려져 방향이 꺾인다</text></g>";
+    h += "<g data-step='1'><rect x='720' y='0' width='680' height='180' fill='#f8f9fa'/><rect x='720' y='180' width='680' height='180' fill='#d0ebff'/><line x1='720' y1='180' x2='1400' y2='180' stroke='#1971c2' stroke-width='3'/>";
+    var ia = 50 * Math.PI / 180, ra = Math.asin(Math.sin(ia) / 1.33), Bx = 1040, By = 180, lam = 46, lw = lam / 1.33, half = 56;
+    function wf(x, y, ang) { var ux = Math.cos(ang) * half, uy = -Math.sin(ang) * half; return "<line x1='" + (x - ux).toFixed(1) + "' y1='" + (y - uy).toFixed(1) + "' x2='" + (x + ux).toFixed(1) + "' y2='" + (y + uy).toFixed(1) + "' stroke='#f59f00' stroke-width='4'/>"; }
+    for (var w = 1; w <= 3; w++) h += wf(Bx - Math.sin(ia) * lam * w, By - Math.cos(ia) * lam * w, ia);
+    for (var v = 1; v <= 3; v++) h += wf(Bx + Math.sin(ra) * lw * v, By + Math.cos(ra) * lw * v, ra);
+    h += "<path d='M" + (Bx - Math.sin(ia) * 170).toFixed(1) + " " + (By - Math.cos(ia) * 170).toFixed(1) + " L" + Bx + " " + By + " L" + (Bx + Math.sin(ra) * 170).toFixed(1) + " " + (By + Math.cos(ra) * 170).toFixed(1) + "' stroke='#e8590c' stroke-width='3' stroke-dasharray='6 5' fill='none'/>";
+    h += "<text x='740' y='30' font-size='20' font-weight='900' fill='#495057'>공기: 파면 간격 넓음</text><text x='1390' y='350' font-size='20' font-weight='900' fill='#1864ab' text-anchor='end'>물: 느려져 간격이 좁아짐</text></g>";
+    h += "<g data-step='2'><rect x='1110' y='40' width='280' height='90' rx='16' fill='#fff' stroke='#1971c2' stroke-width='3'/><text x='1250' y='78' font-size='22' font-weight='900' fill='#1864ab' text-anchor='middle'>물의 굴절률 약 1.33</text><text x='1250' y='112' font-size='20' font-weight='800' fill='#1864ab' text-anchor='middle'>→ 빛의 속력 약 3/4</text></g>";
+    h += "<text x='720' y='350' font-size='17' fill='#868e96'>점선 = 빛의 진행 방향 · 주황 선 = 파면</text>";
+    $("spSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 초점 */
+  (function () {
+    var cx = 700, cy = 190, f = 300, h = "<defs>" + mk("fc-a", "#f59f00") + "</defs><line x1='40' y1='" + cy + "' x2='1360' y2='" + cy + "' stroke='#adb5bd' stroke-width='2' stroke-dasharray='10 6'/><text x='50' y='" + (cy - 10) + "' font-size='18' font-weight='800' fill='#868e96'>광축</text>";
+    h += lens(cx, cy, 150);
+    [-120, -60, 60, 120].forEach(function (d) { h += "<path d='M100 " + (cy + d) + " H" + cx + " L" + (cx + f) + " " + cy + " L" + (cx + f + 180) + " " + (cy - d * 180 / f) + "' stroke='#f59f00' stroke-width='4' fill='none'/>"; });
+    h += "<g data-step='1'><circle cx='" + (cx + f) + "' cy='" + cy + "' r='11' fill='#c92a2a'/><text x='" + (cx + f) + "' y='" + (cy + 44) + "' font-size='24' font-weight='900' fill='#c92a2a' text-anchor='middle'>F(초점)</text><circle cx='" + (cx - f) + "' cy='" + cy + "' r='9' fill='#c92a2a' opacity='.6'/><text x='" + (cx - f) + "' y='" + (cy + 40) + "' font-size='20' font-weight='800' fill='#c92a2a' text-anchor='middle'>F</text></g>";
+    h += "<g data-step='2'><line x1='" + cx + "' y1='" + (cy + 90) + "' x2='" + (cx + f) + "' y2='" + (cy + 90) + "' stroke='#5f3dc4' stroke-width='4'/><line x1='" + cx + "' y1='" + (cy + 76) + "' x2='" + cx + "' y2='" + (cy + 104) + "' stroke='#5f3dc4' stroke-width='4'/><line x1='" + (cx + f) + "' y1='" + (cy + 76) + "' x2='" + (cx + f) + "' y2='" + (cy + 104) + "' stroke='#5f3dc4' stroke-width='4'/><text x='" + (cx + f / 2) + "' y='" + (cy + 130) + "' font-size='22' font-weight='900' fill='#5f3dc4' text-anchor='middle'>초점 거리 f</text></g>";
+    $("fcSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 세 광선 작도 (물체 거리 1.75f) */
+  (function () {
+    var cx = 700, cy = 250, f = 220, a = 1.75 * f, ho = 110, I = img(a, f), xo = cx - a, xi = cx + I.b, hi = ho * I.m;
+    var h = "<line x1='20' y1='" + cy + "' x2='1380' y2='" + cy + "' stroke='#adb5bd' stroke-width='2' stroke-dasharray='10 6'/>" + lens(cx, cy, 170);
+    h += "<circle cx='" + (cx - f) + "' cy='" + cy + "' r='8' fill='#c92a2a'/><text x='" + (cx - f) + "' y='" + (cy + 34) + "' font-size='22' font-weight='900' fill='#c92a2a' text-anchor='middle'>F</text><circle cx='" + (cx + f) + "' cy='" + cy + "' r='8' fill='#c92a2a'/><text x='" + (cx + f) + "' y='" + (cy + 34) + "' font-size='22' font-weight='900' fill='#c92a2a' text-anchor='middle'>F</text>";
+    h += arrowUp(xo, cy, ho, "#2f9e44") + "<text x='" + xo + "' y='" + (cy + 34) + "' font-size='22' font-weight='900' fill='#2f9e44' text-anchor='middle'>물체</text>";
+    var T = cy - ho, Ti = cy - hi;
+    h += "<g data-step='1'><path d='M" + xo + " " + T + " H" + cx + " L" + xi + " " + Ti.toFixed(1) + " L" + (xi + 120) + " " + (Ti + 120 * (Ti - T) / (xi - cx)).toFixed(1) + "' stroke='#f59f00' stroke-width='4' fill='none'/><text x='" + (xo + 20) + "' y='" + (T - 12) + "' font-size='19' font-weight='800' fill='#e67700'>① 나란히 → 뒤 초점</text></g>";
+    h += "<g data-step='2'><path d='M" + xo + " " + T + " L" + (xi + 120) + " " + (T + (Ti - T) * (xi + 120 - xo) / (xi - xo)).toFixed(1) + "' stroke='#1c7ed6' stroke-width='4' fill='none'/><text x='" + (cx + 30) + "' y='" + (cy - 40) + "' font-size='19' font-weight='800' fill='#1c7ed6'>② 중심 → 직진</text></g>";
+    var yl = cy + (T - cy) * (cx - (cx - f)) / (xo - (cx - f));
+    h += "<g data-step='3'><path d='M" + xo + " " + T + " L" + cx + " " + yl.toFixed(1) + " H" + (xi + 120) + "' stroke='#7048e8' stroke-width='4' fill='none'/><text x='" + (cx + 40) + "' y='" + (yl - 12).toFixed(1) + "' font-size='19' font-weight='800' fill='#7048e8'>③ 앞 초점 → 나란히</text></g>";
+    h += "<g data-step='4'>" + arrowUp(xi, cy, hi, "#c92a2a") + "<text x='" + (xi + 20) + "' y='" + (cy + 30) + "' font-size='22' font-weight='900' fill='#c92a2a'>상(거꾸로)</text></g>";
+    h += "<text x='1390' y='24' font-size='17' fill='#868e96' text-anchor='end'>물체 거리 = 초점 거리의 1.75배로 그림 · 얇은 렌즈로 단순화</text>";
+    $("rySvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 물체 3f · 2f · 1.5f */
+  (function () {
+    var f = 70, cx = 300, h = "", rows = [[3, 1, "#1c7ed6"], [2, 1, "#2f9e44"], [1.5, 2, "#e8590c"]];
+    rows.forEach(function (r, i) {
+      var cy = 90 + i * 130, a = r[0] * f, I = img(a, f), ho = 36;
+      h += "<g data-step='" + r[1] + "'><line x1='40' y1='" + cy + "' x2='890' y2='" + cy + "' stroke='#dee2e6' stroke-width='2'/>" + lens(cx, cy, 56) + "<circle cx='" + (cx - f) + "' cy='" + cy + "' r='5' fill='#c92a2a'/><circle cx='" + (cx + f) + "' cy='" + cy + "' r='5' fill='#c92a2a'/>";
+      h += arrowUp(cx - a, cy, ho, r[2], 5) + arrowUp(cx + I.b, cy, ho * I.m, r[2], 5);
+      h += "<text x='" + (cx - a) + "' y='" + (cy + 22 + 10) + "' font-size='18' font-weight='800' fill='" + r[2] + "' text-anchor='middle'>" + r[0] + "f</text><text x='" + (cx + I.b + 14) + "' y='" + (cy + ho * -I.m + 6) + "' font-size='18' font-weight='800' fill='" + r[2] + "'>×" + Math.abs(I.m) + "</text></g>";
+    });
+    h += "<text x='890' y='422' font-size='17' fill='#868e96' text-anchor='end'>f = 초점 거리 · 얇은 렌즈로 계산해 그림</text>";
+    $("trSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 돋보기(물체 0.5f → 허상 거리 f, 2배) */
+  (function () {
+    var cx = 760, cy = 300, f = 260, a = 0.5 * f, ho = 80, I = img(a, f), xo = cx - a, xi = cx + I.b, hi = ho * I.m;
+    var h = "<line x1='20' y1='" + cy + "' x2='1380' y2='" + cy + "' stroke='#adb5bd' stroke-width='2' stroke-dasharray='10 6'/>" + lens(cx, cy, 200);
+    h += "<circle cx='" + (cx - f) + "' cy='" + cy + "' r='8' fill='#c92a2a'/><text x='" + (cx - f) + "' y='" + (cy + 34) + "' font-size='22' font-weight='900' fill='#c92a2a' text-anchor='middle'>F</text><circle cx='" + (cx + f) + "' cy='" + cy + "' r='8' fill='#c92a2a'/><text x='" + (cx + f) + "' y='" + (cy + 34) + "' font-size='22' font-weight='900' fill='#c92a2a' text-anchor='middle'>F</text>";
+    h += arrowUp(xo, cy, ho, "#2f9e44") + "<text x='" + xo + "' y='" + (cy + 34) + "' font-size='20' font-weight='900' fill='#2f9e44' text-anchor='middle'>물체</text>";
+    var T = cy - ho;
+    h += "<g data-step='1'><path d='M" + xo + " " + T + " H" + cx + " L" + (cx + f + 200) + " " + (T + (cy - T) * (f + 200) / f).toFixed(1) + "' stroke='#f59f00' stroke-width='4' fill='none'/>";
+    var slope = (T - cy) / (xo - cx);
+    h += "<path d='M" + xo + " " + T + " L" + (cx + 460) + " " + (cy + slope * 460).toFixed(1) + "' stroke='#1c7ed6' stroke-width='4' fill='none'/>";
+    h += "<text x='" + (cx + 120) + "' y='" + (cy - 120) + "' font-size='20' font-weight='800' fill='#495057'>렌즈를 지난 빛이 퍼져 나간다(모이지 않음)</text></g>";
+    h += "<g data-step='2'><path d='M" + cx + " " + T + " L" + xi + " " + (cy - hi) + "' stroke='#f59f00' stroke-width='3' stroke-dasharray='8 6'/><path d='M" + cx + " " + (cy + slope * 0) + " L" + xi + " " + (cy - hi) + "' stroke='#1c7ed6' stroke-width='3' stroke-dasharray='8 6'/>" + arrowUp(xi, cy, hi, "#c92a2a") + "<text x='" + (xi - 16) + "' y='" + (cy - hi - 10) + "' font-size='22' font-weight='900' fill='#c92a2a' text-anchor='end'>허상(바로 선, 2배)</text></g>";
+    h += "<text x='1390' y='412' font-size='17' fill='#868e96' text-anchor='end'>물체 거리 = 초점 거리의 절반으로 그림</text>";
+    $("mgSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 렌즈 아래 절반 가리기 (물체 2f → 2f 같은 크기 실상) */
+  (function () {
+    var cx = 700, cy = 220, f = 170, a = 2 * f, ho = 110, I = img(a, f), xo = cx - a, xi = cx + I.b, hi = ho * I.m, T = cy - ho, Ti = cy - hi;
+    var h = "<line x1='20' y1='" + cy + "' x2='1380' y2='" + cy + "' stroke='#adb5bd' stroke-width='2' stroke-dasharray='10 6'/>" + lens(cx, cy, 170);
+    h += arrowUp(xo, cy, ho, "#2f9e44") + "<text x='" + xo + "' y='" + (cy + 34) + "' font-size='20' font-weight='900' fill='#2f9e44' text-anchor='middle'>물체</text>";
+    h += "<g data-step='1'><rect x='" + (cx - 26) + "' y='" + cy + "' width='52' height='175' fill='#343a40'/><text x='" + (cx + 40) + "' y='" + (cy + 150) + "' font-size='20' font-weight='900' fill='#343a40'>가림판</text>";
+    [-150, -90, -30].forEach(function (yl) { var yL = cy + yl; h += "<path d='M" + xo + " " + T + " L" + cx + " " + yL + " L" + xi + " " + Ti.toFixed(1) + "' stroke='#f59f00' stroke-width='4' fill='none'/>"; });
+    [40, 100].forEach(function (yl) { var yL = cy + yl; h += "<path d='M" + xo + " " + T + " L" + (cx - 26) + " " + (T + (yL - T) * (cx - 26 - xo) / (cx - xo)).toFixed(1) + "' stroke='#adb5bd' stroke-width='3' stroke-dasharray='6 5' fill='none'/>"; });
+    h += "</g>";
+    h += "<g data-step='2'>" + arrowUp(xi, cy, hi, "#c92a2a") + "<text x='" + (xi + 20) + "' y='" + (cy + 34 + hi * 0 + 60) + "' font-size='22' font-weight='900' fill='#c92a2a'>상 전체가 그대로(어둡게)</text></g>";
+    $("hfSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 노광 장비 축소 투영 */
+  (function () {
+    var h = "<defs>" + mk("lt-a", "#7048e8") + "</defs>";
+    h += "<rect x='240' y='20' width='240' height='40' rx='8' fill='#7048e8'/><text x='360' y='48' font-size='20' font-weight='900' fill='#fff' text-anchor='middle'>빛(자외선)</text>";
+    h += "<path d='M300 64 V96 M360 64 V96 M420 64 V96' stroke='#7048e8' stroke-width='4' marker-end='url(#lt-a)'/>";
+    h += "<rect x='180' y='104' width='360' height='26' fill='#e9ecef' stroke='#495057' stroke-width='2'/>"; for (var i = 0; i < 6; i++) h += "<rect x='" + (200 + i * 56) + "' y='108' width='30' height='18' fill='#343a40'/>";
+    h += "<text x='550' y='124' font-size='20' font-weight='800' fill='#495057'>마스크(회로 무늬)</text>";
+    h += "<g data-step='2'>" + lens(360, 230, 90) + "<text x='420' y='236' font-size='20' font-weight='800' fill='#1864ab'>축소 투영 렌즈</text>";
+    h += "<path d='M190 130 L360 230 L430 340 M530 130 L360 230 L290 340' stroke='#7048e8' stroke-width='3' fill='none' opacity='.7'/></g>";
+    h += "<rect x='160' y='350' width='400' height='34' rx='6' fill='#adb5bd'/><rect x='160' y='342' width='400' height='10' fill='#ffd8a8'/><text x='570' y='374' font-size='20' font-weight='800' fill='#495057'>웨이퍼(감광액)</text>";
+    h += "<g data-step='2'>"; for (var j = 0; j < 6; j++) h += "<rect x='" + (300 + j * 21) + "' y='343' width='11' height='8' fill='#343a40'/>"; h += "</g>";
+    h += "<text x='710' y='430' font-size='17' fill='#868e96' text-anchor='end'>⚠ 실제 장비는 렌즈 여러 장 · 크기 비율은 실제와 다름</text>";
+    $("ltSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

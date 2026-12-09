@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 평형과 안정성 (물리학 Ⅰ-1 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">물리학 · Ⅰ-1 힘과 운동 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 평형과 안정성</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 알짜힘과 힘의 평형</h2>
+  <ul>
+    <li>물체에 작용하는 모든 힘을 방향까지 생각해 더한 것 → <b class="blank" data-n="1">알짜힘</b> (예: 왼쪽 300 N, 오른쪽 300 N → 0)</li>
+    <li>알짜힘이 0이면 운동 상태가 바뀌지 않는다: 정지한 물체는 계속 정지, 움직이던 물체는 <b class="blank" data-n="2">등속 직선 운동</b></li>
+    <li>알짜힘이 0인 상태 → <b class="blank" data-n="3">힘의 평형</b> (‘알짜힘이 0이면 반드시 정지’는 오해)</li>
+  </ul>
+
+  <h2>② 돌림힘과 돌림힘의 평형</h2>
+  <ul>
+    <li>회전축에서 힘의 작용선까지의 거리 → <b class="blank" data-n="4">회전 팔</b> r</li>
+    <li>물체를 회전시키는 효과 → <b class="blank" data-n="5">돌림힘</b> <span class="formula">τ = rF</span> (단위 N·m)</li>
+  </ul>
+  <table>
+    <tr><th>렌치</th><th>200 N × 0.1 m</th><th>100 N × 0.2 m</th><th>100 N × 0.3 m</th></tr>
+    <tr><th>돌림힘</th><td>20 N·m</td><td>20 N·m</td><td><b class="blank" data-n="6">30</b> N·m</td></tr>
+  </table>
+  <p>→ 힘이 크다고 돌림힘이 반드시 큰 것은 아니다. 회전 팔의 길이도 중요하다.</p>
+  <ul>
+    <li>시소: 받침점에서 2 m에 300 N이면, 반대편 3 m에 <b class="blank" data-n="7">200</b> N을 두어야 한다 (2 × 300 = 3 × 200 = 600 N·m)</li>
+    <li>반시계·시계 방향 돌림힘의 크기가 같은 상태 → <b class="blank" data-n="8">돌림힘의 평형</b></li>
+    <li>평형 상태의 두 조건: 알짜힘 = 0, 돌림힘의 합 = 0 → 시소 받침점이 위로 떠받치는 힘 = <b class="blank" data-n="9">500</b> N (시소 판 무게 무시)</li>
+  </ul>
+
+  <h2>③ 무게중심과 안정성</h2>
+  <ul>
+    <li>물체의 무게가 모두 모여 작용한다고 볼 수 있는 점 → <b class="blank" data-n="10">무게중심</b></li>
+    <li>무게중심에서 내린 연직선이 <b class="blank" data-n="11">받침면</b> 안쪽에 있으면 제자리로 돌아오고, 밖으로 나가면 넘어진다.</li>
+    <li>무게중심이 <b class="blank" data-n="12">낮을수록</b>, 받침면이 넓을수록 잘 넘어지지 않는다. 예) 짐은 아래쪽에, 오뚝이는 바닥이 무겁다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 받침점에서 1.5 m에 400 N이 있다. 반대편 2 m에 얼마를 두면 평형일까? <span class="ans">→ ㉡ 300 N</span><br>
+      ㉠ 200 N &nbsp; ㉡ 300 N &nbsp; ㉢ 400 N</p>
+    <p>2. 일정한 속력으로 곧게 달리는 자동차에 작용하는 알짜힘은? <span class="ans">→ ㉡ 0</span><br>
+      ㉠ 달리는 방향으로 일정한 힘 &nbsp; ㉡ 0</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>알짜힘이 0인 물체는 반드시 멈춰 있을까? 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 물리학 Ⅰ-1 01 평형과 안정성</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

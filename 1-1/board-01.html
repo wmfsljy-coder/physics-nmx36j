@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 평형과 안정성 (물리학 Ⅰ-1 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #f01-quiz .opt, #f01-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="f01-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="받침점 위에 수평으로 놓인 시소와 양쪽에 앉은 두 사람">
+      <path d="M800 330 L740 450 L860 450 Z" fill="#868e96"/>
+      <rect x="330" y="312" width="940" height="22" rx="8" fill="#e9c46a"/>
+      <circle cx="560" cy="240" r="34" fill="#74c0fc"/><rect x="528" y="268" width="64" height="44" rx="12" fill="#74c0fc"/>
+      <circle cx="1210" cy="250" r="28" fill="#ffa8a8"/><rect x="1184" y="274" width="52" height="38" rx="12" fill="#ffa8a8"/>
+      <line x1="800" y1="300" x2="800" y2="200" stroke="#ffd43b" stroke-width="4" stroke-dasharray="10 8"/>
+      <text x="800" y="185" fill="#ffd43b" font-size="26" font-weight="800" text-anchor="middle">받침점</text>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 사람과 시소의 크기는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">물리학 · Ⅰ 힘과 에너지 · Ⅰ-1 힘과 운동 · 01</p>
+    <h1>평형과 안정성</h1>
+    <p class="sub" data-step="1">무거운 사람과 가벼운 사람이 시소에서 균형을 잡는 법</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 물체가 움직이지도 돌지도 않는 조건인 평형과, 구조물이 잘 쓰러지지 않는 조건을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">무거운 사람이 가까이, 가벼운 사람이 멀리 앉아 있지요. 왜 이렇게 앉아야 균형이 맞는지 오늘 숫자로 답하겠다고 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="f01-hook" data-title="첫 추리 — 알짜힘이 0이면" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>힘을 모두 더해 0인 물체는 반드시 멈춰 있을까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>얼음판 위를 미끄러지는 퍽, 일정한 빠르기로 곧게 달리는 자동차, 책상 위의 책 …</p>
+      <p class="mt">이 물체들에 작용하는 힘을 모두 더하면 0이라고 하자.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>이 물체들은 모두 <b>정지</b>해 있어야 할까? 그렇게 생각한 까닭은?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 끝에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 물체를 떠올리게 합니다. 모두 힘을 더하면 0이라고 가정합니다.</p>
+    <p data-at="1">첫 추리는 답을 주지 않습니다. 정지해 있어야 하는지, 까닭과 함께 한 문장으로 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="f01-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>움직이지 않게, 돌지 않게, 넘어지지 않게</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">알짜힘과 힘의 평형</li>
+        <li data-k="②">돌림힘과 돌림힘의 평형</li>
+        <li data-k="③">무게중심과 안정성</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 덩어리로 갑니다. 움직이지 않게 하는 조건, 돌지 않게 하는 조건, 넘어지지 않게 하는 조건입니다.</p>
+  </aside>
+</section>
+
+<!-- 4 알짜힘 -->
+<section class="slide" id="f01-net" data-title="알짜힘" data-part="① 힘의 평형">
+  <p class="kicker">① 알짜힘과 힘의 평형 · 줄다리기</p>
+  <h2>힘을 모두 더한 것</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="양쪽에서 같은 크기의 힘으로 당기는 줄다리기와 힘 화살표">
+      <defs>
+        <marker id="f01n-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+        <marker id="f01n-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+      </defs>
+      <line x1="230" y1="150" x2="1170" y2="150" stroke="#8d6e63" stroke-width="10"/>
+      <rect x="680" y="125" width="40" height="50" rx="6" fill="#ffd43b"/>
+      <circle cx="200" cy="120" r="30" fill="#74c0fc"/><rect x="172" y="148" width="56" height="70" rx="14" fill="#74c0fc"/>
+      <circle cx="1200" cy="120" r="30" fill="#ffa8a8"/><rect x="1172" y="148" width="56" height="70" rx="14" fill="#ffa8a8"/>
+      <g data-step="1">
+        <line x1="680" y1="230" x2="380" y2="230" stroke="#1971c2" stroke-width="8" marker-end="url(#f01n-ab)"/>
+        <text x="530" y="275" font-size="26" font-weight="800" fill="#1971c2" text-anchor="middle">왼쪽 300 N</text>
+        <line x1="720" y1="230" x2="1020" y2="230" stroke="#e03131" stroke-width="8" marker-end="url(#f01n-ar)"/>
+        <text x="870" y="275" font-size="26" font-weight="800" fill="#e03131" text-anchor="middle">오른쪽 300 N</text>
+      </g>
+    </svg>
+  </div>
+  <p class="big center" data-step="2">물체에 작용하는 모든 힘을 더한 것 = <b class="blank" data-n="1" data-step="2">알짜힘</b> → 지금은 300 N − 300 N = 0</p>
+  <aside class="script">
+    <p>가운데 노란 표시를 두 사람이 같은 크기의 힘으로 당깁니다.</p>
+    <p data-at="1">왼쪽으로 300 N, 오른쪽으로 300 N. 힘은 방향이 있으니 화살표로 그립니다.</p>
+    <p data-at="2">방향까지 생각해 모두 더한 힘이 빈칸 1번, 알짜힘입니다. 지금은 0이에요.</p>
+  </aside>
+</section>
+
+<!-- 5 등속 -->
+<section class="slide soft" id="f01-uni" data-title="알짜힘이 0이면" data-part="① 힘의 평형">
+  <p class="kicker">① 알짜힘과 힘의 평형 · 첫 추리의 답</p>
+  <h2>알짜힘이 0이면 운동 상태가 바뀌지 않는다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>정지해 있던 물체</h3><p>계속 정지해 있다<br>예) 책상 위의 책</p></div>
+    <div class="card" data-step="2"><h3>움직이던 물체</h3><p>같은 빠르기로 같은 방향으로 계속 간다 = <b class="blank" data-n="2" data-step="2">등속 직선 운동</b><br>예) 미는 힘과 저항력이 같은 자동차</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">알짜힘이 0인 상태 = <b class="blank" data-n="3" data-step="3">힘의 평형</b> — ‘멈춤’만이 아니다</p>
+  <aside class="script">
+    <p>첫 추리의 답입니다.</p>
+    <p data-at="1">정지해 있던 물체는 계속 정지해 있습니다.</p>
+    <p data-at="2">그런데 움직이던 물체는 빈칸 2번, 등속 직선 운동을 계속합니다. 일정한 빠르기로 곧게 달리는 자동차는 미는 힘과 저항력이 같아 알짜힘이 0이에요.</p>
+    <p data-at="3">빈칸 3번, 힘의 평형. 알짜힘이 0이면 반드시 멈춰 있다는 것은 흔한 오해입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 돌림힘 -->
+<section class="slide" id="f01-tq" data-title="돌림힘" data-part="② 돌림힘">
+  <p class="kicker">② 돌림힘 · 문손잡이는 왜 경첩 반대쪽에 있을까</p>
+  <h2>물체를 돌리는 효과</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 700 400" aria-label="회전축에서 힘의 작용선까지의 거리를 회전 팔로 나타낸 렌치 그림">
+        <defs><marker id="f01t-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+        <circle cx="120" cy="250" r="44" fill="#adb5bd"/><circle cx="120" cy="250" r="12" fill="#495057"/>
+        <rect x="120" y="236" width="460" height="28" rx="10" fill="#868e96"/>
+        <text x="120" y="330" font-size="22" font-weight="800" fill="#1c3a5e" text-anchor="middle">회전축</text>
+        <g data-step="1">
+          <line x1="560" y1="230" x2="560" y2="80" stroke="#e03131" stroke-width="8" marker-end="url(#f01t-a)"/>
+          <text x="580" y="120" font-size="24" font-weight="800" fill="#e03131">힘 F</text>
+        </g>
+        <g data-step="2">
+          <line x1="120" y1="300" x2="560" y2="300" stroke="#1971c2" stroke-width="4"/>
+          <line x1="560" y1="288" x2="560" y2="312" stroke="#1971c2" stroke-width="4"/>
+          <text x="340" y="345" font-size="24" font-weight="800" fill="#1971c2" text-anchor="middle">r (축 → 힘의 작용선)</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="2">회전축에서 힘의 작용선까지의 거리 = <b class="blank" data-n="4" data-step="2">회전 팔</b></p>
+      <p class="big mt" data-step="3"><b class="blank" data-n="5" data-step="3">돌림힘</b> τ = rF</p>
+      <p class="mt" data-step="3">단위: N·m</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>렌치로 볼트를 돌린다고 해 봅시다. 왼쪽 원의 가운데가 회전축입니다.</p>
+    <p data-at="1">렌치 끝에 렌치와 수직으로 힘 F를 줍니다.</p>
+    <p data-at="2">회전축에서 힘의 작용선까지의 거리, 빈칸 4번, 회전 팔 r입니다. 힘의 작용선에 수직으로 잰 거리예요.</p>
+    <p data-at="3">빈칸 5번, 돌림힘 τ는 회전 팔과 힘의 곱 rF입니다. 단위는 N·m. 문손잡이가 경첩에서 먼 쪽에 있는 까닭이 바로 이것입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 렌치 비교 -->
+<section class="slide" id="f01-wr" data-title="힘이 크면 돌림힘도 클까" data-part="② 돌림힘">
+  <p class="kicker">② 돌림힘 · 렌치 길이 비교</p>
+  <h2>큰 힘이 늘 이기는 것은 아니다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 420" aria-label="렌치 세 가지의 돌림힘 막대그래프">
+        <line x1="80" y1="360" x2="740" y2="360" stroke="#1c3a5e" stroke-width="3"/>
+        <line x1="80" y1="360" x2="80" y2="40" stroke="#1c3a5e" stroke-width="3"/>
+        <g font-size="19" fill="#1c3a5e" text-anchor="end"><text x="70" y="366">0</text><text x="70" y="266">10</text><text x="70" y="166">20</text><text x="70" y="66">30</text></g>
+        <text x="90" y="30" font-size="19" fill="#1c3a5e">돌림힘 (N·m)</text>
+        <g data-step="1"><rect x="140" y="160" width="130" height="200" fill="#e03131"/><text x="205" y="392" font-size="20" font-weight="800" fill="#1c3a5e" text-anchor="middle">200 N × 0.1 m</text></g>
+        <g data-step="2"><rect x="330" y="160" width="130" height="200" fill="#74c0fc"/><text x="395" y="392" font-size="20" font-weight="800" fill="#1c3a5e" text-anchor="middle">100 N × 0.2 m</text></g>
+        <g data-step="3"><rect x="520" y="60" width="130" height="300" fill="#1971c2"/><text x="585" y="392" font-size="20" font-weight="800" fill="#1c3a5e" text-anchor="middle">100 N × 0.3 m</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">200 N × 0.1 m = 20 N·m</p>
+      <p class="mt" data-step="2">100 N × 0.2 m = 20 N·m (같다)</p>
+      <p class="mt" data-step="3">100 N × 0.3 m = <b class="blank" data-n="6" data-step="3">30</b> N·m</p>
+      <p class="mt" data-step="4">→ 힘이 절반이어도 회전 팔이 길면 돌림힘이 더 크다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>렌치 세 개로 같은 볼트를 돌립니다. 힘은 모두 렌치에 수직입니다.</p>
+    <p data-at="1">짧은 렌치에 200 N. 20 N·m입니다.</p>
+    <p data-at="2">두 배 긴 렌치에 절반인 100 N. 똑같이 20 N·m.</p>
+    <p data-at="3">세 배 긴 렌치에 100 N이면 빈칸 6번, 30 N·m.</p>
+    <p data-at="4">힘이 크면 돌림힘도 반드시 크다는 생각은 오해입니다. 회전 팔의 길이도 함께 봐야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 시소 -->
+<section class="slide" id="f01-see" data-title="시소의 평형" data-part="② 돌림힘">
+  <p class="kicker">② 돌림힘 · 시소에서 균형 잡기</p>
+  <h2>반시계 방향 돌림힘 = 시계 방향 돌림힘</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 380" aria-label="받침점에서 왼쪽 2 m에 300 N, 오른쪽 3 m에 모르는 힘이 걸린 시소">
+      <defs><marker id="f01s-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1c3a5e"/></marker></defs>
+      <path d="M700 204 L650 300 L750 300 Z" fill="#868e96"/>
+      <rect x="180" y="186" width="1040" height="18" rx="6" fill="#e9c46a"/>
+      <rect x="370" y="126" width="60" height="60" rx="8" fill="#74c0fc"/>
+      <rect x="1125" y="136" width="50" height="50" rx="8" fill="#ffa8a8"/>
+      <line x1="400" y1="210" x2="400" y2="300" stroke="#1c3a5e" stroke-width="6" marker-end="url(#f01s-a)"/>
+      <text x="400" y="330" font-size="26" font-weight="900" fill="#1971c2" text-anchor="middle">300 N</text>
+      <line x1="1150" y1="210" x2="1150" y2="300" stroke="#1c3a5e" stroke-width="6" marker-end="url(#f01s-a)"/>
+      <text x="1150" y="330" font-size="26" font-weight="900" fill="#e03131" text-anchor="middle">F = ?</text>
+      <g data-step="1" font-size="24" font-weight="800" fill="#1c3a5e" text-anchor="middle">
+        <line x1="400" y1="90" x2="700" y2="90" stroke="#1c3a5e" stroke-width="3"/><text x="550" y="78">2 m</text>
+        <line x1="700" y1="90" x2="1150" y2="90" stroke="#1c3a5e" stroke-width="3"/><text x="925" y="78">3 m</text>
+        <line x1="700" y1="76" x2="700" y2="104" stroke="#1c3a5e" stroke-width="3"/>
+      </g>
+      <text x="1390" y="372" font-size="18" fill="#5c677d" text-anchor="end">⚠ 시소 판의 무게는 생각하지 않습니다</text>
+    </svg>
+  </div>
+  <div class="cols">
+    <div class="card" data-step="2"><p>2 m × 300 N = 600 N·m = 3 m × F → F = <b class="blank" data-n="7" data-step="2">200</b> N</p></div>
+    <div class="card" data-step="3"><p>반시계·시계 방향 돌림힘의 크기가 같다 = <b class="blank" data-n="8" data-step="3">돌림힘의 평형</b></p></div>
+  </div>
+  <aside class="script">
+    <p>받침점 왼쪽에 300 N의 무게가 있습니다. 오른쪽에는 얼마가 있어야 할까요?</p>
+    <p data-at="1">왼쪽은 받침점에서 2 m, 오른쪽은 3 m 떨어져 있어요.</p>
+    <p data-at="2">왼쪽 돌림힘은 2 곱하기 300, 600 N·m. 오른쪽도 600이 되려면 3 m에 빈칸 7번, 200 N입니다. 가벼운 사람이 더 멀리 앉으면 됩니다.</p>
+    <p data-at="3">빈칸 8번, 돌림힘의 평형. 반시계 방향과 시계 방향 돌림힘이 같아 시소가 돌지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 두 조건 -->
+<section class="slide soft" id="f01-both" data-title="평형의 두 조건" data-part="② 돌림힘">
+  <p class="kicker">② 돌림힘 · 평형 상태</p>
+  <h2>움직이지도, 돌지도 않으려면 두 조건이 모두 필요</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>조건 1 · 알짜힘 = 0</h3><p>시소: 아래로 300 N + 200 N → 받침점이 위로 <b class="blank" data-n="9" data-step="1">500</b> N을 떠받친다</p></div>
+    <div class="card" data-step="2"><h3>조건 2 · 돌림힘의 합 = 0</h3><p>시소: 반시계 600 N·m = 시계 600 N·m</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">두 조건을 모두 만족 → 평형 상태 (예: 지레, 시소, 저울)</p>
+  <aside class="script">
+    <p>시소가 아래로 떨어지지도 않고 돌지도 않으려면 두 조건이 다 필요합니다.</p>
+    <p data-at="1">아래로 300 N과 200 N, 모두 500 N. 받침점이 위로 빈칸 9번, 500 N을 떠받쳐야 알짜힘이 0이 됩니다. 시소 판의 무게는 빼고 생각했어요.</p>
+    <p data-at="2">그리고 돌림힘의 합도 0이어야 합니다.</p>
+    <p data-at="3">두 조건을 모두 만족하면 평형 상태입니다. 지레와 윗접시 저울도 같은 원리예요.</p>
+  </aside>
+</section>
+
+<!-- 10 무게중심 -->
+<section class="slide" id="f01-cg" data-title="무게중심과 넘어짐" data-part="③ 안정성">
+  <p class="kicker">③ 무게중심과 안정성 · 기울인 건물 모형</p>
+  <h2>어디까지 기울여도 넘어지지 않을까</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 420" aria-label="무게중심에서 내린 연직선이 받침면 안에 있으면 돌아오고, 밖으로 나가면 넘어지는 두 단면도">
+      <line x1="60" y1="360" x2="1340" y2="360" stroke="#495057" stroke-width="4"/>
+      <g id="f01-tilt"></g>
+    </svg>
+  </div>
+  <div class="cols">
+    <div class="card" data-step="1"><p>물체의 무게가 모두 모여 작용한다고 볼 수 있는 점 = <b class="blank" data-n="10" data-step="1">무게중심</b></p></div>
+    <div class="card" data-step="3"><p>무게중심에서 내린 연직선이 <b class="blank" data-n="11" data-step="3">받침면</b> 안쪽에 있어야 넘어지지 않는다</p></div>
+  </div>
+  <aside class="script">
+    <p>건물 모형을 모서리 한쪽을 축으로 기울입니다. 빨간 점은 무게중심, 점선은 거기서 내린 연직선입니다.</p>
+    <p data-at="1">빈칸 10번, 무게중심. 무게가 모두 모여 작용한다고 볼 수 있는 점이에요. 왼쪽은 연직선이 바닥에 닿은 모서리보다 안쪽에 떨어져, 손을 놓으면 제자리로 돌아옵니다.</p>
+    <p data-at="2">더 기울이면 연직선이 받침 모서리 밖으로 나가고, 무게가 넘어지는 쪽으로 돌림힘을 만들어 쓰러집니다.</p>
+    <p data-at="3">빈칸 11번, 받침면. 연직선이 받침면 안에 있는지가 넘어짐을 가릅니다.</p>
+  </aside>
+</section>
+
+<!-- 11 안정성 -->
+<section class="slide soft" id="f01-stab" data-title="안정성을 높이는 법" data-part="③ 안정성">
+  <p class="kicker">③ 무게중심과 안정성 · 잘 쓰러지지 않는 구조물</p>
+  <h2>무게중심은 낮게, 받침면은 넓게</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <svg viewBox="0 0 560 270" aria-label="같은 각도로 기울였을 때 키 크고 좁은 물체는 연직선이 받침면 밖으로, 낮고 넓은 물체는 안에 남는 비교 그림">
+        <line x1="10" y1="240" x2="550" y2="240" stroke="#495057" stroke-width="3"/>
+        <g id="f01-cmp"></g>
+      </svg>
+      <p>같은 각도로 기울여도 무게중심이 <b class="blank" data-n="12" data-step="1">낮을수록</b>, 받침면이 넓을수록 연직선이 받침면 안에 남는다.</p>
+    </div>
+    <div class="card" data-step="2"><h3>생활 속 예</h3><p>트럭은 무거운 짐을 짐칸 아래쪽에 싣는다 · 오뚝이는 바닥 쪽이 무겁다 · 탑은 아래가 넓다</p></div>
+  </div>
+  <p class="note">왼쪽 그림의 두 물체는 같은 각도(30°)로 기울였습니다.</p>
+  <aside class="script">
+    <p>같은 각도로 기울인 두 물체입니다.</p>
+    <p data-at="1">키가 크고 좁은 물체는 연직선이 받침 모서리 밖으로 나갔고, 낮고 넓은 물체는 안에 남았습니다. 빈칸 12번, 무게중심이 낮을수록, 받침면이 넓을수록 안정합니다.</p>
+    <p data-at="2">생활 속 예를 함께 떠올려 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="f01-check" data-title="확인 — 문을 쉽게 여는 법" data-part="③ 안정성">
+  <p class="kicker">확인 · 무거운 철문을 여는 법</p>
+  <h2>가장 작은 힘으로 문을 열려면 어디를 밀어야 할까?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 경첩 바로 옆을 세게 민다</div>
+    <div class="opt right" data-step="1">㉡ 경첩에서 가장 먼 곳을 문에 수직으로 민다</div>
+    <div class="opt wrong" data-step="1">㉢ 어디를 밀어도 필요한 힘은 같다</div>
+  </div>
+  <p class="big center mt2" data-step="2">회전 팔이 길수록 같은 돌림힘에 필요한 힘이 줄어든다</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉡. τ = rF에서 r이 크면 F가 작아도 됩니다. 수직으로 밀어야 회전 팔이 가장 깁니다.</p>
+    <p data-at="2">㉢은 힘의 크기만 보는 오해입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="f01-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>움직이지 않게, 돌지 않게, 넘어지지 않게</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>알짜힘 = 0</b>(힘의 평형) → 정지 또는 <b>등속 직선 운동</b>을 유지한다</li>
+    <li data-k="2" data-step="2"><b>돌림힘 τ = rF</b> — 힘뿐 아니라 회전 팔의 길이도 중요하다</li>
+    <li data-k="3" data-step="3">알짜힘 = 0 그리고 돌림힘의 합 = 0 → <b>평형 상태</b> (2 m × 300 N = 3 m × 200 N)</li>
+    <li data-k="4" data-step="4">무게중심의 연직선이 <b>받침면</b> 안에 → 넘어지지 않는다 · 낮고 넓을수록 안정</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">처음 적은 첫 추리, 알짜힘이 0인 물체는 반드시 멈춰 있는지 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="f01-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 받침점에서 1.5 m에 400 N이 있다. 반대편 2 m에 얼마를 두면 평형일까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 200 N</div>
+        <div class="opt right" data-step="1">㉡ 300 N</div>
+        <div class="opt wrong" data-step="1">㉢ 400 N</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 일정한 속력으로 곧게 달리는 자동차에 작용하는 알짜힘은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 달리는 방향으로 일정한 힘</div>
+        <div class="opt right" data-step="2">㉡ 0</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 1.5 × 400 = 600 N·m, 600 ÷ 2 = 300 N.</p>
+    <p data-at="2">2번은 ㉡. 속도가 변하지 않으니 알짜힘은 0입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="f01-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>30 cm 자 시소와 의자 기울이기</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>30 cm 자 가운데를 연필 위에 올리고, 한쪽에 같은 동전 2개, 반대쪽에 1개를 놓아 수평이 되는 자리를 찾아 보자. 받침점까지 거리의 비는 몇 대 몇일까? 의자를 뒤로 기울일 때 넘어지기 직전 무게중심은 어디에 있을까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 등가속도 운동</h3><p>알짜힘이 0이 아니면 무슨 일이 생길까? F = ma와 자동차의 정지 거리를 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 자 시소로 거리의 비를 찾게 합니다. 동전 2개 쪽 거리 : 동전 1개 쪽 거리 = 1 : 2가 되는지 확인합니다(자 자체의 무게는 가운데에 있어 돌림힘을 만들지 않습니다).</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 기울인 직사각형 그리기: 오른쪽 아래 모서리(px,py)를 축으로 반시계 방향(오른쪽으로 넘어가는 방향)으로 deg 만큼 기울인다.
+     무게중심 = 사각형 가운데, 연직선은 무게중심에서 바닥까지. */
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    function mk(tag, at, p, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
+    function block(g, px, py, w, h, deg, fill, ground) {
+      var t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+      function P(x, y) { return [px + x * c + y * s, py - (-x * s + y * c)]; }   /* 축 기준 좌표(x 왼쪽이 −, y 위가 +)를 시계 방향으로 기울임 */
+      var pts = [P(-w, 0), P(0, 0), P(0, h), P(-w, h)];
+      mk("polygon", { points: pts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "), fill: fill, stroke: "#1c3a5e", "stroke-width": 3 }, g);
+      var cm = P(-w / 2, h / 2);
+      mk("circle", { cx: cm[0].toFixed(1), cy: cm[1].toFixed(1), r: 10, fill: "#e03131" }, g);
+      mk("line", { x1: cm[0].toFixed(1), y1: cm[1].toFixed(1), x2: cm[0].toFixed(1), y2: ground, stroke: "#e03131", "stroke-width": 4, "stroke-dasharray": "10 8" }, g);
+      mk("circle", { cx: px, cy: py, r: 7, fill: "#2b8a3e" }, g);
+      return cm[0] < px;   /* 연직선이 받침 모서리 안쪽(왼쪽)이면 true */
+    }
+    var g = document.getElementById("f01-tilt");
+    var a = mk("g", {}, g); block(a, 380, 360, 140, 240, 15, "#a5d8ff", 360);
+    mk("text", { x: 330, y: 400, "font-size": 22, "font-weight": 800, fill: "#2b8a3e", "text-anchor": "middle" }, a, "연직선이 받침면 안 → 제자리로");
+    var b = mk("g", { "data-step": "2" }, g); block(b, 1080, 360, 140, 240, 40, "#ffc9c9", 360);
+    mk("text", { x: 1080, y: 400, "font-size": 22, "font-weight": 800, fill: "#c92a2a", "text-anchor": "middle" }, b, "연직선이 받침면 밖 → 넘어진다");
+    var cg = document.getElementById("f01-cmp");
+    block(cg, 170, 240, 70, 190, 30, "#ffc9c9", 240);
+    block(cg, 470, 240, 190, 70, 30, "#b2f2bb", 240);
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

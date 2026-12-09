@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 빛과 물질의 이중성 (물리학 Ⅲ-1 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<style>/* 이 학습지는 내용이 많아 A4 한 장에 맞게 줄 간격을 조금 줄인다 */ p, li { line-height: 1.74; } td, th { padding: 3px 8px; line-height: 1.5; } h2 { margin: 9px 0 4px; } .write { height: 46px; }</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">물리학 · Ⅲ-1 빛의 이해 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 빛과 물질의 이중성</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 빛의 이중성</h2>
+  <ul>
+    <li>금속 표면에 빛을 비출 때 전자가 튀어나오는 현상 → <b class="blank" data-n="1">광전 효과</b> · 튀어나온 전자 → <b class="blank" data-n="2">광전자</b></li>
+    <li>빛의 진동수가 <b class="blank" data-n="3">한계 진동수</b>보다 작으면 아무리 밝아도 전자가 나오지 않는다</li>
+    <li>한계 진동수보다 크면 약한 빛도 즉시 나오고, 밝게 하면 광전자의 <b class="blank" data-n="4">개수</b>가 늘어난다</li>
+    <li>빛 에너지의 알갱이 → <b class="blank" data-n="5">광자</b> &nbsp;<span class="formula">E = hf</span> (h ≈ 6.63 × 10⁻³⁴ J·s) · 광자 하나의 에너지는 <b class="blank" data-n="6">진동수</b>에 비례</li>
+    <li>간섭(파동성)과 광전 효과(입자성)를 모두 보이는 것 → 빛의 <b class="blank" data-n="7">이중성</b> (둘 중 하나가 아니다)</li>
+  </ul>
+
+  <h2>② 물질의 이중성</h2>
+  <ul>
+    <li>입자가 나타내는 파동 → <b class="blank" data-n="8">물질파</b> &nbsp;<span class="formula">λ = h / (mv)</span> (드브로이)</li>
+    <li>질량과 속력이 클수록 물질파 파장은 <b class="blank" data-n="9">짧아진다</b></li>
+  </ul>
+  <table>
+    <tr><th style="width:18%"></th><th>질량</th><th>속력</th><th>물질파 파장</th></tr>
+    <tr><td>전자</td><td>9.1 × 10⁻³¹ kg</td><td>1.0 × 10⁶ m/s</td><td>약 7.3 × 10⁻¹⁰ m (원자 크기 정도)</td></tr>
+    <tr><td>야구공</td><td>0.15 kg</td><td>40 m/s</td><td>약 1.1 × 10⁻³⁴ m (관측 불가)</td></tr>
+  </table>
+  <ul>
+    <li>전자를 이중 슬릿에 보내면 점으로 도착하지만 모이면 <b class="blank" data-n="10">간섭</b> 무늬 → 전자도 파동성을 가진다</li>
+  </ul>
+
+  <h2>③ 이중성의 활용</h2>
+  <ul>
+    <li>전자 현미경: 물체보다 <b class="blank" data-n="11">파장</b>이 길면 상이 흐려진다 → 파장이 아주 짧은 전자의 물질파를 쓴다</li>
+    <li>전자석 코일로 전자선을 모으는 장치 → <b class="blank" data-n="12">자기렌즈</b> · 투과 전자 현미경(내부), 주사 전자 현미경(표면 입체)</li>
+    <li>이미지 센서: 광센서에서 광전 효과 → 광자 수에 비례하는 광전자 → 화소마다 빛의 <b class="blank" data-n="13">세기</b>를 전기 신호로</li>
+    <li>광센서는 색을 모르므로 빨강·초록·파랑 <b class="blank" data-n="14">컬러 필터</b>로 색을 얻는다</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 진동수 6.0 × 10¹⁴ Hz인 빛의 광자 하나의 에너지는? <span class="ans">→ ㉡</span> &nbsp; ㉠ 약 1.1 × 10⁻⁴⁸ J &nbsp; ㉡ 약 4.0 × 10⁻¹⁹ J &nbsp; ㉢ 약 9.0 × 10⁻²⁰ J</p>
+    <p>2. 같은 속력의 전자와 양성자 중 물질파 파장이 더 긴 것은? <span class="ans">→ ㉠</span> &nbsp; ㉠ 전자 &nbsp; ㉡ 양성자 &nbsp; ㉢ 같다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>밝은 빨간 빛으로는 전자가 안 나오는데 약한 자외선으로는 나오는 까닭을 ‘광자’와 ‘진동수’를 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 물리학 Ⅲ-1 03 빛과 물질의 이중성</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

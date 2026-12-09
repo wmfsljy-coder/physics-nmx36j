@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 빛과 물질의 이중성 (물리학 Ⅲ-1 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 14px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 30px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 22px; }
+  table.tb { border-collapse: collapse; font-size: 25px; }
+  table.tb td, table.tb th { border: 2px solid #c9d1dd; padding: 8px 16px; text-align: center; }
+  table.tb th { background: #eef2f8; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="파동 모양의 빛이 알갱이로도 그려지고, 금속판에서 전자가 튀어나온다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">물리학 · Ⅲ-1 빛의 이해 · 03</p>
+    <h1>빛과 물질의 이중성</h1>
+    <p class="sub" data-step="1">빛은 알갱이처럼, 전자는 물결처럼 — 스마트폰 카메라와 전자 현미경의 원리</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간 간섭에서 빛은 분명히 파동이었습니다. 오늘은 빛이 알갱이처럼 행동하는 장면을 봅니다.</p>
+    <p data-at="1">거꾸로 전자 같은 알갱이가 물결처럼 행동하는 장면도 봅니다. 그 둘이 스마트폰 카메라와 전자 현미경에 쓰입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="밝은 빨간 빛이면?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>아주 밝은 빨간 빛이면 전자가 튀어나올까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>어떤 금속판에 약한 자외선을 비추면 전자가 바로 튀어나옵니다. 그런데 같은 금속판에 빨간 빛을 비추면 전자가 나오지 않습니다.</p>
+      <p class="big mt">빨간 빛을 아주 밝게 하면 어떻게 될까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 충분히 밝게 하면 튀어나온다</div>
+        <div class="opt">㉡ 오래 비추면 언젠가 튀어나온다</div>
+        <div class="opt">㉢ 아무리 밝게 해도 나오지 않는다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>파동이라면 에너지가 쌓이니 밝게 하거나 오래 비추면 될 것 같죠. 그 직관을 먼저 꺼내게 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 한 문장씩 듣습니다. 답은 주지 않습니다. 확인 장면에서 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>광전 효과</b><span>빛을 받은 금속에서 전자가 튀어나옴</span></div>
+    <div class="card"><b>광자</b><span>에너지 hf를 가진 빛 알갱이</span></div>
+    <div class="card"><b>물질파</b><span>입자가 나타내는 파동, λ = h/(mv)</span></div>
+    <div class="card"><b>전자 현미경</b><span>짧은 전자 물질파로 작은 것을 본다</span></div>
+    <div class="card"><b>이미지 센서</b><span>빛을 전기 신호로 바꾸는 카메라 칩</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 광전 효과 -->
+<section class="slide" id="s-pe" data-title="빛을 받은 금속에서 전자가" data-part="① 빛의 이중성">
+  <p class="kicker">① 빛의 입자성 · 광전 효과</p>
+  <h2>금속에 빛을 비추면 전자가 튀어나오기도 한다</h2>
+  <div class="cols" style="grid-template-columns:760px 1fr;align-items:center">
+    <svg id="peSvg" viewBox="0 0 760 430" width="760" height="430" aria-label="빛이 금속판에 닿으면 금속판에서 전자가 튀어나온다"></svg>
+    <div class="lines">
+      <p data-step="1">금속 표면에 빛을 비출 때 전자가 튀어나오는 현상 → <b class="blank" data-n="1" data-step="1">광전 효과</b></p>
+      <p data-step="2">이때 튀어나온 전자 → <b class="blank" data-n="2" data-step="2">광전자</b></p>
+      <p data-step="3">그런데 어떤 빛은 아무리 비춰도 전자가 나오지 않는다. 무엇이 다를까?</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>금속판에 빛을 비춥니다. 금속 속에는 비교적 자유롭게 움직이는 전자가 많습니다.</p>
+    <p data-at="1">빈칸 1번, 광전 효과. 빛을 받은 금속 표면에서 전자가 튀어나오는 현상입니다.</p>
+    <p data-at="2">빈칸 2번, 광전자. 튀어나온 전자를 이렇게 부릅니다.</p>
+    <p data-at="3">그런데 실험해 보면 어떤 빛으로는 전자가 전혀 나오지 않습니다. 무엇이 다른지 다음 장면에서 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 진동수 vs 밝기 -->
+<section class="slide soft" id="s-freq" data-title="밝기가 아니라 진동수" data-part="① 빛의 이중성">
+  <p class="kicker">① 빛의 입자성 · 무엇이 전자를 꺼낼까</p>
+  <h2>전자가 나오는지는 밝기가 아니라 진동수가 정한다</h2>
+  <svg id="frSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="진동수가 한계 진동수보다 작은 빛은 약하든 밝든 전자가 나오지 않고, 큰 빛은 약해도 바로 나오며 밝으면 더 많이 나온다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">진동수가 <b class="blank" data-n="3" data-step="1">한계 진동수</b>보다 작으면 아무리 밝아도 전자가 나오지 않는다</p>
+    <p class="cap" data-step="3">한계 진동수보다 크면 약한 빛도 즉시 나오고, 밝게 하면 광전자의 <b class="blank" data-n="4" data-step="3">개수</b>가 늘어난다</p>
+  </div>
+  <aside class="script">
+    <p>같은 금속판에 진동수가 다른 두 빛을, 약하게 또 밝게 비춰 본 결과를 정리합니다.</p>
+    <p data-at="1">빈칸 3번, 한계 진동수. 진동수가 이 값보다 작은 빛은 약하든 아주 밝든 전자를 하나도 꺼내지 못합니다.</p>
+    <p data-at="2">한계 진동수보다 큰 빛은 아주 약해도 비추자마자 전자가 나옵니다. 기다릴 필요가 없어요.</p>
+    <p data-at="3">빈칸 4번, 개수. 밝게 하면 튀어나오는 광전자의 개수가 늘어납니다. 파동이라면 밝게 하거나 오래 비추면 에너지가 쌓여야 하는데, 결과는 그렇지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 광자 -->
+<section class="slide" id="s-photon" data-title="빛 알갱이, 광자" data-part="① 빛의 이중성">
+  <p class="kicker">① 빛의 입자성 · 아인슈타인의 광양자설</p>
+  <h2>빛은 에너지 hf를 가진 알갱이의 흐름이다</h2>
+  <div class="cols" style="grid-template-columns:780px 1fr;align-items:center">
+    <svg id="phSvg" viewBox="0 0 780 430" width="780" height="430" aria-label="빨간 빛의 광자는 에너지가 작아 전자 하나를 떼어 내지 못하고, 자외선 광자는 에너지가 커서 전자 하나를 떼어 낸다"></svg>
+    <div class="lines">
+      <p data-step="1">빛 에너지의 알갱이 → <b class="blank" data-n="5" data-step="1">광자</b></p>
+      <p data-step="2"><span class="fml">E = hf</span> &nbsp;h ≈ 6.63 × 10⁻³⁴ J·s</p>
+      <p data-step="2">광자 하나의 에너지는 빛의 <b class="blank" data-n="6" data-step="2">진동수</b>에 비례한다</p>
+      <p data-step="3" style="font-size:25px">예) f = 5.0 × 10¹⁴ Hz → E ≈ 3.3 × 10⁻¹⁹ J</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>아인슈타인은 빛을 연속된 물결이 아니라 알갱이의 흐름으로 보았습니다.</p>
+    <p data-at="1">빈칸 5번, 광자. 빛 에너지의 알갱이입니다. 광자 하나가 전자 하나에 에너지를 한꺼번에 줍니다.</p>
+    <p data-at="2">빈칸 6번, 진동수. 광자 하나의 에너지는 E = hf, 진동수에 비례합니다. h는 플랑크 상수, 약 6.63 × 10⁻³⁴ J·s입니다. 진동수가 작은 빨간 빛의 광자는 하나하나가 약해서, 아무리 많이 와도 전자 하나를 떼어 내지 못합니다. 밝다는 것은 광자가 많다는 뜻이에요.</p>
+    <p data-at="3">계산 예: 진동수 5.0 × 10¹⁴ Hz인 빛의 광자는 6.63 × 10⁻³⁴ × 5.0 × 10¹⁴, 약 3.3 × 10⁻¹⁹ J입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 빛의 이중성 -->
+<section class="slide soft" id="s-dual" data-title="파동이면서 입자" data-part="① 빛의 이중성">
+  <p class="kicker">① 빛의 이중성 · 둘 중 하나가 아니다</p>
+  <h2>간섭은 파동으로, 광전 효과는 입자로 설명된다</h2>
+  <svg id="duSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="왼쪽: 이중 슬릿 간섭무늬는 파동성, 오른쪽: 광전 효과는 입자성, 가운데: 빛은 두 성질을 모두 가진다"></svg>
+  <p class="cap" data-step="2">빛이 파동성과 입자성을 모두 가지는 것 → 빛의 <b class="blank" data-n="7" data-step="2">이중성</b> (실험에 따라 한쪽 성질이 드러난다)</p>
+  <aside class="script">
+    <p>지난 시간 이중 슬릿 간섭무늬는 파동으로만 설명됐습니다. 오늘 광전 효과는 알갱이로만 설명됩니다.</p>
+    <p data-at="1">그럼 빛은 둘 중 무엇일까요? 하나를 골라야 한다고 생각하기 쉽지만 그렇지 않습니다.</p>
+    <p data-at="2">빈칸 7번, 이중성. 빛은 두 성질을 모두 가지며, 어떤 실험을 하느냐에 따라 한쪽 성질이 드러납니다.</p>
+  </aside>
+</section>
+
+<!-- 8 물질파 -->
+<section class="slide" id="s-matter" data-title="입자도 파동이다 — 물질파" data-part="② 물질의 이중성">
+  <p class="kicker">② 물질의 이중성 · 드브로이의 생각</p>
+  <h2>빛이 입자라면, 전자 같은 입자도 파동일 수 있다</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div class="lines">
+      <p data-step="1">입자가 나타내는 파동 → <b class="blank" data-n="8" data-step="1">물질파</b></p>
+      <p data-step="1"><span class="fml">λ = h / (mv)</span> &nbsp;m 질량, v 속력</p>
+      <p data-step="3">질량과 속력이 클수록 물질파 파장은 <b class="blank" data-n="9" data-step="3">짧아진다</b></p>
+    </div>
+    <div data-step="2">
+      <table class="tb">
+        <tr><th></th><th>전자</th><th>야구공</th></tr>
+        <tr><td>질량</td><td>9.1 × 10⁻³¹ kg</td><td>0.15 kg</td></tr>
+        <tr><td>속력</td><td>1.0 × 10⁶ m/s</td><td>40 m/s</td></tr>
+        <tr><td>파장</td><td><b>약 7.3 × 10⁻¹⁰ m</b></td><td><b>약 1.1 × 10⁻³⁴ m</b></td></tr>
+      </table>
+      <p class="cap mt" style="font-size:25px">전자의 파장은 원자 크기 정도 · 야구공은 너무 짧아 파동성이 드러나지 않는다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>빛이 입자성을 가진다는 것이 알려지자 드브로이는 거꾸로 생각했습니다.</p>
+    <p data-at="1">빈칸 8번, 물질파. 질량 m인 입자가 속력 v로 움직이면 파장 λ = h/(mv)인 파동의 성질을 가진다고 제안했습니다.</p>
+    <p data-at="2">전자가 1.0 × 10⁶ m/s로 움직이면 파장은 약 7.3 × 10⁻¹⁰ m, 원자 크기 정도입니다. 40 m/s 야구공은 약 1.1 × 10⁻³⁴ m라, 너무 짧아 파동성을 볼 수 없습니다.</p>
+    <p data-at="3">빈칸 9번, 짧아진다. 질량이나 속력이 클수록 파장은 짧아집니다. 그래서 일상의 물체에서는 파동성이 보이지 않아요.</p>
+  </aside>
+</section>
+
+<!-- 9 전자 간섭 -->
+<section class="slide soft" id="s-edbl" data-title="전자의 이중 슬릿" data-part="② 물질의 이중성">
+  <p class="kicker">② 물질의 이중성 · 물질파가 있다는 증거</p>
+  <h2>전자를 이중 슬릿에 보내면 줄무늬가 생긴다</h2>
+  <svg id="edSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="전자가 스크린에 하나씩 점으로 도착하지만, 많이 모이면 밝고 어두운 간섭무늬가 나타난다"></svg>
+  <p class="cap" data-step="3">도착은 점(입자)으로, 모인 분포는 <b class="blank" data-n="10" data-step="3">간섭</b> 무늬(파동)로 → 전자도 이중성을 가진다(물질의 이중성)</p>
+  <aside class="script">
+    <p>전자를 이중 슬릿에 보내고 스크린에 닿는 곳을 기록합니다.</p>
+    <p data-at="1">처음 몇 개는 아무 데나 점으로 찍히는 것처럼 보입니다. 하나하나는 입자처럼 도착해요.</p>
+    <p data-at="2">수백 개가 모이면 많이 찍히는 곳과 거의 안 찍히는 곳이 보이기 시작합니다.</p>
+    <p data-at="3">빈칸 10번, 간섭. 수천 개가 모이면 빛의 이중 슬릿과 같은 줄무늬가 됩니다. 전자가 파동처럼 두 슬릿을 지났다는 증거입니다. 전자 외에 양성자, 중성자에서도 확인되었습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 전자 현미경 -->
+<section class="slide" id="s-em" data-title="전자 현미경" data-part="③ 이중성의 활용">
+  <p class="kicker">③ 이중성의 활용 · 전자 현미경</p>
+  <h2>파장이 짧은 전자로 광학 현미경이 못 보는 것을 본다</h2>
+  <svg id="emSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="파장이 긴 가시광선은 작은 두 점을 구별하지 못해 흐리게 보이고, 파장이 짧은 전자파는 두 점을 또렷하게 구별한다. 전자석 코일로 만든 자기렌즈가 전자선을 모은다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">관찰하려는 물체보다 <b class="blank" data-n="11" data-step="1">파장</b>이 길면 상이 흐려진다 → 가시광선(약 400~700 nm)의 한계</p>
+    <p class="cap" data-step="3">전자석 코일로 전자선을 모으는 장치 → <b class="blank" data-n="12" data-step="3">자기렌즈</b> · 투과형(내부 2차원), 주사형(표면 3차원)</p>
+  </div>
+  <aside class="script">
+    <p>현미경으로 아주 작은 것을 보려 할 때 걸림돌은 배율이 아니라 파장입니다.</p>
+    <p data-at="1">빈칸 11번, 파장. 물체보다 파장이 길면 가까운 두 점이 한 덩어리로 흐려집니다. 가시광선 파장은 약 400~700 nm라, 이보다 작은 구조는 광학 현미경으로 또렷이 볼 수 없습니다.</p>
+    <p data-at="2">전자를 빠르게 하면 물질파 파장이 가시광선보다 훨씬 짧아집니다. 그래서 바이러스나 세포 속 작은 구조, 반도체 소자도 볼 수 있습니다.</p>
+    <p data-at="3">빈칸 12번, 자기렌즈. 유리 렌즈 대신 전자석 코일이 전자선의 길을 휘게 해 한 점에 모읍니다. 얇은 시료를 통과시키는 투과 전자 현미경은 내부를, 표면을 훑는 주사 전자 현미경은 입체적인 표면을 보여 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 11 이미지 센서 -->
+<section class="slide soft" id="s-sensor" data-title="이미지 센서" data-part="③ 이중성의 활용">
+  <p class="kicker">③ 이중성의 활용 · 스마트폰 카메라의 이미지 센서</p>
+  <h2>빛 알갱이를 전자로 바꾸어 영상을 저장한다</h2>
+  <div class="cols" style="grid-template-columns:800px 1fr;align-items:center">
+    <svg id="isSvg" viewBox="0 0 800 430" width="800" height="430" aria-label="렌즈를 지난 빛이 컬러 필터를 거쳐 광센서에 닿고, 광자 수에 비례하는 광전자가 생겨 화소마다 빛의 세기가 전기 신호로 저장된다"></svg>
+    <div class="lines">
+      <p data-step="1">광센서에 닿은 빛 → 광전 효과로 광전자 발생</p>
+      <p data-step="2">광자 수에 비례하는 광전자 → 화소마다 빛의 <b class="blank" data-n="13" data-step="2">세기</b>를 전기 신호로</p>
+      <p data-step="3">광센서는 색을 모르므로 빨강·초록·파랑 <b class="blank" data-n="14" data-step="3">컬러 필터</b>를 얹어 색을 얻는다</p>
+      <p data-step="3" style="font-size:24px;color:#5f6b80">광센서를 작게, 많이 배열할수록 고화질</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>필름 없이 사진이 저장되는 비밀은 카메라 안의 이미지 센서입니다. 수많은 광센서가 바둑판처럼 늘어서 있어요.</p>
+    <p data-at="1">빛이 광센서에 닿으면 광전 효과로 광전자가 생깁니다. 빛의 입자성을 쓰는 것이죠.</p>
+    <p data-at="2">빈칸 13번, 세기. 광자가 많이 들어온 화소일수록 광전자가 많이 생겨, 화소마다 빛의 세기가 전기 신호로 기록됩니다.</p>
+    <p data-at="3">빈칸 14번, 컬러 필터. 광센서는 세기만 재므로 빨강, 초록, 파랑 필터를 얹어 각 색의 세기를 재고, 이웃 화소의 값을 합쳐 색을 정합니다. 흔한 배열은 초록이 두 배 많은 모양이에요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 밝은 빨간 빛" data-part="③ 이중성의 활용">
+  <p class="kicker">확인 · 도입의 질문</p>
+  <h2>빨간 빛으로 전자가 안 나오는 금속판에</h2>
+  <div class="card">
+    <p class="q">빨간 빛을 아주 밝게 비추면?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 충분히 밝게 하면 튀어나온다</div>
+      <div class="opt wrong" data-step="1">㉡ 오래 비추면 언젠가 튀어나온다</div>
+      <div class="opt right" data-step="1">㉢ 아무리 밝게 해도 나오지 않는다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>도입에서 고른 답을 떠올리게 하고 다시 고르게 합니다.</p>
+    <p data-at="1">㉢입니다. 밝게 하면 광자 수만 늘고 광자 하나의 에너지 hf는 그대로라, 진동수가 한계 진동수보다 작으면 전자를 떼어 내지 못합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>빛도 물질도 파동성과 입자성을 함께 가진다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>광전 효과</b>: 한계 진동수보다 큰 빛만 전자를 꺼낸다 · 밝기는 광전자 개수를 바꾼다</li>
+    <li data-k="2" data-step="2">빛은 <b>광자</b>의 흐름(E = hf)이면서 간섭하는 파동 → 빛의 이중성</li>
+    <li data-k="3" data-step="3">입자도 파동성을 가진다: <b>물질파</b> λ = h/(mv) · 전자의 간섭무늬가 증거</li>
+    <li data-k="4" data-step="4"><b>전자 현미경</b>은 짧은 물질파 파장, <b>이미지 센서</b>는 광전 효과를 쓴다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 진동수 6.0 × 10¹⁴ Hz인 빛의 광자 하나의 에너지는? (h = 6.63 × 10⁻³⁴ J·s)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 약 1.1 × 10⁻⁴⁸ J</div>
+        <div class="opt right" data-step="1">㉡ 약 4.0 × 10⁻¹⁹ J</div>
+        <div class="opt wrong" data-step="1">㉢ 약 9.0 × 10⁻²⁰ J</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 같은 속력으로 움직이는 전자와 양성자 중 물질파 파장이 더 긴 것은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 전자</div>
+        <div class="opt wrong" data-step="2">㉡ 양성자</div>
+        <div class="opt wrong" data-step="2">㉢ 둘이 같다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. E = hf = 6.63 × 10⁻³⁴ × 6.0 × 10¹⁴ ≈ 3.98 × 10⁻¹⁹, 약 4.0 × 10⁻¹⁹ J입니다.</p>
+    <p data-at="2">2번은 ㉠. λ = h/(mv)에서 속력이 같으면 질량이 작은 전자의 파장이 더 깁니다. 양성자 질량은 전자의 약 1800배예요.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>화면 속 빨강·초록·파랑을 찾아보자</h2>
+  <div class="cols">
+    <div class="card"><h3>돋보기로 화면 보기</h3><p>스마트폰이나 모니터의 흰 부분을 돋보기로 가까이 보세요. 어떤 색 점들이 모여 흰색을 만드나요? 카메라의 컬러 필터와 무엇이 닮았나요? 생각해 볼 질문: 날아가는 야구공은 왜 간섭무늬를 만들지 않을까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · Ⅲ-2 01 에너지 준위</h3><p>원자 속 전자의 에너지는 아무 값이나 가질 수 있을까? 원자가 내는 빛의 색이 정해져 있는 까닭을 따라갑니다.</p></div>
+  </div>
+  <aside class="script"><p>화면의 화소는 빛을 내는 쪽, 카메라 필터는 빛을 받는 쪽이라는 차이도 짚어 줍니다. 야구공 질문은 물질파 파장이 너무 짧다는 것과 연결하는 열린 질문입니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  /* 사인파 경로: x0→x1, 중심 y, 진폭 A, 파장 L */
+  function wave(x0, x1, y, A, L) { var d = "M" + x0 + " " + y; for (var x = x0; x <= x1; x += 4) d += " L" + x + " " + (y - A * Math.sin(2 * Math.PI * (x - x0) / L)).toFixed(1); return d; }
+  /* 기울어진 사인파: 시작점 (x0,y0)에서 각도 ang 방향으로 길이 len */
+  function wave2(x0, y0, ang, len, A, L) { var c = Math.cos(ang), s = Math.sin(ang), d = ""; for (var t = 0; t <= len; t += 4) { var w = A * Math.sin(2 * Math.PI * t / L), x = x0 + t * c - w * s, y = y0 + t * s + w * c; d += (t ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } return d; }
+  function electron(x, y, r) { return "<circle cx='" + x + "' cy='" + y + "' r='" + (r || 13) + "' fill='#1c7ed6'/><text x='" + x + "' y='" + (y + 7) + "' font-size='20' font-weight='900' fill='#fff' text-anchor='middle'>−</text>"; }
+  function photon(x, y, col, r) { return "<circle cx='" + x + "' cy='" + y + "' r='" + r + "' fill='" + col + "' opacity='.9'/>"; }
+
+  /* 표지 */
+  (function () {
+    var h = "<rect x='980' y='120' width='60' height='320' fill='#868e96'/><text x='1010' y='480' font-size='24' font-weight='800' fill='#ced4da' text-anchor='middle'>금속판</text>";
+    h += "<path d='" + wave(120, 560, 260, 40, 110) + "' stroke='#b197fc' stroke-width='6' fill='none'/>";
+    for (var i = 0; i < 4; i++) h += photon(640 + i * 85, 260, "#b197fc", 18);
+    h += "<g data-step='1'>" + electron(1150, 190, 16) + electron(1240, 300, 16) + "<path d='M1050 230 L1125 200 M1050 280 L1215 300' stroke='#74c0fc' stroke-width='4' stroke-dasharray='8 6'/>";
+    h += "<path d='" + wave(1270, 1540, 190, 16, 50) + "' stroke='#74c0fc' stroke-width='4' fill='none'/></g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 광전 효과 장치 */
+  (function () {
+    var h = "<defs>" + mk("pe-a", "#7048e8") + mk("pe-b", "#1c7ed6") + "</defs>";
+    h += "<rect x='420' y='80' width='50' height='300' rx='6' fill='#868e96'/><text x='445' y='412' font-size='22' font-weight='900' fill='#495057' text-anchor='middle'>금속판</text>";
+    for (var k = 0; k < 6; k++) h += "<text x='445' y='" + (120 + k * 48) + "' font-size='20' font-weight='900' fill='#1c7ed6' text-anchor='middle'>−</text>";
+    h += "<path d='" + wave2(60, 60, 0.45, 340, 16, 48) + "' stroke='#7048e8' stroke-width='5' fill='none'/><path d='" + wave2(60, 170, 0.18, 340, 16, 48) + "' stroke='#7048e8' stroke-width='5' fill='none'/>";
+    h += "<text x='60' y='40' font-size='22' font-weight='900' fill='#7048e8'>빛</text>";
+    h += "<g data-step='1'>" + electron(560, 150) + electron(620, 250) + electron(590, 330) + "<path d='M480 170 L540 155 M480 245 L600 250 M480 315 L570 328' stroke='#1c7ed6' stroke-width='3' stroke-dasharray='6 5' marker-end='url(#pe-b)'/></g>";
+    h += "<g data-step='2'><text x='660' y='210' font-size='22' font-weight='900' fill='#1c7ed6'>광전자</text></g>";
+    h += "<g data-step='3'><text x='40' y='400' font-size='22' font-weight='900' fill='#c92a2a'>? 어떤 빛은 아무리 비춰도 0개</text></g>";
+    $("peSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 2×2 결과판 */
+  (function () {
+    var h = "", cells = [
+      [0, 0, "빨간 빛 · 약하게", "#e03131", 0, 1, 1],
+      [0, 1, "빨간 빛 · 아주 밝게", "#e03131", 0, 3, 1],
+      [1, 0, "자외선 · 약하게", "#7048e8", 2, 1, 2],
+      [1, 1, "자외선 · 밝게", "#7048e8", 5, 3, 3]];
+    h += "<text x='170' y='120' font-size='22' font-weight='900' fill='#e03131' text-anchor='middle'>f &lt; 한계 진동수</text><text x='170' y='280' font-size='22' font-weight='900' fill='#7048e8' text-anchor='middle'>f &gt; 한계 진동수</text>";
+    h += "<text x='560' y='28' font-size='22' font-weight='900' fill='#495057' text-anchor='middle'>약한 빛</text><text x='1040' y='28' font-size='22' font-weight='900' fill='#495057' text-anchor='middle'>밝은 빛</text>";
+    cells.forEach(function (c) {
+      var x = 340 + c[1] * 480, y = 44 + c[0] * 165, st = c[6];
+      h += "<g data-step='" + st + "'><rect x='" + x + "' y='" + y + "' width='440' height='148' rx='16' fill='#fff' stroke='#ced4da' stroke-width='2'/>";
+      h += "<text x='" + (x + 20) + "' y='" + (y + 34) + "' font-size='21' font-weight='900' fill='" + c[3] + "'>" + c[2] + "</text>";
+      for (var p = 0; p < c[5] * 2; p++) h += photon(x + 30 + (p % 6) * 30, y + 66 + Math.floor(p / 6) * 30, c[3], 10);
+      h += "<rect x='" + (x + 240) + "' y='" + (y + 50) + "' width='18' height='86' fill='#868e96'/>";
+      for (var e = 0; e < c[4]; e++) h += electron(x + 290 + (e % 3) * 46, y + 76 + Math.floor(e / 3) * 40, 12);
+      h += "<text x='" + (x + 430) + "' y='" + (y + 34) + "' font-size='20' font-weight='900' fill='" + (c[4] ? "#1c7ed6" : "#c92a2a") + "' text-anchor='end'>" + (c[4] ? "광전자 " + c[4] + "개" : "0개") + "</text></g>";
+    });
+    h += "<text x='1390' y='376' font-size='17' fill='#868e96' text-anchor='end'>점 = 광자(모형) · 개수는 비교용</text>";
+    $("frSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 광자 하나 = 전자 하나 */
+  (function () {
+    var h = "<defs>" + mk("ph-a", "#e03131") + mk("ph-b", "#7048e8") + "</defs>";
+    h += "<text x='20' y='40' font-size='22' font-weight='900' fill='#e03131'>빨간 빛 광자 (hf 작음)</text>";
+    for (var i = 0; i < 5; i++) h += photon(40 + i * 60, 100, "#e03131", 12);
+    h += "<path d='M340 100 H420' stroke='#e03131' stroke-width='4' marker-end='url(#ph-a)'/><rect x='440' y='60' width='26' height='90' fill='#868e96'/>" + electron(453, 105, 11);
+    h += "<text x='490' y='96' font-size='20' font-weight='900' fill='#c92a2a'>여러 개가 와도</text><text x='490' y='124' font-size='20' font-weight='900' fill='#c92a2a'>못 떼어 냄</text>";
+    h += "<text x='20' y='230' font-size='22' font-weight='900' fill='#7048e8'>자외선 광자 (hf 큼)</text>";
+    h += photon(70, 290, "#7048e8", 26) + "<path d='M110 290 H420' stroke='#7048e8' stroke-width='4' marker-end='url(#ph-b)'/><rect x='440' y='245' width='26' height='90' fill='#868e96'/>";
+    h += electron(560, 270, 13) + "<path d='M470 285 L540 272' stroke='#1c7ed6' stroke-width='3' stroke-dasharray='6 5'/><text x='590' y='278' font-size='20' font-weight='900' fill='#1c7ed6'>튀어나옴</text>";
+    h += "<g data-step='2'><rect x='20' y='360' width='740' height='56' rx='14' fill='#fff3bf'/><text x='390' y='397' font-size='22' font-weight='900' fill='#5c3c00' text-anchor='middle'>광자 하나 → 전자 하나 · 밝기 = 광자의 개수</text></g>";
+    $("phSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 두 실험, 한 빛 */
+  (function () {
+    var h = "<rect x='20' y='20' width='560' height='320' rx='20' fill='#fff' stroke='#ced4da' stroke-width='2'/><text x='300' y='60' font-size='24' font-weight='900' fill='#1971c2' text-anchor='middle'>이중 슬릿 간섭 → 파동성</text>";
+    for (var x = 60; x <= 540; x += 4) { var a = Math.pow(Math.cos((x - 300) / 22), 2); h += "<rect x='" + x + "' y='90' width='4' height='170' fill='#1c7ed6' opacity='" + (0.08 + 0.85 * a).toFixed(2) + "'/>"; }
+    h += "<text x='300' y='305' font-size='20' font-weight='800' fill='#495057' text-anchor='middle'>상쇄 간섭은 파동만 할 수 있다</text>";
+    h += "<rect x='820' y='20' width='560' height='320' rx='20' fill='#fff' stroke='#ced4da' stroke-width='2'/><text x='1100' y='60' font-size='24' font-weight='900' fill='#7048e8' text-anchor='middle'>광전 효과 → 입자성</text>";
+    h += "<rect x='1100' y='100' width='26' height='150' fill='#868e96'/>"; for (var i = 0; i < 4; i++) h += photon(880 + i * 50, 175, "#7048e8", 14);
+    h += electron(1200, 150, 13) + "<text x='1100' y='305' font-size='20' font-weight='800' fill='#495057' text-anchor='middle'>광자 하나가 전자 하나에 에너지를</text>";
+    h += "<g data-step='1'><text x='700' y='175' font-size='44' font-weight='900' fill='#c92a2a' text-anchor='middle'>?</text></g>";
+    h += "<g data-step='2'><rect x='592' y='130' width='216' height='90' rx='18' fill='#fff3bf' stroke='#f59f00' stroke-width='3'/><text x='700' y='168' font-size='22' font-weight='900' fill='#5c3c00' text-anchor='middle'>둘 다 가진다</text><text x='700' y='200' font-size='20' font-weight='800' fill='#5c3c00' text-anchor='middle'>빛의 이중성</text></g>";
+    $("duSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 전자가 쌓여 간섭무늬가 된다 (cos² 분포를 따르는 점, 고정 난수) */
+  (function () {
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function dots(n, x0) { var s = ""; var c = 0; while (c < n) { var u = rnd(), y = rnd(); var I = Math.pow(Math.cos((u - 0.5) * 3 * Math.PI), 2) * Math.exp(-Math.pow((u - 0.5) * 2.2, 2)); if (rnd() < I) { s += "<circle cx='" + (x0 + u * 400).toFixed(1) + "' cy='" + (80 + y * 230).toFixed(1) + "' r='2.6' fill='#1c7ed6'/>"; c++; } } return s; }
+    var h = "", sets = [[12, "전자 몇 개", 1], [250, "수백 개", 2], [2500, "수천 개", 3]];
+    sets.forEach(function (st, i) {
+      var x0 = 30 + i * 460;
+      h += "<g data-step='" + st[2] + "'><rect x='" + x0 + "' y='70' width='400' height='250' rx='10' fill='#f8f9fa' stroke='#ced4da' stroke-width='2'/>" + dots(st[0], x0) + "<text x='" + (x0 + 200) + "' y='50' font-size='22' font-weight='900' fill='#495057' text-anchor='middle'>" + st[1] + "</text></g>";
+    });
+    h += "<text x='1390' y='360' font-size='17' fill='#868e96' text-anchor='end'>스크린을 정면에서 본 모형 그림 · 점 하나 = 전자 하나</text>";
+    $("edSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 파장과 분해 + 자기렌즈 */
+  (function () {
+    var h = "<rect x='20' y='20' width='430' height='290' rx='18' fill='#fff' stroke='#ced4da' stroke-width='2'/><text x='235' y='56' font-size='22' font-weight='900' fill='#2f9e44' text-anchor='middle'>가시광선 (파장 김)</text>";
+    h += "<path d='" + wave(40, 250, 170, 40, 130) + "' stroke='#2f9e44' stroke-width='5' fill='none'/><circle cx='330' cy='150' r='8' fill='#343a40'/><circle cx='330' cy='190' r='8' fill='#343a40'/>";
+    h += "<g data-step='1'><ellipse cx='400' cy='170' rx='26' ry='48' fill='#868e96' opacity='.55'/><text x='235' y='290' font-size='20' font-weight='800' fill='#c92a2a' text-anchor='middle'>두 점이 한 덩어리로 흐림</text></g>";
+    h += "<g data-step='2'><rect x='480' y='20' width='430' height='290' rx='18' fill='#fff' stroke='#ced4da' stroke-width='2'/><text x='695' y='56' font-size='22' font-weight='900' fill='#1c7ed6' text-anchor='middle'>빠른 전자 (파장 아주 짧음)</text>";
+    h += "<path d='" + wave(500, 710, 170, 14, 16) + "' stroke='#1c7ed6' stroke-width='3' fill='none'/><circle cx='790' cy='150' r='8' fill='#343a40'/><circle cx='790' cy='190' r='8' fill='#343a40'/>";
+    h += "<circle cx='862' cy='150' r='9' fill='#495057'/><circle cx='862' cy='190' r='9' fill='#495057'/><text x='695' y='290' font-size='20' font-weight='800' fill='#2f9e44' text-anchor='middle'>두 점이 또렷이 구별됨</text></g>";
+    h += "<g data-step='3'><rect x='940' y='20' width='440' height='290' rx='18' fill='#fff' stroke='#ced4da' stroke-width='2'/><text x='1160' y='56' font-size='22' font-weight='900' fill='#5f3dc4' text-anchor='middle'>자기렌즈 (전자석 코일)</text>";
+    h += "<rect x='990' y='120' width='90' height='70' rx='10' fill='#e599f7' stroke='#862e9c' stroke-width='3'/><rect x='1240' y='120' width='90' height='70' rx='10' fill='#e599f7' stroke='#862e9c' stroke-width='3'/>";
+    h += "<path d='M1130 80 L1130 155 L1160 260 M1190 80 L1190 155 L1160 260 M1160 80 L1160 260' stroke='#1c7ed6' stroke-width='3' fill='none'/><circle cx='1160' cy='260' r='7' fill='#c92a2a'/><text x='1160' y='296' font-size='19' font-weight='800' fill='#495057' text-anchor='middle'>전자선을 한 점에 모은다</text></g>";
+    $("emSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 이미지 센서 */
+  (function () {
+    var h = "<defs>" + mk("is-a", "#f59f00") + "</defs>";
+    h += "<path d='M40 60 L170 140 M40 215 L170 215 M40 370 L170 290' stroke='#f59f00' stroke-width='4' marker-end='url(#is-a)'/><text x='40' y='40' font-size='20' font-weight='900' fill='#e67700'>빛</text>";
+    h += "<path d='M200 110 Q240 215 200 320 Q160 215 200 110 Z' fill='#a5d8ff' stroke='#1971c2' stroke-width='3'/><text x='200' y='350' font-size='20' font-weight='800' fill='#1971c2' text-anchor='middle'>렌즈</text>";
+    var cols = ["#e03131", "#2f9e44", "#2f9e44", "#1c7ed6"], names = ["R", "G", "G", "B"];
+    h += "<g data-step='3'>";
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) { var k = (r % 2) * 2 + (c % 2); h += "<rect x='" + (330 + c * 62) + "' y='" + (90 + r * 62) + "' width='58' height='58' fill='" + cols[k] + "' opacity='.75'/><text x='" + (359 + c * 62) + "' y='" + (127 + r * 62) + "' font-size='20' font-weight='900' fill='#fff' text-anchor='middle'>" + names[k] + "</text>"; }
+    h += "<text x='454' y='70' font-size='20' font-weight='900' fill='#495057' text-anchor='middle'>컬러 필터</text></g>";
+    h += "<rect x='326' y='86' width='252' height='252' fill='none' stroke='#343a40' stroke-width='3'/><text x='454' y='370' font-size='20' font-weight='900' fill='#495057' text-anchor='middle'>광센서 배열(화소)</text>";
+    h += "<g data-step='1'>" + electron(640, 150, 12) + electron(680, 190, 12) + electron(640, 230, 12) + "<text x='620' y='290' font-size='20' font-weight='900' fill='#1c7ed6'>광전자</text></g>";
+    h += "<g data-step='2'><rect x='610' y='310' width='170' height='70' rx='12' fill='#fff' stroke='#495057' stroke-width='2'/><text x='695' y='343' font-size='19' font-weight='900' fill='#495057' text-anchor='middle'>전기 신호</text><text x='695' y='369' font-size='18' font-weight='800' fill='#495057' text-anchor='middle'>→ 디지털 저장</text></g>";
+    h += "<text x='790' y='420' font-size='17' fill='#868e96' text-anchor='end'>흔한 필터 배열(초록이 2배) · 크기 비율은 실제와 다름</text>";
+    $("isSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 등가속도 운동 (물리학 Ⅰ-1 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #g02-quiz .opt, #g02-check .opt { font-size: 27px; padding: 14px 22px; }
+  .eqs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .eqs .e { background: #fff; border-radius: 20px; padding: 20px 22px; text-align: center; border-top: 8px solid #1971c2; }
+  .eqs .e b { display: block; font-size: 38px; letter-spacing: -.02em; }
+  .eqs .e span { display: block; font-size: 23px; color: var(--mute); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="g02-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="도로 위에서 브레이크를 밟아 멈추는 자동차와 남은 거리">
+      <rect x="0" y="380" width="1600" height="120" fill="#343a40"/>
+      <g stroke="#f8f9fa" stroke-width="6" stroke-dasharray="40 30"><line x1="0" y1="440" x2="1600" y2="440"/></g>
+      <g transform="translate(420 300)">
+        <rect x="0" y="20" width="260" height="70" rx="20" fill="#4dabf7"/>
+        <path d="M50 20 L90 -30 L190 -30 L230 20 Z" fill="#74c0fc"/>
+        <circle cx="60" cy="92" r="26" fill="#212529"/><circle cx="200" cy="92" r="26" fill="#212529"/>
+      </g>
+      <line x1="700" y1="340" x2="1300" y2="340" stroke="#ffd43b" stroke-width="5" stroke-dasharray="14 12"/>
+      <rect x="1300" y="250" width="14" height="130" fill="#e03131"/>
+      <text x="1000" y="320" fill="#ffd43b" font-size="28" font-weight="800" text-anchor="middle">멈출 때까지 몇 m?</text>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 자동차와 거리의 비율은 실제와 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">물리학 · Ⅰ 힘과 에너지 · Ⅰ-1 힘과 운동 · 02</p>
+    <h1>등가속도 운동</h1>
+    <p class="sub" data-step="1">두 배 빨리 달리면, 멈추는 데 몇 배가 필요할까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 알짜힘이 0이 아닐 때 생기는 가속도, 그리고 가속도가 일정한 운동으로 자동차의 정지 거리를 따져 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문을 기억해 두게 하고, 끝에 숫자로 답하겠다고 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="g02-hook" data-title="첫 추리 — 속력 두 배" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>속력이 두 배면, 미끄러지는 거리는?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>같은 자동차, 같은 도로, 같은 세기로 브레이크를 밟는다.</p>
+      <p class="mt">하나는 10 m/s, 다른 하나는 20 m/s로 달리다가 밟았다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>20 m/s 자동차가 멈출 때까지 미끄러지는 거리는 10 m/s 자동차의 <b>몇 배</b>일까? 그렇게 생각한 까닭은?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 끝에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>같은 차, 같은 도로, 같은 브레이크입니다. 속력만 두 배예요.</p>
+    <p data-at="1">첫 추리는 답을 주지 않습니다. 몇 배일지와 까닭을 한 문장으로 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="g02-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>힘이 속도를 바꾸는 규칙</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">가속도와 F = ma</li>
+        <li data-k="②">등가속도 직선 운동과 v-t 그래프</li>
+        <li data-k="③">정지 거리와 안전거리</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지난 시간에는 알짜힘이 0인 평형을 봤습니다. 오늘은 알짜힘이 0이 아니면 무슨 일이 생기는지 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 4 가속도 -->
+<section class="slide" id="g02-acc" data-title="가속도" data-part="① 가속도와 F = ma">
+  <p class="kicker">① 가속도와 F = ma · 속도가 얼마나 빨리 바뀌나</p>
+  <h2>1초마다 바뀌는 속도</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 260" aria-label="0초부터 4초까지 1초마다 속도가 5 m/s씩 늘어나는 자동차 위치 그림">
+      <line x1="60" y1="200" x2="1360" y2="200" stroke="#495057" stroke-width="4"/>
+      <g id="g02-cars"></g>
+    </svg>
+  </div>
+  <div class="cols">
+    <div class="card" data-step="1"><p>단위 시간 동안의 속도 변화 = <b class="blank" data-n="1" data-step="1">가속도</b> <span class="formula">a = Δv / Δt</span> (단위 m/s²)</p></div>
+    <div class="card" data-step="2"><p>0 → 20 m/s를 4 s 만에: a = 20 ÷ 4 = <b class="blank" data-n="2" data-step="2">5</b> m/s²</p></div>
+  </div>
+  <aside class="script">
+    <p>출발하는 자동차를 1초마다 찍었습니다. 위에 적힌 수는 그때의 속도예요.</p>
+    <p data-at="1">빈칸 1번, 가속도. 1초 동안 속도가 얼마나 바뀌는지입니다. 단위는 m/s, 매 초.</p>
+    <p data-at="2">4초 만에 0에서 20 m/s가 되었으니 빈칸 2번, 5 m/s². 1초마다 5 m/s씩 빨라진다는 뜻입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 F = ma -->
+<section class="slide soft" id="g02-fma" data-title="뉴턴 운동 제2법칙" data-part="① 가속도와 F = ma">
+  <p class="kicker">① 가속도와 F = ma · 가속도를 정하는 것</p>
+  <h2>힘이 클수록, 질량이 작을수록 가속도가 크다</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <svg viewBox="0 0 560 300" aria-label="같은 질량에서 힘이 2배면 가속도도 2배인 비례 그래프">
+        <line x1="60" y1="250" x2="530" y2="250" stroke="#1c3a5e" stroke-width="3"/><line x1="60" y1="250" x2="60" y2="30" stroke="#1c3a5e" stroke-width="3"/>
+        <line x1="60" y1="250" x2="500" y2="50" stroke="#1971c2" stroke-width="5"/>
+        <text x="295" y="290" font-size="21" fill="#1c3a5e" text-anchor="middle">알짜힘 F</text><text x="70" y="24" font-size="21" fill="#1c3a5e">가속도 a</text>
+        <text x="80" y="70" font-size="21" font-weight="800" fill="#1971c2" transform="translate(30 0)">질량이 같을 때 a ∝ F</text>
+      </svg>
+    </div>
+    <div class="card" data-step="2">
+      <p class="big"><b class="blank" data-n="3" data-step="2">뉴턴 운동 제2법칙</b></p>
+      <p class="big">a = F / m &nbsp;→&nbsp; F = ma</p>
+      <p class="mt" data-step="3">질량 1000 kg 자동차에 알짜힘 2000 N → a = <b class="blank" data-n="4" data-step="3">2</b> m/s²</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>가속도는 무엇이 정할까요?</p>
+    <p data-at="1">질량이 같으면 알짜힘이 두 배일 때 가속도도 두 배입니다. 비례해요.</p>
+    <p data-at="2">빈칸 3번, 뉴턴 운동 제2법칙. 가속도는 알짜힘에 비례하고 질량에 반비례합니다. F = ma.</p>
+    <p data-at="3">1000 kg 자동차를 알짜힘 2000 N으로 밀면 빈칸 4번, 2 m/s²입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 오개념 -->
+<section class="slide" id="g02-dir" data-title="움직이는 쪽으로 힘이 있어야 할까" data-part="① 가속도와 F = ma">
+  <p class="kicker">① 가속도와 F = ma · 브레이크를 밟은 자동차</p>
+  <h2>앞으로 가는데 알짜힘은 뒤쪽</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 280" aria-label="앞으로 움직이는 자동차의 속도 화살표와 뒤쪽을 향한 알짜힘 화살표">
+      <defs>
+        <marker id="g02d-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+        <marker id="g02d-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+      </defs>
+      <line x1="60" y1="230" x2="1340" y2="230" stroke="#495057" stroke-width="4"/>
+      <g transform="translate(560 140)">
+        <rect x="0" y="20" width="260" height="60" rx="18" fill="#4dabf7"/>
+        <circle cx="60" cy="82" r="22" fill="#212529"/><circle cx="200" cy="82" r="22" fill="#212529"/>
+      </g>
+      <g data-step="1"><line x1="840" y1="110" x2="1140" y2="110" stroke="#1971c2" stroke-width="8" marker-end="url(#g02d-ab)"/><text x="990" y="90" font-size="24" font-weight="800" fill="#1971c2" text-anchor="middle">속도 (앞으로)</text></g>
+      <g data-step="2"><line x1="540" y1="110" x2="300" y2="110" stroke="#e03131" stroke-width="8" marker-end="url(#g02d-ar)"/><text x="420" y="90" font-size="24" font-weight="800" fill="#e03131" text-anchor="middle">알짜힘 (뒤로)</text></g>
+    </svg>
+  </div>
+  <p class="big center" data-step="3">알짜힘이 운동과 <b class="blank" data-n="5" data-step="3">반대</b> 방향 → 속력이 줄어든다 (가속도도 뒤쪽)</p>
+  <aside class="script">
+    <p>브레이크를 밟은 자동차입니다.</p>
+    <p data-at="1">자동차는 여전히 앞으로 갑니다.</p>
+    <p data-at="2">그런데 알짜힘은 뒤쪽이에요. 마찰력이 바퀴를 붙잡으니까요.</p>
+    <p data-at="3">빈칸 5번, 반대. 움직이는 방향으로 늘 힘이 있어야 한다는 생각은 오해입니다. 힘은 속도를 바꿀 뿐, 이 경우엔 속력을 줄입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 세 식 -->
+<section class="slide soft" id="g02-eq" data-title="등가속도 직선 운동의 식" data-part="② 등가속도 운동">
+  <p class="kicker">② 등가속도 운동 · 알짜힘이 일정하면</p>
+  <h2>가속도가 일정한 직선 운동</h2>
+  <p class="big center" data-step="1">알짜힘 일정 → 가속도 일정 → <b class="blank" data-n="6" data-step="1">등가속도 직선 운동</b></p>
+  <div class="eqs" data-step="2">
+    <div class="e"><b>v = v₀ + at</b><span>나중 속도</span></div>
+    <div class="e"><b>s = v₀t + ½at²</b><span>이동 거리</span></div>
+    <div class="e"><b>v² − v₀² = 2as</b><span>시간 없이 속도와 거리</span></div>
+  </div>
+  <p class="note">v₀ 처음 속도, v 나중 속도, a 가속도, t 시간, s 이동 거리 (한 방향 직선 운동)</p>
+  <aside class="script">
+    <p>F = ma에서 알짜힘이 일정하면 가속도도 일정합니다.</p>
+    <p data-at="1">빈칸 6번, 등가속도 직선 운동. 떨어지는 공, 일정하게 브레이크를 밟은 자동차가 그 예입니다.</p>
+    <p data-at="2">세 식을 씁니다. 특히 세 번째 식은 시간을 몰라도 속도와 거리를 이어 줘서, 제동 거리를 구할 때 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 8 v-t 그래프 -->
+<section class="slide" id="g02-vt" data-title="v-t 그래프의 넓이" data-part="② 등가속도 운동">
+  <p class="kicker">② 등가속도 운동 · 20 m/s에서 a = 5 m/s²로 제동</p>
+  <h2>기울기는 가속도, 넓이는 이동 거리</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 420" aria-label="속도가 20 m/s에서 4초 동안 0으로 줄어드는 속도-시간 그래프와 아래 넓이">
+        <line x1="90" y1="360" x2="720" y2="360" stroke="#1c3a5e" stroke-width="3"/>
+        <line x1="90" y1="360" x2="90" y2="30" stroke="#1c3a5e" stroke-width="3"/>
+        <g font-size="19" fill="#1c3a5e" text-anchor="middle"><text x="90" y="388">0</text><text x="240" y="388">1</text><text x="390" y="388">2</text><text x="540" y="388">3</text><text x="690" y="388">4</text></g>
+        <g font-size="19" fill="#1c3a5e" text-anchor="end"><text x="80" y="366">0</text><text x="80" y="216">10</text><text x="80" y="66">20</text></g>
+        <text x="405" y="414" font-size="20" fill="#1c3a5e" text-anchor="middle">시간 (s)</text>
+        <text x="100" y="24" font-size="20" fill="#1c3a5e">속도 (m/s)</text>
+        <g data-step="2"><path d="M90 60 L690 360 L90 360 Z" fill="#ffd8a8" fill-opacity=".8"/><text x="250" y="300" font-size="26" font-weight="900" fill="#a63c00">넓이 = ?</text></g>
+        <line x1="90" y1="60" x2="690" y2="360" stroke="#1971c2" stroke-width="6"/>
+        <g data-step="1"><text x="470" y="170" font-size="22" font-weight="800" fill="#1971c2">기울기 = −20 ÷ 4 = −5 m/s²</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">그래프의 기울기 = 가속도 (−5 m/s²)</p>
+      <p class="mt" data-step="2">그래프 아래 <b class="blank" data-n="7" data-step="2">넓이</b> = 이동 거리</p>
+      <p class="mt" data-step="3">½ × 20 × 4 = <b class="blank" data-n="8" data-step="3">40</b> m</p>
+      <p class="mt" data-step="4">검산: v² − v₀² = 2as → 0 − 20² = 2 × (−5) × s → s = 40 m</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>20 m/s로 달리다가 가속도 −5 m/s²로 브레이크를 밟았습니다. 1초마다 5 m/s씩 줄어 4초 뒤에 멈춥니다.</p>
+    <p data-at="1">속도-시간 그래프의 기울기가 가속도입니다. −20을 4로 나눠 −5 m/s².</p>
+    <p data-at="2">그래프 아래, 빈칸 7번, 넓이가 그동안 이동한 거리입니다.</p>
+    <p data-at="3">삼각형 넓이 ½ × 20 × 4, 빈칸 8번, 40 m입니다.</p>
+    <p data-at="4">세 번째 식으로도 같은 답이 나옵니다. 두 길로 검산해 보게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 9 정지 거리 -->
+<section class="slide soft" id="g02-stop" data-title="정지 거리" data-part="③ 정지 거리">
+  <p class="kicker">③ 정지 거리 · 위험을 본 순간부터 멈출 때까지</p>
+  <h2>정지 거리 = 반응 거리 + 제동 거리</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 240" aria-label="20 m/s 자동차의 반응 거리 20 m와 제동 거리 40 m를 이은 막대">
+      <rect x="100" y="80" width="400" height="70" fill="#74c0fc"/>
+      <rect x="500" y="80" width="800" height="70" fill="#ff8787"/>
+      <text x="300" y="125" font-size="26" font-weight="900" fill="#0b4f8a" text-anchor="middle">반응 거리 20 m</text>
+      <g data-step="2"><text x="900" y="125" font-size="26" font-weight="900" fill="#7a1010" text-anchor="middle">제동 거리 40 m</text></g>
+      <text x="100" y="60" font-size="22" font-weight="800" fill="#1c3a5e">위험을 봄</text>
+      <text x="500" y="60" font-size="22" font-weight="800" fill="#1c3a5e" text-anchor="middle">브레이크 밟음</text>
+      <text x="1300" y="60" font-size="22" font-weight="800" fill="#1c3a5e" text-anchor="end">멈춤</text>
+      <g data-step="3"><line x1="100" y1="185" x2="1300" y2="185" stroke="#1c3a5e" stroke-width="4"/><text x="700" y="222" font-size="24" font-weight="900" fill="#1c3a5e" text-anchor="middle">정지 거리 60 m</text></g>
+    </svg>
+  </div>
+  <div class="cols">
+    <div class="card" data-step="1"><p>반응 거리: 위험을 보고 브레이크를 밟기까지 처음 속력 그대로 간 거리 (20 m/s × 반응 시간 1 s)</p></div>
+    <div class="card" data-step="2"><p>브레이크를 밟은 뒤 멈출 때까지 간 거리 = <b class="blank" data-n="9" data-step="2">제동 거리</b> (앞 장면의 40 m)</p></div>
+  </div>
+  <p class="note">반응 시간은 계산을 위해 1초로 가정했습니다. 실제로는 사람과 상황에 따라 다릅니다.</p>
+  <aside class="script">
+    <p>운전자가 위험을 보고 차가 멈출 때까지의 거리를 둘로 나눕니다.</p>
+    <p data-at="1">위험을 보고 발을 옮기는 동안 차는 처음 속력 그대로 갑니다. 반응 시간을 1초로 가정하면 20 m.</p>
+    <p data-at="2">브레이크를 밟은 뒤 멈출 때까지가 빈칸 9번, 제동 거리. 앞에서 구한 40 m입니다.</p>
+    <p data-at="3">둘을 더한 정지 거리는 60 m입니다. 휴대전화를 보느라 반응이 늦으면 반응 거리가 늘어납니다.</p>
+  </aside>
+</section>
+
+<!-- 10 속력 2배 -->
+<section class="slide" id="g02-twice" data-title="속력 두 배면 제동 거리는" data-part="③ 정지 거리">
+  <p class="kicker">③ 정지 거리 · 첫 추리의 답 (a = 5 m/s², 반응 시간 1 s)</p>
+  <h2>속력이 두 배면 제동 거리는 네 배</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="10, 20, 30 m/s일 때 반응 거리와 제동 거리 막대 비교">
+      <g id="g02-bars"></g>
+    </svg>
+  </div>
+  <div class="cols">
+    <div class="card" data-step="2"><p>제동 거리 s = v² ÷ 2a → 속력 2배면 제동 거리 <b class="blank" data-n="10" data-step="2">4</b> 배, 3배면 9배</p></div>
+    <div class="card" data-step="3"><p>반응 거리는 속력에 비례 → 속력 2배면 <b class="blank" data-n="11" data-step="3">2</b> 배</p></div>
+  </div>
+  <aside class="script">
+    <p>같은 브레이크(a = 5 m/s²)로 속력만 바꿔 봅니다.</p>
+    <p data-at="1">10 m/s는 제동 거리 10 m, 20 m/s는 40 m, 30 m/s는 90 m.</p>
+    <p data-at="2">s = v² ÷ 2a라서 제동 거리는 속력의 제곱에 비례합니다. 빈칸 10번, 속력 2배면 4배. 첫 추리를 확인해 보게 합니다.</p>
+    <p data-at="3">반응 거리는 속력에 그냥 비례해서 빈칸 11번, 2배입니다. 그래서 빠를수록 정지 거리가 훨씬 빠르게 늘어납니다.</p>
+  </aside>
+</section>
+
+<!-- 11 안전거리 -->
+<section class="slide soft" id="g02-safe" data-title="안전거리" data-part="③ 정지 거리">
+  <p class="kicker">③ 정지 거리 · 교통안전에 적용하기</p>
+  <h2>앞차와 얼마나 떨어져야 할까</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>정지 거리보다 길게</h3><p>앞차가 갑자기 멈춰도 부딪히지 않도록 유지하는 거리 = <b class="blank" data-n="12" data-step="1">안전거리</b></p></div>
+    <div class="card" data-step="2"><h3>더 길게 잡아야 할 때</h3><p>빠를 때(제동 거리 ∝ v²) · 빗길·눈길(마찰이 작아 제동 가속도가 작다) · 졸리거나 휴대전화를 볼 때(반응 시간이 길다)</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">규칙을 지키는 까닭이 물리 법칙에 있다</p>
+  <aside class="script">
+    <p>성취기준의 교통안전에 적용해 봅니다.</p>
+    <p data-at="1">빈칸 12번, 안전거리. 정지 거리보다 길게 유지해야 합니다.</p>
+    <p data-at="2">속력이 클 때, 미끄러운 길, 반응이 늦을 때는 더 길게 잡아야 합니다. 각각 어느 식의 어느 값이 바뀌는지 짚어 줍니다.</p>
+    <p data-at="3">과속 금지와 안전거리 규칙은 이 물리 법칙에서 나왔습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="g02-check" data-title="확인 — 세 배 빠르면" data-part="③ 정지 거리">
+  <p class="kicker">확인 · 같은 브레이크로</p>
+  <h2>10 m/s에서 제동 거리가 10 m였다. 30 m/s면?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 30 m</div>
+    <div class="opt wrong" data-step="1">㉡ 60 m</div>
+    <div class="opt right" data-step="1">㉢ 90 m</div>
+  </div>
+  <p class="big center mt2" data-step="2">속력 3배 → 제동 거리 3² = 9배</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉢. 제동 거리는 속력의 제곱에 비례합니다.</p>
+    <p data-at="2">㉠을 고른 학생은 비례로 생각한 것입니다. 오개념을 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="g02-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>힘은 속도를 바꾸고, 제동 거리는 v²에 비례</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>가속도</b> a = Δv/Δt · <b>F = ma</b>(뉴턴 운동 제2법칙) — 알짜힘은 운동 반대쪽일 수도 있다</li>
+    <li data-k="2" data-step="2">알짜힘 일정 → <b>등가속도 직선 운동</b>: v = v₀ + at, s = v₀t + ½at², v² − v₀² = 2as</li>
+    <li data-k="3" data-step="3">v-t 그래프: 기울기 = 가속도, <b>넓이</b> = 이동 거리 (20 m/s, a = 5 m/s² → 40 m)</li>
+    <li data-k="4" data-step="4">정지 거리 = 반응 거리 + 제동 거리, 제동 거리 ∝ v² → 속력 2배면 <b>4배</b> → 안전거리</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">처음 적은 첫 추리, 속력 두 배면 제동 거리는 몇 배인지 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="g02-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 질량 2 kg인 물체에 알짜힘 6 N이 작용하면 가속도는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 12 m/s²</div>
+        <div class="opt right" data-step="1">㉡ 3 m/s²</div>
+        <div class="opt wrong" data-step="1">㉢ 0.33 m/s²</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 정지해 있던 물체가 2 m/s²로 3 s 동안 가속하면 이동 거리는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 6 m</div>
+        <div class="opt right" data-step="2">㉡ 9 m</div>
+        <div class="opt wrong" data-step="2">㉢ 18 m</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. a = F/m = 6 ÷ 2 = 3 m/s².</p>
+    <p data-at="2">2번은 ㉡. s = ½at² = ½ × 2 × 9 = 9 m. v-t 그래프의 삼각형 넓이로도 확인합니다(½ × 3 × 6).</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="g02-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>자로 재는 반응 시간</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>친구가 30 cm 자의 끝을 잡고 있다가 예고 없이 놓으면, 손가락으로 잡을 때까지 자가 떨어진 거리 s를 잰다. 정지 상태에서 떨어지므로 s = ½gt² (g ≈ 9.8 m/s²)로 반응 시간 t를 구해 보자. 휴대전화를 보면서 하면 어떻게 달라질까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 작용 반작용과 운동량 보존</h3><p>두 물체가 서로 미는 힘, 충돌 전후에 보존되는 양, 에어백과 로켓의 원리를 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 자 떨어뜨리기로 반응 시간을 재게 합니다. 예를 들어 약 20 cm 떨어졌으면 t = √(2 × 0.2 ÷ 9.8) ≈ 0.2 s입니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    function mk(tag, at, p, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
+    /* 1초마다의 위치: s = ½·5·t² (0, 2.5, 10, 22.5, 40 m), 1 m = 30 px */
+    var cg = document.getElementById("g02-cars");
+    [0, 1, 2, 3, 4].forEach(function (t) {
+      var x = 80 + 2.5 * t * t * 30, op = t === 4 ? 1 : 0.35 + t * 0.15;
+      var g = mk("g", { transform: "translate(" + x + " 140)", opacity: op }, cg);
+      mk("rect", { x: 0, y: 18, width: 60, height: 28, rx: 9, fill: "#4dabf7" }, g);
+      mk("circle", { cx: 14, cy: 48, r: 9, fill: "#212529" }, g); mk("circle", { cx: 46, cy: 48, r: 9, fill: "#212529" }, g);
+      mk("text", { x: 30, y: t % 2 ? -26 : 4, "font-size": 21, "font-weight": 800, fill: "#1c3a5e", "text-anchor": "middle" }, g, (5 * t) + " m/s");
+      mk("text", { x: 30, y: 88, "font-size": 19, fill: "#5c677d", "text-anchor": "middle" }, g, t + " s");
+    });
+    /* 정지 거리 막대: a = 5 m/s², 반응 시간 1 s, 1 m = 8 px */
+    var bg = document.getElementById("g02-bars");
+    [[10, 10, 10], [20, 20, 40], [30, 30, 90]].forEach(function (r, i) {
+      var y = 30 + i * 95, sc = 8, x0 = 220, g = mk("g", { "data-step": i === 0 ? "0" : "1" }, bg);
+      if (i === 0) g.removeAttribute("data-step");
+      mk("text", { x: 200, y: y + 42, "font-size": 26, "font-weight": 900, fill: "#1c3a5e", "text-anchor": "end" }, g, r[0] + " m/s");
+      mk("rect", { x: x0, y: y, width: r[1] * sc, height: 60, fill: "#74c0fc" }, g);
+      mk("rect", { x: x0 + r[1] * sc, y: y, width: r[2] * sc, height: 60, fill: "#ff8787" }, g);
+      mk("text", { x: x0 + r[1] * sc + r[2] * sc + 14, y: y + 40, "font-size": 23, "font-weight": 800, fill: "#7a1010" }, g, "제동 " + r[2] + " m");
+    });
+    mk("text", { x: 220, y: 320, "font-size": 19, fill: "#5c677d" }, bg, "파랑 = 반응 거리(1 s), 빨강 = 제동 거리");
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

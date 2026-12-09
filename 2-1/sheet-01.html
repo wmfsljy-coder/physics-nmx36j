@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 전기장과 전위차 (물리학 Ⅱ-1 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">물리학 · Ⅱ-1 전기 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 전기장과 전위차</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 전하와 전기장</h2>
+  <ul>
+    <li>같은 종류의 전하는 밀어내고, 다른 종류의 전하는 당긴다. 전하 사이에 작용하는 힘 = <b class="blank" data-n="1">전기력</b></li>
+    <li>전하가 주위 공간에 만드는, 전기력을 미칠 수 있는 상태 = <b class="blank" data-n="2">전기장</b> → 다른 전하를 놓지 않아도 이미 있다.</li>
+    <li>전기장의 방향 = 그 자리에 놓은 <b class="blank" data-n="3">양(+)전하</b>가 받는 힘의 방향 (음전하는 반대 방향으로 힘을 받는다)</li>
+    <li>전기장의 방향을 이어 그린 선 = <b class="blank" data-n="4">전기력선</b> → 양전하에서 나와 음전하로 들어가며, 서로 교차하지 않는다.</li>
+    <li>전기력선이 촘촘할수록 전기장의 <b class="blank" data-n="5">세기</b>가 세다.</li>
+  </ul>
+
+  <h2>② 전위차(전압)</h2>
+  <ul>
+    <li>평행한 두 도체판 사이처럼 세기와 방향이 어디서나 같은 전기장 = <b class="blank" data-n="6">균일한</b> 전기장</li>
+    <li>단위 전하(1 C)가 두 지점 사이를 이동할 때 전기력이 하는 일 = <b class="blank" data-n="7">전위차</b>(전압)</li>
+    <li>식: <b class="blank" data-n="8">W = qV</b> &nbsp;(W: 일 J, q: 전하량 C, V: 전위차 V) · 단위 1 V = 1 <b class="blank" data-n="9">J/C</b></li>
+    <li>예: 전위차 1.5 V, 전하 2 C → W = 2 × 1.5 = <b class="blank" data-n="10">3</b> J</li>
+    <li>물높이 차 ↔ 전압, 물의 흐름 ↔ 전류: 전압은 <b class="blank" data-n="11">전류</b>를 흐르게 하는 원인이다.</li>
+  </ul>
+
+  <h2>③ 생활 속 전기장</h2>
+  <ul>
+    <li>구름 아래쪽 음전하 ↔ 땅에 유도된 양전하 사이에 강한 전기장 → 공기를 지나 전하가 한꺼번에 이동 = <b class="blank" data-n="12">낙뢰</b></li>
+    <li>높고 뾰족한 금속 막대와 도선으로 전하를 땅에 안전하게 흘려보내는 장치 = <b class="blank" data-n="13">피뢰침</b></li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 전위차 12 V인 두 지점 사이를 0.5 C의 전하가 이동할 때 전기력이 한 일은? &nbsp; 0.5 J · 6 J · 24 J <span class="ans">→ 6 J</span></p>
+    <p>2. 균일한 전기장 속에 놓인 음(−)전하가 받는 힘의 방향은? <span class="ans">→ ㉡</span><br>
+      ㉠ 전기장과 같은 방향 &nbsp; ㉡ 전기장과 반대 방향 &nbsp; ㉢ 힘을 받지 않는다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>건전지의 ‘1.5 V’는 무엇을 뜻할까? 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 전기장과 전위차</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>
