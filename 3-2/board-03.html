@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 특수 상대성 이론 (물리학 Ⅲ-2 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="움직이는 빛 시계 속 빛이 위아래 거울 사이를 비스듬히 오가며 지그재그를 그린다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">물리학 · Ⅲ-2 물질의 이해 · 03</p>
+    <h1>특수 상대성 이론</h1>
+    <p class="sub" data-step="1">빛의 속력만 변하지 않으면, 시간과 길이가 변한다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 이 과목의 마지막 소단원입니다. 1905년 아인슈타인이 발표한 특수 상대성 이론을 봅니다.</p>
+    <p data-at="1">빛의 속력이 누구에게나 같다는 단 하나의 사실에서 시간과 길이가 관찰자마다 달라진다는 결론이 나옵니다. 스마트폰 GPS가 이 이론으로 시계를 맞춥니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="빛을 따라가면?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>빛의 속력으로 빛을 따라가면?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>시속 100 km로 달리는 차에서 옆 차선의 시속 100 km 차를 보면 멈춰 있는 것처럼 보입니다. 16살의 아인슈타인은 ‘빛과 나란히 빛의 속력으로 달리면 빛은 어떻게 보일까?’ 하고 궁금해했습니다.</p>
+      <p class="big mt">빛을 빛의 속력으로 따라가면 빛은?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 멈춰 있는 것처럼 보인다</div>
+        <div class="opt">㉡ 여전히 빛의 속력으로 멀어진다</div>
+        <div class="opt">㉢ 빛의 속력의 절반으로 멀어진다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>자동차 경험으로는 ㉠이 자연스럽습니다. 그 생각을 먼저 꺼내게 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 답은 주지 않습니다. 오늘 두 가지 원리로 답을 찾습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>관성계</b><span>정지 또는 등속도 운동하는 관찰자의 기준</span></div>
+    <div class="card"><b>상대성 원리</b><span>모든 관성계에서 물리 법칙이 같다</span></div>
+    <div class="card"><b>광속 불변 원리</b><span>빛의 속력은 누구에게나 c</span></div>
+    <div class="card"><b>시간 팽창</b><span>운동하는 쪽의 시간이 느리게</span></div>
+    <div class="card"><b>길이 수축</b><span>운동 방향의 길이가 짧게</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 관성계 -->
+<section class="slide" id="s-frame" data-title="관성계" data-part="① 두 가지 원리">
+  <p class="kicker">① 두 가지 원리 · 누구를 기준으로 볼까</p>
+  <h2>정지한 사람도, 등속도로 달리는 사람도 기준이 된다</h2>
+  <svg id="frSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="승강장의 S는 기차가 v로 달린다고 보고, 기차 안의 S'은 S가 −v로 움직인다고 본다"></svg>
+  <p class="cap" data-step="2">정지해 있거나 등속도 운동을 하는, 관성 법칙이 성립하는 기준 → <b class="blank" data-n="1" data-step="2">관성계</b> (관성 좌표계)</p>
+  <aside class="script">
+    <p>승강장의 S는 자신이 정지해 있고 기차가 v로 달린다고 봅니다.</p>
+    <p data-at="1">기차 안의 S'은 자신이 정지해 있고 S가 뒤로, −v로 움직인다고 봅니다. 누가 맞을까요? 둘 다 맞습니다. 측정한 속도는 관찰자에 따라 달라집니다.</p>
+    <p data-at="2">빈칸 1번, 관성계. 정지해 있거나 등속도 운동을 하는 관찰자의 기준, 관성 법칙이 성립하는 좌표계입니다. 특수 상대성 이론은 이 관성계들 사이의 이야기입니다. 브레이크를 밟는 기차처럼 가속하는 경우는 다루지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 상대성 원리 -->
+<section class="slide soft" id="s-rel" data-title="상대성 원리" data-part="① 두 가지 원리">
+  <p class="kicker">① 두 가지 원리 · 첫째 원리</p>
+  <h2>등속도로 달리는 기차 안에서 사과를 던지면</h2>
+  <svg id="rlSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="기차 안의 S'에게 사과는 위아래로 곧게 오르내리고, 밖의 S에게는 포물선을 그린다. 두 경우 모두 같은 운동 법칙 F = ma가 성립한다"></svg>
+  <p class="cap" data-step="2">모든 관성계에서 물리 법칙은 같다 → <b class="blank" data-n="2" data-step="2">상대성 원리</b> · 정지와 등속도 운동은 구별할 수 없다</p>
+  <aside class="script">
+    <p>등속도로 달리는 기차 안에서 S'이 사과를 위로 던졌다 받습니다. S'에게는 사과가 곧게 올라갔다 내려옵니다. 정지한 땅에서 던질 때와 똑같아요.</p>
+    <p data-at="1">밖의 S에게는 사과가 기차와 함께 앞으로 가며 포물선을 그립니다. 모양은 달라도 둘 다 F = ma로 정확히 설명됩니다.</p>
+    <p data-at="2">빈칸 2번, 상대성 원리. 모든 관성계에서 물리 법칙은 같습니다. 그래서 창문을 가리면 S'은 자기가 정지해 있는지 등속도로 달리는지 실험으로 구별할 수 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 광속 불변 원리 -->
+<section class="slide" id="s-light" data-title="광속 불변 원리" data-part="① 두 가지 원리">
+  <p class="kicker">① 두 가지 원리 · 둘째 원리</p>
+  <h2>공의 속력은 더해지는데, 빛의 속력은 더해지지 않는다</h2>
+  <svg id="lgSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="300 km/h로 달리는 기차에서 앞으로 100 km/h로 던진 공은 밖에서 400 km/h, 앞으로 쏜 레이저 빛은 밖에서도 c"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">공: 300 + 100 → 밖의 S가 재면 <b class="blank" data-n="3" data-step="1">400 km/h</b></p>
+    <p class="cap" data-step="2">빛: 밖의 S가 재도 c (300 km/h + c 아님) → <b class="blank" data-n="4" data-step="2">광속 불변 원리</b></p>
+  </div>
+  <aside class="script">
+    <p>300 km/h로 달리는 기차에서 앞으로 공을 100 km/h로 던집니다.</p>
+    <p data-at="1">빈칸 3번, 400 km/h. 밖에서 보면 두 속력이 더해집니다. 일상의 경험 그대로입니다.</p>
+    <p data-at="2">빈칸 4번, 광속 불변 원리. 같은 기차에서 레이저를 쏘면 밖의 S가 재도 빛의 속력은 c, 300 km/h + c가 아닙니다. 진공에서 빛의 속력은 관찰자나 광원의 운동에 관계없이 항상 c, 약 3 × 10⁸ m/s입니다. 여러 실험으로 확인되었어요. 도입의 답은 ㉡입니다. 빛을 아무리 빨리 따라가도 빛은 c로 멀어집니다.</p>
+  </aside>
+</section>
+
+<!-- 7 빛 시계 -->
+<section class="slide soft" id="s-clock" data-title="빛 시계와 시간 팽창" data-part="② 시간 팽창과 길이 수축">
+  <p class="kicker">② 시간 팽창과 길이 수축 · 빛 시계</p>
+  <h2>같은 빛 시계, 밖에서 보면 빛이 더 먼 길을 간다</h2>
+  <div class="cols" style="grid-template-columns:760px 1fr;align-items:center">
+    <svg id="ckSvg" viewBox="0 0 760 420" width="760" height="420" aria-label="기차 안 S'이 보면 빛은 거울 사이를 위아래로 L'만큼 오가고, 밖의 S가 보면 기차가 움직여 빛이 비스듬히 더 긴 L만큼 간다"></svg>
+    <div class="lines">
+      <p data-step="1">S'(기차 안): 같은 자리에서 출발·도착 → <b class="blank" data-n="5" data-step="1">고유 시간</b> Δt<sub>고유</sub> = 2L'/c</p>
+      <p data-step="2">S(밖): 빛이 비스듬히 더 긴 2L, 속력은 그대로 c → Δt = 2L/c &gt; Δt<sub>고유</sub></p>
+      <p data-step="3">정지한 관찰자가 보면 운동하는 쪽의 시간이 <b class="blank" data-n="6" data-step="3">느리게</b> 간다 → <b class="blank" data-n="7" data-step="3">시간 팽창</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>빛 시계는 마주 보는 두 거울 사이를 빛이 한 번 오가는 시간을 1번 째깍으로 세는 상상의 시계입니다.</p>
+    <p data-at="1">빈칸 5번, 고유 시간. 기차 안의 S'에게 빛은 같은 자리에서 출발해 같은 자리로 돌아옵니다. 같은 위치에서 일어난 두 사건 사이의 시간을 고유 시간이라 합니다.</p>
+    <p data-at="2">밖의 S에게는 그동안 기차가 앞으로 가니 빛이 비스듬히 더 긴 길을 갑니다. 그런데 광속 불변 원리 때문에 빛의 속력은 여전히 c. 더 긴 길을 같은 속력으로 갔으니 시간이 더 걸린 것으로 측정됩니다.</p>
+    <p data-at="3">빈칸 6번 느리게, 7번 시간 팽창. S가 보면 기차 안 시계의 한 번 째깍이 더 길게, 곧 기차 안의 시간이 느리게 갑니다.</p>
+  </aside>
+</section>
+
+<!-- 8 시간 팽창의 특징 -->
+<section class="slide" id="s-dil" data-title="시간 팽창은 착각이 아니다" data-part="② 시간 팽창과 길이 수축">
+  <p class="kicker">② 시간 팽창과 길이 수축 · 오해 바로잡기</p>
+  <h2>시간 팽창은 서로 상대적이고, 착각이 아니다</h2>
+  <div class="cols" style="grid-template-columns:720px 1fr;align-items:center">
+    <svg id="dlSvg" viewBox="0 0 720 420" width="720" height="420" aria-label="속력이 빛의 속력에 가까워질수록, 정지한 관찰자가 잰 시간이 고유 시간의 몇 배인지가 급격히 커진다"></svg>
+    <div class="lines">
+      <p data-step="1">S'이 보면 거꾸로 S의 시간이 느리게 간다 (서로 상대적)</p>
+      <p data-step="2">S'에게 자기 시계는 평소대로 · 고장이나 착각이 아닌 실제 측정 결과</p>
+      <p data-step="3">속력이 <b class="blank" data-n="8" data-step="3">빛의 속력</b>에 가까울수록 효과가 크다 · 일상 속력에서는 아주 작다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>S'의 입장에서는 자기가 정지해 있고 S가 움직입니다. 그래서 S'이 보면 S의 시간이 느리게 갑니다. 상대성 원리 때문에 둘 다 맞습니다.</p>
+    <p data-at="2">기차 안의 S'이 ‘내 시간이 느려지는구나’ 하고 느끼지는 않습니다. 자기 시계와 심장 박동은 평소와 같습니다. 그렇다고 착각도 아닙니다. 시계를 아무리 정확히 만들어도 실제로 그렇게 측정됩니다.</p>
+    <p data-at="3">빈칸 8번, 빛의 속력. 그래프처럼 속력이 빛의 속력의 절반이면 약 1.15배, 0.8배이면 약 1.7배, 빛의 속력에 가까워지면 급격히 커집니다. 기차나 비행기 속력에서는 너무 작아 느낄 수 없어요.</p>
+  </aside>
+</section>
+
+<!-- 9 길이 수축 -->
+<section class="slide soft" id="s-len" data-title="길이 수축" data-part="② 시간 팽창과 길이 수축">
+  <p class="kicker">② 시간 팽창과 길이 수축 · 길이도 상대적이다</p>
+  <h2>움직이는 쪽에서 재면 길이가 짧아진다</h2>
+  <svg id="lnSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="땅에 정지한 막대를 S가 재면 고유 길이, 기차 안의 S'이 보면 막대가 움직이므로 운동 방향으로 더 짧게 측정된다. 높이는 그대로다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">정지한 물체를 잰 길이 → <b class="blank" data-n="9" data-step="1">고유 길이</b> L<sub>고유</sub></p>
+    <p class="cap" data-step="2">움직이는 물체는 <b class="blank" data-n="10" data-step="2">운동 방향</b>으로만 짧게 측정 → <b class="blank" data-n="11" data-step="2">길이 수축</b></p>
+  </div>
+  <aside class="script">
+    <p>땅에 놓인 막대가 있습니다. 막대와 함께 정지해 있는 S가 잰 길이가 빈칸 9번, 고유 길이입니다.</p>
+    <p data-at="1">기차 안의 S'이 보면 막대가 v로 뒤로 지나갑니다. 막대 양 끝이 자기 앞을 지나는 두 사건은 S'에게 같은 위치이므로 S'이 잰 시간은 고유 시간이라 더 짧습니다. 속력은 둘 다 v라고 동의하니, 길이 = 속력 × 시간에서 S'이 잰 막대가 더 짧습니다.</p>
+    <p data-at="2">빈칸 10번 운동 방향, 11번 길이 수축. 짧아지는 것은 운동 방향뿐이고 높이나 폭은 그대로입니다. 이것도 속력이 빛의 속력에 가까울수록 크게 일어납니다.</p>
+  </aside>
+</section>
+
+<!-- 10 뮤온 -->
+<section class="slide" id="s-muon" data-title="뮤온이 지표에 닿는 까닭" data-part="③ 자연과 사회 속 상대성">
+  <p class="kicker">③ 자연과 사회 속 상대성 · 실제로 일어난다</p>
+  <h2>수명이 아주 짧은 뮤온이 지표까지 내려온다</h2>
+  <svg id="muSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="지표에서 보면 뮤온의 시간이 느리게 가 수명이 늘어나 지표까지 오고, 뮤온이 보면 대기 두께가 짧아져 금방 지표에 닿는다"></svg>
+  <p class="cap" data-step="3">지표에서 많이 관측되는 뮤온 → 시간 팽창과 길이 수축이 실제라는 <b class="blank" data-n="12" data-step="3">증거</b></p>
+  <aside class="script">
+    <p>뮤온은 우주에서 온 입자가 대기 위쪽, 수 km 이상 높이에서 공기와 부딪혀 생기는 불안정한 입자입니다. 정지해 있을 때 평균 수명이 약 2.2 μs라, 빛의 속력으로 날아도 약 660 m밖에 못 갑니다.</p>
+    <p data-at="1">그런데 지표에서 뮤온이 많이 관측됩니다. 지표에서 보면 빛의 속력에 가깝게 날아오는 뮤온의 시간이 느리게 가서 수명이 길어진 것입니다.</p>
+    <p data-at="2">뮤온 입장에서는 자기는 정지해 있고 지구가 다가옵니다. 그러면 대기 두께가 운동 방향으로 짧아져서 짧은 수명 안에 지표에 닿습니다. 두 관점의 설명이 서로 맞아떨어집니다.</p>
+    <p data-at="3">빈칸 12번, 증거. 지표의 뮤온은 특수 상대성 이론이 실제로 맞다는 대표적인 증거입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 사회 -->
+<section class="slide soft" id="s-gps" data-title="GPS와 길이의 표준" data-part="③ 자연과 사회 속 상대성">
+  <p class="kicker">③ 자연과 사회 속 상대성 · 우리 생활 속으로</p>
+  <h2>위성 시계를 맞추고, 1 m를 빛으로 정한다</h2>
+  <svg id="gpSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="빠르게 도는 GPS 위성의 시계는 지상 시계보다 천천히 가 보정이 필요하고, 1 m는 빛이 진공에서 1/299 792 458 초 동안 가는 거리로 정의한다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">빠르게 도는 위성의 시계는 천천히 감 → 보정하지 않으면 위치 오차가 쌓이는 <b class="blank" data-n="13" data-step="1">GPS</b></p>
+    <p class="cap" data-step="2">1983년부터 빛의 속력을 <b class="blank" data-n="14" data-step="2">상수</b>로 정의 → 1 m = 빛이 1/299 792 458 초 동안 가는 거리</p>
+  </div>
+  <aside class="script">
+    <p>특수 상대성 이론은 실험실 밖에서도 쓰입니다.</p>
+    <p data-at="1">빈칸 13번, GPS. GPS 위성은 빠르게 지구를 돌아 시계가 지상보다 천천히 갑니다. 특수 상대성 효과만 따지면 하루에 약 7 μs인데, 빛은 7 μs 동안 약 2 km를 갑니다. 보정하지 않으면 내비게이션 위치가 날마다 크게 어긋납니다. 실제로는 중력의 효과도 함께 보정합니다.</p>
+    <p data-at="2">빈칸 14번, 상수. 광속 불변 원리에 따라 1983년 빛의 속력을 299 792 458 m/s로 정하고, 1 m를 빛이 진공에서 1/299 792 458 초 동안 가는 거리로 정의했습니다. 또 질량과 에너지가 같다는 E = mc²으로 핵에너지를 쓰게 되었습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 우주선 안의 시계" data-part="③ 자연과 사회 속 상대성">
+  <p class="kicker">확인</p>
+  <h2>0.8c로 나는 우주선 안의 B가 자기 시계를 보면?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt right" data-step="1">㉠ 평소와 똑같이 간다</div>
+      <div class="opt wrong" data-step="1">㉡ 자기 시계가 느리게 가는 것을 느낀다</div>
+      <div class="opt wrong" data-step="1">㉢ 시계가 멈춘다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 생각하게 합니다.</p>
+    <p data-at="1">㉠입니다. B에게는 자기가 정지해 있으니 자기 시계는 평소대로 갑니다. 시간이 느리게 가는 것으로 측정하는 사람은 B를 움직인다고 보는 바깥 관찰자입니다. 거꾸로 B가 보면 바깥 관찰자의 시계가 느리게 갑니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>빛의 속력은 절대적, 시간과 길이는 상대적</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>상대성 원리</b>: 모든 <b>관성계</b>에서 물리 법칙은 같다</li>
+    <li data-k="2" data-step="2"><b>광속 불변 원리</b>: 빛의 속력 c는 관찰자·광원의 운동과 관계없이 같다</li>
+    <li data-k="3" data-step="3"><b>시간 팽창</b>: 운동하는 쪽의 시간이 느리게 · <b>길이 수축</b>: 운동 방향 길이가 짧게</li>
+    <li data-k="4" data-step="4">증거와 활용: 지표의 뮤온 · GPS 위성 시계 보정 · 빛으로 정한 1 m</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <p class="cap" style="margin:0 0 18px">정지한 A에 대해 B가 탄 우주선이 0.8c로 날아간다.</p>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. A가 우주선 쪽으로 쏜 빛의 속력을 B가 재면?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ c</div>
+        <div class="opt wrong" data-step="1">㉡ 1.8c</div>
+        <div class="opt wrong" data-step="1">㉢ 0.2c</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. A가 잰 우주선의 길이는 B가 잰 길이보다?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 짧다</div>
+        <div class="opt wrong" data-step="2">㉡ 같다</div>
+        <div class="opt wrong" data-step="2">㉢ 길다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 광속 불변 원리로 누가 재도 c입니다. 속력을 더하거나 빼면 안 됩니다.</p>
+    <p data-at="2">2번은 ㉠. B는 우주선과 함께 정지해 있으니 B가 잰 길이가 고유 길이입니다. A에게는 우주선이 움직이므로 운동 방향으로 짧게 측정됩니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>특수 상대성 이론은 우리 삶을 어떻게 바꿨을까?</h2>
+  <div class="cols">
+    <div class="card"><h3>모둠 조사 · 사회에 미친 영향</h3><p>GPS, 길이의 표준(1 m), E = mc²과 핵에너지, 공상 과학 영화 가운데 하나를 골라 특수 상대성 이론이 어떻게 쓰였는지 조사해 발표해 보세요. 생각해 볼 질문: 빛의 속력이 지금보다 훨씬 느린 세상이라면 일상이 어떻게 달라질까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · Ⅲ 단원 마무리</h3><p>선 스펙트럼과 에너지 준위, 에너지띠와 반도체, 특수 상대성 이론. 세 조각을 이어 ‘빛과 물질’ 단원을 정리합니다.</p></div>
+  </div>
+  <aside class="script"><p>빛의 속력이 아주 느린 세상이라면 걷거나 자전거만 타도 시간 팽창과 길이 수축이 눈에 보일 것입니다. 조사 결과는 출처를 밝혀 정리하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  /* 사람 */
+  function man(x, y, col, name) { return "<circle cx='" + x + "' cy='" + (y - 62) + "' r='12' fill='" + col + "'/><path d='M" + x + " " + (y - 50) + " V" + (y - 20) + " M" + (x - 16) + " " + (y - 40) + " H" + (x + 16) + " M" + x + " " + (y - 20) + " L" + (x - 12) + " " + y + " M" + x + " " + (y - 20) + " L" + (x + 12) + " " + y + "' stroke='" + col + "' stroke-width='5' fill='none' stroke-linecap='round'/>" + (name ? T(x, y + 26, name, 22, col, "middle") : ""); }
+  /* 기차 */
+  function train(x, y, w, h) { var s = "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='" + h + "' rx='18' fill='#e7f5ff' stroke='#1c7ed6' stroke-width='4'/>"; s += "<circle cx='" + (x + 60) + "' cy='" + (y + h + 10) + "' r='14' fill='#495057'/><circle cx='" + (x + w - 60) + "' cy='" + (y + h + 10) + "' r='14' fill='#495057'/>"; return s; }
+
+  /* 표지: 움직이는 빛 시계 */
+  (function () {
+    var h = "", xs = [140, 380, 620, 860, 1100, 1340];
+    h += "<line x1='100' y1='90' x2='1500' y2='90' stroke='#868e96' stroke-width='6'/><line x1='100' y1='400' x2='1500' y2='400' stroke='#868e96' stroke-width='6'/>";
+    var d = "M" + xs[0] + " 400";
+    for (var i = 1; i < xs.length; i++) d += " L" + xs[i] + " " + (i % 2 ? 90 : 400);
+    h += "<path d='" + d + "' stroke='#ffd43b' stroke-width='5' fill='none' data-step='1'/>";
+    h += "<path d='M" + xs[0] + " 400 V90' stroke='#74c0fc' stroke-width='5' stroke-dasharray='12 8'/>";
+    h += T(1500, 470, "v →", 30, "#ced4da", "end");
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 관성계 */
+  (function () {
+    var h = "<defs>" + mk("fr-a", "#e8590c") + mk("fr-b", "#7048e8") + "</defs>";
+    h += "<line x1='40' y1='300' x2='1360' y2='300' stroke='#adb5bd' stroke-width='4'/>";
+    h += man(170, 300, "#2f9e44", "S (승강장)");
+    h += train(420, 120, 640, 150) + man(740, 255, "#7048e8", "");
+    h += T(740, 110, "S' (기차 안)", 22, "#7048e8", "middle");
+    h += "<line x1='1090' y1='195' x2='1220' y2='195' stroke='#e8590c' stroke-width='6' marker-end='url(#fr-a)'/>" + T(1155, 180, "v", 26, "#e8590c", "middle");
+    h += T(330, 356, "(가) S: 나는 정지, 기차가 v로 달린다", 22, "#2f9e44", "middle");
+    h += "<g data-step='1'><line x1='300' y1='240' x2='190' y2='240' stroke='#7048e8' stroke-width='6' marker-end='url(#fr-b)'/>" + T(245, 226, "−v", 24, "#7048e8", "middle") + T(1000, 356, "(나) S': 나는 정지, S가 −v로 움직인다", 22, "#7048e8", "middle") + "</g>";
+    $("frSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 사과 */
+  (function () {
+    var h = "<defs>" + mk("rl-a", "#e8590c") + "</defs>";
+    h += "<rect x='40' y='30' width='600' height='280' rx='20' fill='#fff' stroke='#ced4da' stroke-width='3'/>";
+    h += T(340, 70, "기차 안 S'이 볼 때", 24, "#7048e8", "middle") + man(340, 290, "#7048e8", "");
+    h += "<path d='M352 220 V110' stroke='#e03131' stroke-width='4' stroke-dasharray='8 6'/><path d='M328 110 V220' stroke='#e03131' stroke-width='4' stroke-dasharray='8 6'/><circle cx='340' cy='100' r='14' fill='#e03131'/>" + T(380, 170, "곧게 위아래", 20, "#e03131");
+    h += "<g data-step='1'><rect x='760' y='30' width='600' height='280' rx='20' fill='#fff' stroke='#ced4da' stroke-width='3'/>" + T(1060, 70, "밖의 S가 볼 때", 24, "#2f9e44", "middle");
+    h += "<path d='M860 230 Q1060 -30 1260 230' stroke='#e03131' stroke-width='4' fill='none' stroke-dasharray='8 6'/><circle cx='1060' cy='100' r='14' fill='#e03131'/>" + man(860, 290, "#7048e8", "") + man(1260, 290, "#7048e8", "");
+    h += "<line x1='900' y1='280' x2='1000' y2='280' stroke='#e8590c' stroke-width='5' marker-end='url(#rl-a)'/>" + T(950, 266, "v", 22, "#e8590c", "middle") + T(1060, 200, "포물선", 20, "#e03131", "middle") + "</g>";
+    h += "<g data-step='2'>" + T(700, 338, "둘 다 같은 법칙 F = ma로 설명된다", 22, "#343a40", "middle") + "</g>";
+    $("rlSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 공과 빛 */
+  (function () {
+    var h = "<defs>" + mk("lg-a", "#e8590c") + mk("lg-b", "#f08c00") + mk("lg-c", "#1c7ed6") + "</defs>";
+    h += "<line x1='40' y1='300' x2='1360' y2='300' stroke='#adb5bd' stroke-width='4'/>" + man(130, 300, "#2f9e44", "S");
+    h += train(260, 110, 520, 160) + man(380, 255, "#7048e8", "");
+    h += "<line x1='240' y1='90' x2='380' y2='90' stroke='#1c7ed6' stroke-width='6' marker-end='url(#lg-c)'/>" + T(310, 76, "기차 300 km/h", 21, "#1c7ed6", "middle");
+    h += "<g data-step='1'><circle cx='430' cy='195' r='14' fill='#e8590c'/><line x1='450' y1='195' x2='560' y2='195' stroke='#e8590c' stroke-width='5' marker-end='url(#lg-a)'/>" + T(505, 180, "공 100 km/h", 20, "#e8590c", "middle");
+    h += T(1080, 120, "S가 잰 공: 300 + 100 = 400 km/h", 22, "#e8590c", "middle") + "</g>";
+    h += "<g data-step='2'><rect x='590' y='225' width='40' height='22' fill='#495057'/><line x1='632' y1='236' x2='1340' y2='236' stroke='#f08c00' stroke-width='5' marker-end='url(#lg-b)'/>" + T(700, 222, "레이저 빛 c", 20, "#e67700");
+    h += T(1080, 170, "S가 잰 빛: 300 km/h + c 가 아니라 c", 22, "#e67700", "middle") + "</g>";
+    $("lgSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 빛 시계 */
+  (function () {
+    var h = "<defs>" + mk("ck-a", "#f08c00") + mk("ck-v", "#e8590c") + "</defs>";
+    function mir(x, w) { return "<line x1='" + (x - w) + "' y1='90' x2='" + (x + w) + "' y2='90' stroke='#495057' stroke-width='7'/><line x1='" + (x - w) + "' y1='330' x2='" + (x + w) + "' y2='330' stroke='#495057' stroke-width='7'/>"; }
+    h += "<g data-step='1'>" + T(120, 40, "S'(기차 안)이 볼 때", 21, "#7048e8", "middle") + mir(120, 50);
+    h += "<line x1='110' y1='322' x2='110' y2='104' stroke='#f08c00' stroke-width='4' marker-end='url(#ck-a)'/><line x1='132' y1='98' x2='132' y2='316' stroke='#f08c00' stroke-width='4' marker-end='url(#ck-a)'/>" + T(150, 220, "L'", 24, "#f08c00") + "</g>";
+    h += "<g data-step='2'>" + T(500, 40, "S(밖)가 볼 때", 21, "#2f9e44", "middle");
+    h += mir(300, 40) + mir(500, 40) + mir(700, 40);
+    h += "<line x1='300' y1='330' x2='492' y2='98' stroke='#f08c00' stroke-width='4' marker-end='url(#ck-a)'/><line x1='500' y1='90' x2='692' y2='322' stroke='#f08c00' stroke-width='4' marker-end='url(#ck-a)'/>" + T(372, 200, "L", 24, "#f08c00") + T(620, 200, "L", 24, "#f08c00");
+    h += "<line x1='300' y1='380' x2='420' y2='380' stroke='#e8590c' stroke-width='5' marker-end='url(#ck-v)'/>" + T(440, 388, "v (기차와 함께 이동)", 20, "#e8590c") + "</g>";
+    $("ckSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 시간 팽창 배율 그래프 (1/√(1−v²/c²)) */
+  (function () {
+    var x0 = 110, y0 = 350, W = 560, H = 300, h = "", ymax = 5;
+    function X(b) { return x0 + b * W; } function Y(g) { return y0 - (g - 1) / (ymax - 1) * H; }
+    h += "<line x1='" + x0 + "' y1='" + y0 + "' x2='" + (x0 + W + 10) + "' y2='" + y0 + "' stroke='#495057' stroke-width='3'/><line x1='" + x0 + "' y1='" + y0 + "' x2='" + x0 + "' y2='" + (y0 - H - 10) + "' stroke='#495057' stroke-width='3'/>";
+    [0, 0.5, 1].forEach(function (b) { h += T(X(b), y0 + 28, b === 0 ? "0" : (b === 1 ? "c" : "0.5c"), 19, "#495057", "middle", 800); });
+    [1, 2, 3, 4, 5].forEach(function (g) { h += "<line x1='" + (x0 - 6) + "' y1='" + Y(g) + "' x2='" + x0 + "' y2='" + Y(g) + "' stroke='#495057' stroke-width='2'/>" + T(x0 - 12, Y(g) + 7, g + "배", 19, "#495057", "end", 800); });
+    h += "<line x1='" + X(1) + "' y1='" + y0 + "' x2='" + X(1) + "' y2='" + (y0 - H) + "' stroke='#adb5bd' stroke-width='2' stroke-dasharray='8 6'/>";
+    h += T(x0 + W / 2, y0 + 60, "속력 v", 20, "#343a40", "middle") + T(x0 + 10, 30, "늘어난 배율(Δt ÷ Δt고유)", 19, "#343a40");
+    var d = "", first = true;
+    for (var b = 0; b <= 0.9795; b += 0.005) { var g = 1 / Math.sqrt(1 - b * b); d += (first ? "M" : " L") + X(b).toFixed(1) + " " + Y(g).toFixed(1); first = false; }
+    h += "<g data-step='3'><path d='" + d + "' stroke='#e03131' stroke-width='5' fill='none'/>";
+    [[0.5, "약 1.15배"], [0.8, "약 1.7배"]].forEach(function (p) { var g = 1 / Math.sqrt(1 - p[0] * p[0]); h += "<circle cx='" + X(p[0]) + "' cy='" + Y(g) + "' r='7' fill='#e03131'/>" + T(X(p[0]) - 12, Y(g) - 14, p[1], 19, "#c92a2a", "end"); });
+    h += "</g>";
+    $("dlSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 길이 수축 */
+  (function () {
+    var h = "<defs>" + mk("ln-b", "#7048e8") + "</defs>";
+    h += T(40, 50, "S(막대와 함께 정지)가 잴 때", 22, "#2f9e44");
+    h += "<rect x='300' y='80' width='800' height='60' rx='8' fill='#ffe8cc' stroke='#e8590c' stroke-width='3'/>" + T(300, 120, "a", 22, "#e8590c", "end") + T(1110, 120, "b", 22, "#e8590c");
+    h += "<g data-step='1'><path d='M300 160 v14 H1100 v-14' stroke='#2f9e44' stroke-width='3' fill='none'/>" + T(700, 200, "L고유", 22, "#2f9e44", "middle") + "</g>";
+    h += "<g data-step='2'>" + T(40, 250, "S'(기차 안)이 잴 때: 막대가 −v로 지나감", 22, "#7048e8");
+    h += "<rect x='460' y='270' width='480' height='60' rx='8' fill='#ffe8cc' stroke='#e8590c' stroke-width='3'/><path d='M440 300 H360' stroke='#7048e8' stroke-width='5' marker-end='url(#ln-b)'/>" + T(400, 290, "−v", 21, "#7048e8", "middle");
+    h += "<path d='M460 348 v14 H940 v-14' stroke='#7048e8' stroke-width='3' fill='none'/>" + T(956, 368, "L (더 짧다)", 21, "#7048e8") + T(1000, 310, "높이는 그대로", 20, "#495057") + "</g>";
+    $("lnSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 뮤온 두 관점 */
+  (function () {
+    var h = "<defs>" + mk("mu-a", "#e03131") + "</defs>";
+    h += "<g data-step='1'>" + T(330, 34, "지표에서 볼 때", 24, "#2f9e44", "middle");
+    h += "<rect x='160' y='50' width='340' height='280' fill='#e7f5ff'/><line x1='120' y1='330' x2='540' y2='330' stroke='#5c940d' stroke-width='8'/>";
+    h += "<circle cx='330' cy='70' r='10' fill='#e03131'/><line x1='330' y1='84' x2='330' y2='318' stroke='#e03131' stroke-width='5' marker-end='url(#mu-a)'/>" + T(345, 76, "뮤온 생성", 20, "#e03131");
+    h += T(345, 190, "뮤온의 시간이", 20, "#343a40") + T(345, 216, "느리게 → 수명 늘어남", 20, "#343a40") + T(140, 200, "대기", 20, "#1864ab", "end") + T(330, 372, "지표까지 도달", 22, "#2f9e44", "middle") + "</g>";
+    h += "<g data-step='2'>" + T(1050, 34, "뮤온이 볼 때", 24, "#7048e8", "middle");
+    h += "<rect x='880' y='250' width='340' height='80' fill='#e7f5ff'/><line x1='840' y1='330' x2='1260' y2='330' stroke='#5c940d' stroke-width='8'/>";
+    h += "<path d='M880 50 V250 M1220 50 V250' stroke='#adb5bd' stroke-width='2' stroke-dasharray='6 6'/>" + T(1050, 120, "원래 대기 두께", 19, "#868e96", "middle");
+    h += "<circle cx='1050' cy='238' r='10' fill='#e03131'/>" + T(1240, 280, "대기 두께가", 20, "#343a40") + T(1240, 306, "짧아짐", 20, "#343a40") + T(1050, 372, "금방 지표에 닿음", 22, "#7048e8", "middle") + "</g>";
+    $("muSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: GPS와 1 m */
+  (function () {
+    var h = "<defs>" + mk("gp-a", "#f08c00") + "</defs>";
+    h += "<g data-step='1'><circle cx='250' cy='170' r='90' fill='#4dabf7'/><path d='M200 130 q30 -20 50 10 t40 30' stroke='#2f9e44' stroke-width='14' fill='none' stroke-linecap='round'/>";
+    h += "<ellipse cx='250' cy='170' rx='200' ry='110' fill='none' stroke='#adb5bd' stroke-width='3' stroke-dasharray='8 6'/>";
+    h += "<rect x='420' y='70' width='50' height='30' fill='#495057'/><rect x='380' y='78' width='36' height='14' fill='#1c7ed6'/><rect x='474' y='78' width='36' height='14' fill='#1c7ed6'/>";
+    h += "<circle cx='560' cy='60' r='26' fill='#fff' stroke='#e03131' stroke-width='4'/><path d='M560 60 V44 M560 60 L572 66' stroke='#e03131' stroke-width='4'/>" + T(600, 66, "위성 시계: 천천히", 20, "#e03131");
+    h += T(445, 134, "GPS 위성", 20, "#343a40", "middle") + "</g>";
+    h += "<g data-step='2'><rect x='860' y='120' width='480' height='50' rx='6' fill='#fff3bf' stroke='#f08c00' stroke-width='3'/>";
+    for (var i = 0; i <= 10; i++) h += "<line x1='" + (860 + i * 48) + "' y1='120' x2='" + (860 + i * 48) + "' y2='" + (i % 5 ? 140 : 152) + "' stroke='#f08c00' stroke-width='3'/>";
+    h += "<line x1='860' y1='90' x2='1332' y2='90' stroke='#f08c00' stroke-width='5' marker-end='url(#gp-a)'/>" + T(1100, 72, "빛이 1/299 792 458 초 동안 가는 거리", 20, "#e67700", "middle") + T(1100, 210, "= 1 m", 28, "#343a40", "middle") + "</g>";
+    $("gpSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 에너지띠와 반도체 (물리학 Ⅲ-2 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="도체, 반도체, 부도체의 에너지띠: 위의 전도띠와 아래의 원자가 띠 사이 간격이 다르다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">물리학 · Ⅲ-2 물질의 이해 · 02</p>
+    <h1>에너지띠와 반도체</h1>
+    <p class="sub" data-step="1">띠 사이의 간격이 전류가 흐르는지를 가른다</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간에는 원자 하나의 에너지 준위를 봤습니다. 오늘은 원자가 수없이 모인 고체로 갑니다.</p>
+    <p data-at="1">구리, 규소, 다이아몬드가 전기를 전혀 다르게 통하는 까닭을 에너지띠 그림 하나로 설명하고, 스마트폰 속 반도체 소자까지 이어 갑니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="반도체는 무엇일까?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>반도체는 어떤 물질일까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>스마트폰, 컴퓨터, LED 조명에는 모두 규소 같은 반도체가 들어 있습니다. 구리 전선처럼 전기를 잘 통하지도, 유리처럼 거의 안 통하지도 않는 물질이라고들 하죠.</p>
+      <p class="big mt">‘반(半)도체’라는 이름의 뜻은?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 도체와 부도체를 반씩 섞어 만든 물질</div>
+        <div class="opt">㉡ 전기 전도도가 도체와 부도체 사이인 한 가지 물질</div>
+        <div class="opt">㉢ 전류가 항상 절반만 흐르는 물질</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>‘반’이라는 글자 때문에 두 물질을 섞었다고 생각하는 학생이 많습니다. 그 생각을 먼저 꺼내게 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 답은 주지 않습니다. 오늘 에너지띠 그림으로 답을 찾습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>에너지띠</b><span>수많은 준위가 겹쳐 생긴 띠</span></div>
+    <div class="card"><b>원자가 띠 · 전도띠</b><span>전자가 꽉 찬 띠와 그 위의 띠</span></div>
+    <div class="card"><b>띠 간격</b><span>두 띠 사이, 전자가 없는 구간 (띠틈)</span></div>
+    <div class="card"><b>도체 · 부도체 · 반도체</b><span>띠 간격으로 갈린다</span></div>
+    <div class="card"><b>p-n 접합 다이오드</b><span>한쪽으로만 전류를 흘린다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 교과서는 ‘띠 간격’이라고 쓰고, ‘띠틈’이라고도 부릅니다.</p></aside>
+</section>
+
+<!-- 4 에너지띠의 형성 -->
+<section class="slide" id="s-band" data-title="준위가 모여 띠가 된다" data-part="① 고체의 에너지띠">
+  <p class="kicker">① 고체의 에너지띠 · 원자가 많아지면</p>
+  <h2>원자가 모이면 에너지 준위가 겹쳐 띠가 된다</h2>
+  <svg id="bdSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="원자 1개는 띄엄띄엄한 준위, 원자 2개는 준위가 둘로 갈라지고, 원자가 수없이 많은 고체에서는 촘촘한 준위가 모여 에너지띠를 이룬다"></svg>
+  <p class="cap" data-step="2">수많은 원자의 준위가 아주 촘촘히 모여 이룬 띠 → <b class="blank" data-n="1" data-step="2">에너지띠</b> · 띠 사이에는 전자가 있을 수 없다</p>
+  <aside class="script">
+    <p>원자 하나는 지난 시간처럼 띄엄띄엄한 준위를 가집니다.</p>
+    <p data-at="1">원자 두 개가 가까워지면 서로 영향을 주어 준위 하나가 두 개로 살짝 갈라집니다. 같은 에너지에 전자가 겹쳐 있을 수 없기 때문입니다.</p>
+    <p data-at="2">빈칸 1번, 에너지띠. 고체에는 원자가 수없이 많아서 갈라진 준위가 아주 촘촘해져 띠처럼 보입니다. 전자는 띠 안의 준위에만 있을 수 있고, 띠와 띠 사이에는 있을 수 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 원자가 띠·전도띠 -->
+<section class="slide soft" id="s-vc" data-title="원자가 띠와 전도띠" data-part="① 고체의 에너지띠">
+  <p class="kicker">① 고체의 에너지띠 · 두 띠의 이름</p>
+  <h2>꽉 찬 띠와 그 위의 빈 띠</h2>
+  <div class="cols" style="grid-template-columns:680px 1fr;align-items:center">
+    <svg id="vcSvg" viewBox="0 0 680 440" width="680" height="440" aria-label="아래에는 전자가 꽉 찬 원자가 띠, 위에는 비어 있는 전도띠, 그 사이에 띠 간격"></svg>
+    <div class="lines">
+      <p data-step="1">전자가 완전히 채워진 띠 가운데 맨 위의 띠 → <b class="blank" data-n="2" data-step="1">원자가 띠</b></p>
+      <p data-step="2">원자가 띠 바로 위의 띠 → <b class="blank" data-n="3" data-step="2">전도띠</b></p>
+      <p data-step="3">두 띠 사이, 전자가 있을 수 없는 에너지 구간 → <b class="blank" data-n="4" data-step="3">띠 간격</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>전자는 에너지가 낮은 준위부터 차례로 채워집니다.</p>
+    <p data-at="1">빈칸 2번, 원자가 띠. 전자로 꽉 찬 띠 가운데 맨 위의 띠입니다. 꽉 찬 띠에서는 빈자리가 없어 전자가 옮겨 다니기 어렵습니다. 꽉 찬 주차장에서 차가 못 움직이는 것과 비슷해요.</p>
+    <p data-at="2">빈칸 3번, 전도띠. 원자가 띠 바로 위의 띠입니다. 이 띠에 올라간 전자는 빈자리가 많아 자유롭게 움직입니다.</p>
+    <p data-at="3">빈칸 4번, 띠 간격. 두 띠 사이의 에너지 구간으로 띠틈이라고도 합니다. 이 간격의 크기가 오늘의 열쇠입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 전자와 양공 -->
+<section class="slide" id="s-hole" data-title="전자가 올라가면 양공이 남는다" data-part="① 고체의 에너지띠">
+  <p class="kicker">① 고체의 에너지띠 · 전류를 나르는 두 가지</p>
+  <h2>전자가 전도띠로 올라가면 빈자리가 남는다</h2>
+  <div class="cols" style="grid-template-columns:680px 1fr;align-items:center">
+    <svg id="hlSvg" viewBox="0 0 680 440" width="680" height="440" aria-label="원자가 띠의 전자가 띠 간격 이상의 에너지를 흡수해 전도띠로 올라가고, 원자가 띠에는 빈자리인 양공이 남는다"></svg>
+    <div class="lines">
+      <p data-step="1">띠 간격 이상의 에너지(열·빛)를 흡수한 전자 → 전도띠로 올라가 자유롭게 이동</p>
+      <p data-step="2">전자가 빠져나간 빈자리 · (+)전하처럼 움직임 → <b class="blank" data-n="5" data-step="2">양공</b></p>
+      <p data-step="3">전류는 전도띠의 전자와 원자가 띠의 양공이 함께 나른다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>원자가 띠의 전자가 띠 간격보다 큰 에너지를 열이나 빛으로 받으면 전도띠로 올라갑니다. 전도띠에서는 자유롭게 움직입니다.</p>
+    <p data-at="2">빈칸 5번, 양공. 전자가 빠진 빈자리입니다. 옆의 전자가 이 자리로 옮겨 오면 빈자리는 반대쪽으로 옮겨 가니, 마치 (+)전하가 움직이는 것처럼 보입니다.</p>
+    <p data-at="3">그래서 반도체에서는 전자와 양공이 함께 전류를 나릅니다.</p>
+  </aside>
+</section>
+
+<!-- 7 도체·반도체·부도체 -->
+<section class="slide soft" id="s-cmp" data-title="도체·반도체·부도체" data-part="② 도체와 반도체">
+  <p class="kicker">② 도체와 반도체 · 띠 간격으로 비교</p>
+  <h2>띠 간격의 크기가 전기 전도도를 가른다</h2>
+  <svg id="cmSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="도체는 띠가 일부만 차 있거나 겹쳐 있고, 반도체는 띠 간격이 작고(규소 약 1.1 eV), 부도체는 띠 간격이 크다(다이아몬드 약 5.5 eV)"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">띠 간격이 커서 전자가 전도띠로 거의 못 올라감 → <b class="blank" data-n="6" data-step="1">부도체</b></p>
+    <p class="cap" data-step="2">띠 간격이 작아 열·빛으로 일부 전자가 올라감 → <b class="blank" data-n="7" data-step="2">반도체</b></p>
+  </div>
+  <aside class="script">
+    <p>도체인 구리는 띠가 일부만 채워져 있거나 띠끼리 겹쳐 있습니다. 전자 바로 위에 빈 준위가 있어 아주 작은 전압에도 전자가 움직입니다.</p>
+    <p data-at="1">빈칸 6번, 부도체. 다이아몬드는 띠 간격이 약 5.5 eV로 커서 상온에서 전자가 전도띠로 거의 못 올라갑니다. 전류가 거의 흐르지 않습니다.</p>
+    <p data-at="2">빈칸 7번, 반도체. 규소는 띠 간격이 약 1.1 eV로 작아 열이나 빛을 받아 일부 전자가 전도띠로 올라갑니다. 그래서 전도도가 도체와 부도체 사이입니다. 도체와 부도체를 섞은 것이 아니라, 띠 간격이 작은 한 가지 물질입니다. 도입의 답은 ㉡이에요.</p>
+  </aside>
+</section>
+
+<!-- 8 n형 -->
+<section class="slide" id="s-ntype" data-title="n형 반도체" data-part="② 도체와 반도체">
+  <p class="kicker">② 도체와 반도체 · 불순물 넣기 (1)</p>
+  <h2>원자가 전자 5개인 인(P)을 넣으면 전자가 남는다</h2>
+  <div class="cols" style="grid-template-columns:660px 1fr;align-items:center">
+    <svg id="ntSvg" viewBox="0 0 660 430" width="660" height="430" aria-label="규소 결정 가운데 인 원자가 들어가 결합 4개를 이루고 전자 1개가 남는다"></svg>
+    <div class="lines">
+      <p data-step="1">순수한 반도체에 불순물을 조금 넣어 전도성을 조절 → <b class="blank" data-n="8" data-step="1">도핑</b></p>
+      <p data-step="2">인(P)의 다섯째 전자는 결합에 못 끼고 남음 → n형: 주로 <b class="blank" data-n="9" data-step="2">전자</b>가 전류를 나름</p>
+      <p data-step="3">띠로 보면: 전도띠 바로 아래에 새 준위 → 전자가 쉽게 전도띠로</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>순수한 규소는 원자가 전자 4개가 이웃과 짝을 지어 결합하고 있어서 남는 전자가 없습니다.</p>
+    <p data-at="1">빈칸 8번, 도핑. 순수한 반도체에 불순물을 아주 조금 넣어 전기 전도성을 조절하는 일입니다.</p>
+    <p data-at="2">빈칸 9번, 전자. 원자가 전자가 5개인 인을 넣으면 4개는 결합하고 1개가 남습니다. 이 전자는 약하게 묶여 쉽게 움직입니다. 음(negative)의 n을 따서 n형입니다.</p>
+    <p data-at="3">에너지띠로 보면 인이 전도띠 바로 아래에 새 준위를 만들어, 전자가 조금의 에너지로 전도띠에 올라갑니다.</p>
+  </aside>
+</section>
+
+<!-- 9 p형 -->
+<section class="slide soft" id="s-ptype" data-title="p형 반도체" data-part="② 도체와 반도체">
+  <p class="kicker">② 도체와 반도체 · 불순물 넣기 (2)</p>
+  <h2>원자가 전자 3개인 붕소(B)를 넣으면 빈자리가 생긴다</h2>
+  <div class="cols" style="grid-template-columns:660px 1fr;align-items:center">
+    <svg id="ptSvg" viewBox="0 0 660 430" width="660" height="430" aria-label="규소 결정 가운데 붕소 원자가 들어가 결합 하나에 전자 1개가 모자라 빈자리인 양공이 생긴다"></svg>
+    <div class="lines">
+      <p data-step="1">붕소(B)는 결합 하나에 전자 1개가 모자람 → 그 빈자리가 양공</p>
+      <p data-step="2">p형: 주로 양공이 전류를 나름 · 원자가 띠 바로 위에 새 준위</p>
+      <p data-step="3">양공이 많아도 양성자 수 = 전자 수 → p형 반도체 전체는 전기적으로 <b class="blank" data-n="10" data-step="3">중성</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>이번에는 원자가 전자가 3개인 붕소를 넣습니다. 이웃 넷과 결합하려면 전자가 하나 모자라서 빈자리, 곧 양공이 생깁니다.</p>
+    <p data-at="2">양(positive)의 p를 따서 p형입니다. 원자가 띠 바로 위에 새 준위가 생겨 원자가 띠 전자가 그리로 쉽게 올라가고, 원자가 띠에 양공이 남습니다.</p>
+    <p data-at="3">빈칸 10번, 중성. 흔한 오해가 ‘p형은 양전하를 띤다’입니다. 붕소 원자도 규소 원자도 원래 중성이고, 넣은 것은 중성 원자이니 전체 전하는 0입니다. n형도 마찬가지로 중성입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 다이오드 -->
+<section class="slide" id="s-diode" data-title="p-n 접합 다이오드" data-part="③ 반도체 소자">
+  <p class="kicker">③ 반도체 소자 · p형과 n형을 붙이면</p>
+  <h2>p-n 접합 다이오드는 한쪽 방향으로만 전류를 흘린다</h2>
+  <svg id="dqSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="p형 쪽에 전원의 +극을 연결하면 전자와 양공이 접합면으로 움직여 전류가 흐르고, 반대로 연결하면 전류가 거의 흐르지 않는다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">p형에 (+)극, n형에 (−)극 → 전류가 잘 흐르는 <b class="blank" data-n="11" data-step="1">순방향</b> 연결</p>
+    <p class="cap" data-step="2">한쪽 방향으로만 전류를 흐르게 하는 작용 → <b class="blank" data-n="12" data-step="2">정류 작용</b></p>
+  </div>
+  <aside class="script">
+    <p>p형과 n형을 붙인 것이 p-n 접합 다이오드입니다.</p>
+    <p data-at="1">빈칸 11번, 순방향. p형 쪽에 (+)극을 연결하면 양공은 (+)극에 밀려 접합면 쪽으로, 전자는 (−)극에 밀려 접합면 쪽으로 가서 만나 사라집니다. 전원이 전자와 양공을 계속 공급하니 전류가 잘 흐릅니다.</p>
+    <p data-at="2">빈칸 12번, 정류 작용. 거꾸로 p형에 (−)극을 연결하면 전자와 양공이 접합면에서 멀어져 전류가 거의 흐르지 않습니다. 한쪽으로만 흘리는 성질로 교류를 직류로 바꾸는 데 씁니다. 휴대 전화 충전기 안에도 있어요.</p>
+  </aside>
+</section>
+
+<!-- 11 LED·태양 전지 -->
+<section class="slide soft" id="s-led" data-title="발광 다이오드와 태양 전지" data-part="③ 반도체 소자">
+  <p class="kicker">③ 반도체 소자 · 빛을 내고, 빛을 받고</p>
+  <h2>전자와 양공이 만나면 빛, 빛을 받으면 전류</h2>
+  <svg id="ldSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="왼쪽: 전도띠의 전자가 원자가 띠의 양공으로 떨어지며 띠 간격만큼의 빛을 낸다. 오른쪽: 빛을 흡수해 전자가 전도띠로 올라가 전자와 양공이 생기고 전류가 흐른다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">전자가 양공과 만나며 띠 간격만큼의 빛 방출 → <b class="blank" data-n="13" data-step="1">발광 다이오드</b>(LED)</p>
+    <p class="cap" data-step="2">빛을 받아 전자와 양공이 생겨 전류가 흐름 → <b class="blank" data-n="14" data-step="2">태양 전지</b></p>
+  </div>
+  <aside class="script">
+    <p>다이오드에 순방향 전압을 걸면 접합면에서 전자와 양공이 만납니다.</p>
+    <p data-at="1">빈칸 13번, 발광 다이오드. 전도띠의 전자가 원자가 띠의 양공 자리로 떨어지며 띠 간격만큼의 에너지를 광자로 냅니다. 지난 시간과 똑같이, 띠 간격이 클수록 파장이 짧은 빛입니다. 그래서 물질을 바꿔 빨강, 초록, 파랑 LED를 만듭니다.</p>
+    <p data-at="2">빈칸 14번, 태양 전지. 거꾸로 빛을 흡수하면 전자가 전도띠로 올라가 전자와 양공이 생기고, p-n 접합이 이들을 양쪽으로 갈라 전류가 흐릅니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 온도와 반도체" data-part="③ 반도체 소자">
+  <p class="kicker">확인</p>
+  <h2>순수한 규소의 온도를 높이면 전기 전도도는?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt right" data-step="1">㉠ 커진다 · 전도띠로 올라가는 전자와 양공이 많아진다</div>
+      <div class="opt wrong" data-step="1">㉡ 작아진다 · 띠 간격이 커지기 때문이다</div>
+      <div class="opt wrong" data-step="1">㉢ 변하지 않는다 · 반도체는 원자가 띠가 꽉 차 있다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>에너지띠 그림을 떠올리며 30초 생각하게 합니다.</p>
+    <p data-at="1">㉠입니다. 온도가 높으면 띠 간격 이상의 에너지를 얻는 전자가 많아져 전도띠의 전자와 원자가 띠의 양공이 함께 늘어납니다. 반대로 구리 같은 도체는 온도가 오르면 원자 진동이 커져 전도도가 조금 줄어듭니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>띠 간격 하나로 도체부터 LED까지</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">고체에서는 준위가 모여 <b>에너지띠</b> · 꽉 찬 <b>원자가 띠</b>, 그 위 <b>전도띠</b>, 사이 <b>띠 간격</b></li>
+    <li data-k="2" data-step="2">도체는 띠가 일부만 참 · 부도체는 띠 간격이 큼 · 반도체는 띠 간격이 작음(섞은 물질 아님)</li>
+    <li data-k="3" data-step="3">도핑: 인(P) → n형(전자) · 붕소(B) → p형(양공) · 둘 다 전체는 전기적으로 중성</li>
+    <li data-k="4" data-step="4"><b>p-n 접합 다이오드</b>: p형에 (+)극이면 순방향 · 정류 작용 · LED와 태양 전지</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 순수한 규소에 넣어 p형 반도체를 만드는 원소는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 인(P) · 원자가 전자 5개</div>
+        <div class="opt right" data-step="1">㉡ 붕소(B) · 원자가 전자 3개</div>
+        <div class="opt wrong" data-step="1">㉢ 저마늄(Ge) · 원자가 전자 4개</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 다이오드에 전류가 잘 흐르게 연결한 것은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ p형에 (+)극, n형에 (−)극</div>
+        <div class="opt wrong" data-step="2">㉡ p형에 (−)극, n형에 (+)극</div>
+        <div class="opt wrong" data-step="2">㉢ 어느 쪽으로 연결해도 같다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 원자가 전자가 3개라 결합 하나에 빈자리, 곧 양공이 생깁니다. 인은 n형, 저마늄은 규소처럼 그 자체가 반도체입니다.</p>
+    <p data-at="2">2번은 ㉠. p형에 (+)극이 순방향입니다. 반대로 걸면 전류가 거의 흐르지 않는 것이 정류 작용입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>LED를 거꾸로 끼우면 어떻게 될까?</h2>
+  <div class="cols">
+    <div class="card"><h3>LED 방향 바꿔 보기</h3><p>건전지, 저항, LED를 이어 불이 켜지는지 보고, LED 다리를 바꿔 끼워 다시 보세요. 저항 없이 LED를 연결하지 마세요. 생각해 볼 질문: 빨강 LED와 파랑 LED 가운데 띠 간격이 더 큰 쪽은?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 특수 상대성 이론</h3><p>빛의 속력으로 빛을 따라가면 빛이 멈춰 보일까? 모든 관찰자에게 빛의 속력이 같다는 원리에서 시간과 길이가 달라지는 까닭을 따라갑니다.</p></div>
+  </div>
+  <aside class="script"><p>LED는 긴 다리가 p형 쪽(+)입니다. 거꾸로 끼우면 역방향이라 켜지지 않습니다. 파랑 빛은 파장이 짧아 광자 에너지가 크니 파랑 LED의 띠 간격이 더 큽니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  /* 띠 하나: 꽉 찬 띠(fill) 또는 빈 띠 */
+  function bandR(x, y, w, h, full, dots) {
+    var s = "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='" + h + "' rx='8' fill='" + (full ? "#a5d8ff" : "#f1f3f5") + "' stroke='#1c7ed6' stroke-width='3'/>";
+    if (full && dots) { for (var r = 0; r < 2; r++) for (var c = 0; c < Math.floor(w / 34); c++) s += "<circle cx='" + (x + 20 + c * 34) + "' cy='" + (y + h / 3 + r * h / 3) + "' r='7' fill='#1864ab'/>"; }
+    return s;
+  }
+  function wv(x0, y, x1, amp) { var d = "M" + x0 + " " + y; for (var x = x0; x <= x1; x += 4) d += " L" + x + " " + (y - (amp || 12) * Math.sin((x - x0) / 9)).toFixed(1); return d; }
+
+  /* 표지: 도체 · 반도체 · 부도체 띠 */
+  (function () {
+    var h = "", D = [[120, "도체", 0], [480, "반도체", 50], [840, "부도체", 170]];
+    D.forEach(function (d) {
+      var x = d[0];
+      if (d[2] === 0) { h += "<rect x='" + x + "' y='160' width='240' height='240' rx='8' fill='#343a40' stroke='#74c0fc' stroke-width='3'/><rect x='" + x + "' y='290' width='240' height='110' rx='8' fill='#4dabf7'/>"; }
+      else { h += "<rect x='" + x + "' y='" + (300 - d[2] - 90) + "' width='240' height='90' rx='8' fill='#343a40' stroke='#74c0fc' stroke-width='3'/><rect x='" + x + "' y='300' width='240' height='100' rx='8' fill='#4dabf7'/>"; }
+      h += T(x + 120, 450, d[1], 26, "#ced4da", "middle");
+    });
+    h += "<g data-step='1'><circle cx='620' cy='242' r='10' fill='#ffd43b'/><path d='M620 296 V258' stroke='#ffd43b' stroke-width='4'/><circle cx='620' cy='312' r='10' fill='none' stroke='#ffd43b' stroke-width='3'/></g>";
+    h += "<g data-step='1'><rect x='1220' y='190' width='70' height='150' rx='10' fill='#ffd43b' opacity='.15' stroke='#ffd43b' stroke-width='3'/>" + T(1255, 375, "LED", 22, "#ffd43b", "middle") + "<path d='" + wv(1300, 265, 1460, 14) + "' stroke='#ffd43b' stroke-width='4' fill='none'/></g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 준위 → 띠 */
+  (function () {
+    var h = "<defs>" + mk("bd-a", "#495057") + "</defs>";
+    h += "<line x1='70' y1='340' x2='70' y2='36' stroke='#495057' stroke-width='4' marker-end='url(#bd-a)'/>" + T(90, 40, "에너지", 20, "#495057");
+    h += "<line x1='200' y1='270' x2='400' y2='270' stroke='#1c7ed6' stroke-width='5'/><line x1='200' y1='110' x2='400' y2='110' stroke='#1c7ed6' stroke-width='5'/>" + T(300, 380, "원자 1개", 22, "#343a40", "middle");
+    h += "<g data-step='1'>";
+    [255, 285, 95, 125].forEach(function (y) { h += "<line x1='580' y1='" + y + "' x2='780' y2='" + y + "' stroke='#1c7ed6' stroke-width='5'/>"; });
+    h += T(680, 380, "원자 2개", 22, "#343a40", "middle") + "<path d='M450 200 H530' stroke='#868e96' stroke-width='4' marker-end='url(#bd-a)'/></g>";
+    h += "<g data-step='2'><path d='M830 200 H910' stroke='#868e96' stroke-width='4' marker-end='url(#bd-a)'/>";
+    [[230, 310], [70, 150]].forEach(function (b) { h += "<rect x='960' y='" + b[0] + "' width='200' height='" + (b[1] - b[0]) + "' fill='#e7f5ff'/>"; for (var y = b[0]; y <= b[1]; y += 6) h += "<line x1='960' y1='" + y + "' x2='1160' y2='" + y + "' stroke='#1c7ed6' stroke-width='2'/>"; h += "<path d='M1176 " + b[0] + " h12 V" + b[1] + " h-12' stroke='#e8590c' stroke-width='3' fill='none'/>" + T(1200, (b[0] + b[1]) / 2 + 7, "에너지띠", 21, "#e8590c"); });
+    h += T(1060, 198, "띠 사이: 전자 없음", 19, "#c2255c", "middle") + T(1060, 380, "원자 수없이 많음(고체)", 22, "#343a40", "middle") + "</g>";
+    $("bdSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 원자가 띠 · 전도띠 · 띠 간격 */
+  (function () {
+    var h = "<defs>" + mk("vc-a", "#495057") + mk("vc-g", "#e8590c") + "</defs>";
+    h += "<line x1='30' y1='420' x2='30' y2='30' stroke='#495057' stroke-width='4' marker-end='url(#vc-a)'/>" + T(44, 34, "에너지", 19, "#495057");
+    h += bandR(80, 60, 340, 100, false) + bandR(80, 280, 340, 110, true, true);
+    h += "<g data-step='1'>" + T(440, 343, "원자가 띠", 24, "#1864ab") + T(440, 373, "(전자로 꽉 참)", 19, "#495057", null, 800) + "</g>";
+    h += "<g data-step='2'>" + T(440, 117, "전도띠", 24, "#1864ab") + T(440, 147, "(비어 있음)", 19, "#495057", null, 800) + "</g>";
+    h += "<g data-step='3'><line x1='250' y1='166' x2='250' y2='272' stroke='#e8590c' stroke-width='4' marker-end='url(#vc-g)' marker-start='url(#vc-g)'/>" + T(270, 228, "띠 간격", 22, "#e8590c") + "</g>";
+    $("vcSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 전자 전이와 양공 */
+  (function () {
+    var h = "<defs>" + mk("hl-a", "#495057") + mk("hl-g", "#2f9e44") + mk("hl-r", "#e03131") + "</defs>";
+    h += "<line x1='30' y1='420' x2='30' y2='30' stroke='#495057' stroke-width='4' marker-end='url(#hl-a)'/>" + T(44, 34, "에너지", 19, "#495057");
+    h += bandR(80, 60, 340, 100, false) + "<rect x='80' y='280' width='340' height='110' rx='8' fill='#a5d8ff' stroke='#1c7ed6' stroke-width='3'/>";
+    for (var r = 0; r < 2; r++) for (var c = 0; c < 10; c++) { var x = 100 + c * 34, y = 317 + r * 37; if (!(r === 0 && c === 5)) h += "<circle cx='" + x + "' cy='" + y + "' r='7' fill='#1864ab'/>"; }
+    h += "<g data-step='1'><line x1='270' y1='300' x2='270' y2='132' stroke='#2f9e44' stroke-width='5' marker-end='url(#hl-g)'/><circle cx='270' cy='110' r='10' fill='#1864ab'/><path d='" + wv(120, 220, 250) + "' stroke='#f59f00' stroke-width='4' fill='none'/>" + T(110, 200, "열·빛 흡수", 19, "#e67700") + "<line x1='290' y1='110' x2='390' y2='110' stroke='#1864ab' stroke-width='4' marker-end='url(#hl-r)'/>" + T(440, 117, "전자 이동", 21, "#1864ab") + "</g>";
+    h += "<g data-step='2'><circle cx='270' cy='317' r='10' fill='#fff' stroke='#e03131' stroke-width='4'/>" + T(440, 330, "양공(+)", 22, "#e03131") + T(440, 360, "전자의 빈자리", 19, "#495057", null, 800) + "</g>";
+    $("hlSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 도체 · 반도체 · 부도체 */
+  (function () {
+    var h = "<defs>" + mk("cm-g", "#e8590c") + "</defs>", VB = 220, VH = 80;
+    function dia(x0, gap, name, sub, txt) {
+      var s = "";
+      if (gap === null) {
+        s += "<rect x='" + x0 + "' y='110' width='240' height='190' rx='8' fill='#f1f3f5' stroke='#1c7ed6' stroke-width='3'/><rect x='" + (x0 + 2) + "' y='210' width='236' height='88' rx='6' fill='#a5d8ff'/>";
+        s += T(x0 + 260, 200, "띠가 일부만 참", 19, "#495057", null, 800) + T(x0 + 260, 226, "(또는 띠가 겹침)", 19, "#495057", null, 800);
+      } else {
+        s += bandR(x0, VB - gap - 70, 240, 70, false) + bandR(x0, VB, 240, VH, true, true);
+        s += "<line x1='" + (x0 + 260) + "' y1='" + (VB - gap + 4) + "' x2='" + (x0 + 260) + "' y2='" + (VB - 4) + "' stroke='#e8590c' stroke-width='4' marker-end='url(#cm-g)' marker-start='url(#cm-g)'/>" + T(x0 + 276, VB - gap / 2 - 4, txt[0], 19, "#e8590c") + T(x0 + 276, VB - gap / 2 + 22, txt[1], 19, "#e8590c");
+      }
+      return s + T(x0 + 120, 345, name, 24, "#343a40", "middle") + T(x0 + 120, 372, sub, 19, "#868e96", "middle", 800);
+    }
+    h += dia(60, null, "도체", "예: 구리");
+    h += "<g data-step='2'>" + dia(540, 50, "반도체", "예: 규소", ["약 1.1 eV", "(작음)"]) + "</g>";
+    h += "<g data-step='1'>" + dia(1000, 140, "부도체", "예: 다이아몬드", ["약 5.5 eV", "(큼)"]) + "</g>";
+    $("cmSvg").innerHTML = h;
+  })();
+
+  /* 장면 8·9: 규소 결정 속 불순물 */
+  function lattice(id, mid, midCol, mode) {
+    var h = "", xs = [170, 330, 490], ys = [70, 215, 360];
+    function pair(x1, y1, x2, y2, miss) {
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ox = (y1 === y2) ? 0 : 9, oy = (y1 === y2) ? 9 : 0, s = "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='#adb5bd' stroke-width='3'/>";
+      s += "<circle cx='" + (mx - ox) + "' cy='" + (my - oy) + "' r='6' fill='#1864ab'/>";
+      s += miss ? "<g data-step='1'><circle cx='" + (mx + ox) + "' cy='" + (my + oy) + "' r='9' fill='#fff' stroke='#e03131' stroke-width='4'/></g>" : "<circle cx='" + (mx + ox) + "' cy='" + (my + oy) + "' r='6' fill='#1864ab'/>";
+      return s;
+    }
+    for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+      if (i < 2) h += pair(xs[i] + 36, ys[j], xs[i + 1] - 36, ys[j], mode === "p" && i === 1 && j === 1);
+      if (j < 2) h += pair(xs[i], ys[j] + 36, xs[i], ys[j + 1] - 36, false);
+    }
+    for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) {
+      var c = a === 1 && b === 1;
+      h += "<circle cx='" + xs[a] + "' cy='" + ys[b] + "' r='36' fill='" + (c ? midCol : "#e9ecef") + "' stroke='" + (c ? "#495057" : "#adb5bd") + "' stroke-width='3'/>" + T(xs[a], ys[b] + 8, c ? mid : "Si", 22, c ? "#fff" : "#495057", "middle");
+    }
+    if (mode === "n") h += "<g data-step='2'><circle cx='378' cy='172' r='10' fill='#1864ab' stroke='#fff' stroke-width='3'/><path d='M392 162 Q440 130 470 140' stroke='#1864ab' stroke-width='3' fill='none'/>" + T(578, 150, "남는 전자", 20, "#1864ab", "middle") + "</g>";
+    else h += "<g data-step='1'>" + T(410, 262, "양공", 20, "#e03131", "middle") + "</g>";
+    h += T(650, 425, "원자가 전자 4개인 규소(Si) 결정", 18, "#868e96", "end", 700);
+    $(id).innerHTML = h;
+  }
+  lattice("ntSvg", "P", "#e8590c", "n");
+  lattice("ptSvg", "B", "#7048e8", "p");
+
+  /* 장면 10: 다이오드 순방향 · 역방향 */
+  (function () {
+    var h = "<defs>" + mk("dq-g", "#2f9e44") + "</defs>";
+    function circ(x0, fwd, step) {
+      var s = "<g data-step='" + step + "'>", y0 = 70, hh = 130;
+      s += "<rect x='" + x0 + "' y='" + y0 + "' width='180' height='" + hh + "' fill='#fff0f6' stroke='#c2255c' stroke-width='3'/><rect x='" + (x0 + 180) + "' y='" + y0 + "' width='180' height='" + hh + "' fill='#e7f5ff' stroke='#1c7ed6' stroke-width='3'/>";
+      s += T(x0 + 90, 56, "p형", 22, "#c2255c", "middle") + T(x0 + 270, 56, "n형", 22, "#1c7ed6", "middle");
+      var hx = fwd ? [110, 140, 165] : [25, 50, 75], ex = fwd ? [195, 220, 250] : [285, 310, 335];
+      hx.forEach(function (d, k) { s += "<circle cx='" + (x0 + d) + "' cy='" + (y0 + 40 + k * 26) + "' r='9' fill='#fff' stroke='#e03131' stroke-width='3'/>"; });
+      ex.forEach(function (d, k) { s += "<circle cx='" + (x0 + d) + "' cy='" + (y0 + 40 + k * 26) + "' r='8' fill='#1864ab'/>"; });
+      var W = "M" + x0 + " 135 H" + (x0 - 40) + " V300 H" + (x0 + 165) + " M" + (x0 + 195) + " 300 H" + (x0 + 400) + " V135 H" + (x0 + 360);
+      s += "<path d='" + W + "' stroke='#495057' stroke-width='4' fill='none'/>";
+      var Lx = fwd ? x0 + 165 : x0 + 195, Sx = fwd ? x0 + 195 : x0 + 165;
+      s += "<line x1='" + Lx + "' y1='272' x2='" + Lx + "' y2='328' stroke='#343a40' stroke-width='5'/><line x1='" + Sx + "' y1='286' x2='" + Sx + "' y2='314' stroke='#343a40' stroke-width='9'/>";
+      s += T(x0 + 150, 268, fwd ? "+" : "−", 26, "#343a40", "middle") + T(x0 + 212, 268, fwd ? "−" : "+", 26, "#343a40", "middle");
+      if (fwd) s += "<path d='M" + (x0 - 40) + " 230 V170' stroke='#2f9e44' stroke-width='5' marker-end='url(#dq-g)'/>" + T(x0 + 180, 238, "전류가 잘 흐름", 21, "#2f9e44", "middle");
+      else s += T(x0 + 180, 238, "✕ 전류가 거의 안 흐름", 21, "#e03131", "middle");
+      s += T(x0 + 180, 366, fwd ? "(가) 순방향 연결" : "(나) 역방향 연결", 22, "#343a40", "middle") + "</g>";
+      return s;
+    }
+    h += circ(120, true, 1) + circ(820, false, 2);
+    h += "<g data-step='1'>" + T(1380, 28, "○ 양공  ● 전자", 19, "#495057", "end", 800) + "</g>";
+    $("dqSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: LED · 태양 전지 */
+  (function () {
+    var h = "<defs>" + mk("ld-r", "#e03131") + mk("ld-g", "#2f9e44") + mk("ld-k", "#495057") + "</defs>";
+    function bands(x0) { return bandR(x0, 50, 380, 70, false) + "<rect x='" + x0 + "' y='210' width='380' height='70' rx='8' fill='#a5d8ff' stroke='#1c7ed6' stroke-width='3'/>" + T(x0 + 390, 92, "전도띠", 19, "#1864ab") + T(x0 + 390, 252, "원자가 띠", 19, "#1864ab"); }
+    h += "<g data-step='1'>" + bands(60) + "<circle cx='200' cy='85' r='10' fill='#1864ab'/><line x1='200' y1='100' x2='200' y2='222' stroke='#e03131' stroke-width='5' marker-end='url(#ld-r)'/><circle cx='200' cy='245' r='10' fill='#fff' stroke='#e03131' stroke-width='4'/>";
+    h += "<path d='" + wv(220, 145, 380) + "' stroke='#f08c00' stroke-width='5' fill='none'/>" + T(300, 196, "빛 방출", 21, "#e67700", "middle") + T(250, 330, "LED: 전자 + 양공 → 빛", 22, "#343a40", "middle") + "</g>";
+    h += "<g data-step='2'>" + bands(800) + "<path d='" + wv(820, 145, 960) + "' stroke='#f08c00' stroke-width='5' fill='none'/>" + T(890, 196, "빛 흡수", 21, "#e67700", "middle");
+    h += "<circle cx='1000' cy='245' r='10' fill='#fff' stroke='#e03131' stroke-width='4'/><line x1='1000' y1='228' x2='1000' y2='108' stroke='#2f9e44' stroke-width='5' marker-end='url(#ld-g)'/><circle cx='1000' cy='85' r='10' fill='#1864ab'/>";
+    h += "<line x1='1020' y1='85' x2='1110' y2='85' stroke='#495057' stroke-width='4' marker-end='url(#ld-k)'/><line x1='980' y1='245' x2='890' y2='245' stroke='#495057' stroke-width='4' marker-end='url(#ld-k)'/>" + T(990, 330, "태양 전지: 빛 → 전자 + 양공 → 전류", 22, "#343a40", "middle") + "</g>";
+    $("ldSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

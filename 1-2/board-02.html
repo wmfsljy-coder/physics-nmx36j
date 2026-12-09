@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 열과 에너지 (물리학 Ⅰ-2 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #k02-cases .cols { grid-template-columns: repeat(3, 1fr); }
+  #k02-quiz .opt, #k02-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="k02-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="미끄럼틀을 내려오는 사람과 마찰로 생기는 열">
+      <path d="M200 90 L1150 430 L1450 430" fill="none" stroke="#adb5bd" stroke-width="12"/>
+      <line x1="200" y1="90" x2="200" y2="440" stroke="#868e96" stroke-width="8"/>
+      <circle cx="860" cy="300" r="34" fill="#ffd43b"/>
+      <g stroke="#ff6b6b" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M800 380 q-12 -22 0 -44 q12 -22 0 -44"/><path d="M850 400 q-12 -22 0 -44 q12 -22 0 -44"/><path d="M900 418 q-12 -22 0 -44 q12 -22 0 -44"/>
+      </g>
+      <text x="960" y="250" fill="#ff8787" font-size="30" font-weight="800">앗, 뜨거워!</text>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 크기와 기울기는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">물리학 · Ⅰ 힘과 에너지 · Ⅰ-2 에너지와 열 · 02</p>
+    <h1>열과 에너지</h1>
+    <p class="sub" data-step="1">미끄럼틀에서 사라진 에너지는 어디로 갔을까</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간에는 마찰이 없을 때 역학적 에너지가 보존된다고 했습니다. 오늘은 마찰이 있을 때를 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">미끄럼틀을 빠르게 내려오면 엉덩이가 뜨거워집니다. 그 뜨거움이 오늘의 단서예요.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="k02-hook" data-title="첫 추리 — 느린 미끄럼틀" data-part="도입">
+  <p class="kicker">도입 · 첫 추리 (g = 10 m/s²)</p>
+  <h2>계산보다 느리게 내려왔다</h2>
+  <div class="cols">
+    <div class="card">
+      <p>질량 40 kg인 학생이 높이 5 m 미끄럼틀 꼭대기에서 출발했다.</p>
+      <p class="mt">마찰이 없다면 바닥 속력은 √(2 × 10 × 5) = 10 m/s.</p>
+      <p class="mt">실제로 잰 바닥 속력은 <b>6 m/s</b>였다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>역학적 에너지가 줄었다. 줄어든 에너지는 사라졌을까, 어딘가로 갔을까?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 끝에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지난 시간 공식대로면 10 m/s인데, 실제로는 6 m/s였습니다.</p>
+    <p data-at="1">줄어든 에너지가 사라졌는지, 어딘가로 갔는지 한 문장으로 적게 합니다. 답은 아직 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="k02-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>줄어든 역학적 에너지의 행방</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">마찰과 에너지 보존</li>
+        <li data-k="②">열과 내부 에너지</li>
+        <li data-k="③">줄의 실험과 열의 일당량</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다. 계산은 g = 10 m/s²로 합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 덩어리로 갑니다. 마찰이 있을 때의 에너지, 열이란 무엇인가, 그리고 일과 열이 같은 에너지임을 보인 줄의 실험입니다.</p>
+  </aside>
+</section>
+
+<!-- 4 에너지 막대 -->
+<section class="slide" id="k02-bars" data-title="미끄럼틀 에너지 막대" data-part="① 마찰과 에너지 보존">
+  <p class="kicker">① 마찰과 에너지 보존 · 에너지 막대</p>
+  <h2>출발할 때와 바닥에서의 에너지</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="출발 때 위치 에너지 2000 J, 바닥에서 운동 에너지 720 J와 열·소리 1280 J 막대">
+        <line x1="60" y1="340" x2="720" y2="340" stroke="#1c3a5e" stroke-width="3"/>
+        <rect x="150" y="90" width="140" height="250" fill="#ffa94d"/>
+        <text x="220" y="225" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">2000 J</text>
+        <text x="220" y="372" font-size="20" font-weight="800" fill="#1c3a5e" text-anchor="middle">출발 (꼭대기)</text>
+        <text x="220" y="80" font-size="18" fill="#d9480f" text-anchor="middle">위치 에너지</text>
+        <g data-step="1">
+          <rect x="470" y="250" width="140" height="90" fill="#4dabf7"/>
+          <text x="540" y="303" font-size="22" font-weight="800" fill="#fff" text-anchor="middle">720 J</text>
+          <text x="540" y="372" font-size="20" font-weight="800" fill="#1c3a5e" text-anchor="middle">바닥</text>
+          <text x="630" y="300" font-size="18" fill="#1864ab">운동 에너지</text>
+        </g>
+        <g data-step="2">
+          <rect x="470" y="90" width="140" height="160" fill="#ff8787"/>
+          <text x="540" y="178" font-size="22" font-weight="800" fill="#fff" text-anchor="middle">1280 J</text>
+          <text x="630" y="175" font-size="18" fill="#c92a2a">열·소리</text>
+          <line x1="150" y1="90" x2="700" y2="90" stroke="#1c3a5e" stroke-width="2" stroke-dasharray="8 6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <p>출발: mgh = 40 × 10 × 5 = 2000 J</p>
+      <p class="mt" data-step="1">바닥: ½mv² = ½ × 40 × 6² = 720 J</p>
+      <p class="mt" data-step="2">미끄럼틀과의 마찰로 <b class="blank" data-n="1" data-step="2">열</b>과 소리가 된 에너지 = 2000 − 720 = <b class="blank" data-n="2" data-step="2">1280</b> J</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>꼭대기에서는 위치 에너지 2000 J입니다.</p>
+    <p data-at="1">바닥에서 운동 에너지는 720 J뿐입니다.</p>
+    <p data-at="2">차이만큼의 에너지는 빈칸 1번, 열과 소리로 바뀌었습니다. 그 양은 빈칸 2번, 1280 J. 두 막대의 높이가 같다는 점을 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 에너지 흐름 -->
+<section class="slide soft" id="k02-flow" data-title="에너지 흐름도" data-part="① 마찰과 에너지 보존">
+  <p class="kicker">① 마찰과 에너지 보존 · 에너지 흐름도</p>
+  <h2>역학적 에너지는 줄어도 총량은 그대로</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="역학적 에너지 2000 J가 운동 에너지 720 J와 열·소리 1280 J로 나뉘는 흐름도">
+      <rect x="60" y="70" width="300" height="160" rx="18" fill="#ffa94d"/>
+      <text x="210" y="140" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">역학적 에너지</text>
+      <text x="210" y="180" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">2000 J</text>
+      <path d="M360 100 C620 100 700 50 960 50 L960 110 C700 110 620 140 360 140 Z" fill="#a5d8ff"/>
+      <path d="M360 140 C620 140 700 150 960 150 L960 280 C700 280 620 230 360 230 Z" fill="#ffc9c9" data-step="1"/>
+      <rect x="960" y="40" width="360" height="80" rx="14" fill="#4dabf7"/>
+      <text x="1140" y="90" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">운동 에너지 720 J</text>
+      <g data-step="1"><rect x="960" y="150" width="360" height="130" rx="14" fill="#ff8787"/>
+      <text x="1140" y="225" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">열·소리 1280 J</text></g>
+    </svg>
+  </div>
+  <p class="big center" data-step="2">720 J + 1280 J = 2000 J → 에너지는 형태만 바뀌고 총량은 일정 (<b class="blank" data-n="3" data-step="2">에너지 보존</b> 법칙)</p>
+  <aside class="script">
+    <p>에너지가 어디로 흘러갔는지 그림으로 봅니다. 띠의 굵기가 에너지의 양입니다.</p>
+    <p data-at="1">대부분이 열과 소리로 갔어요.</p>
+    <p data-at="2">합하면 처음과 같은 2000 J. 빈칸 3번, 에너지 보존. 역학적 에너지가 줄었다고 에너지가 사라진 것이 아닙니다. 이것이 첫 추리의 답입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 마찰열 -->
+<section class="slide" id="k02-rub" data-title="생활 속 마찰열" data-part="① 마찰과 에너지 보존">
+  <p class="kicker">① 마찰과 에너지 보존 · 생활 속에서</p>
+  <h2>운동이 멈추는 곳에서 열이 난다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>손바닥 비비기</h3><p>추운 날 손을 비비면 따뜻해진다</p></div>
+    <div class="card" data-step="2"><h3>자동차 브레이크</h3><p>멈출 때 운동 에너지가 브레이크 패드의 열이 된다</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">마찰로 운동 에너지가 바뀌어 생기는 열 → <b class="blank" data-n="4" data-step="3">마찰열</b></p>
+  <aside class="script">
+    <p>지금 다 같이 손바닥을 10초 비벼 봅니다.</p>
+    <p data-at="1">따뜻해졌죠. 손의 운동 에너지가 열로 바뀐 것입니다.</p>
+    <p data-at="2">자동차가 멈출 때 운동 에너지는 대부분 브레이크의 열이 됩니다. 긴 내리막에서 브레이크가 뜨거워지는 까닭이에요.</p>
+    <p data-at="3">빈칸 4번, 마찰열입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 열의 뜻 -->
+<section class="slide soft" id="k02-heat" data-title="열이란" data-part="② 열과 내부 에너지">
+  <p class="kicker">② 열과 내부 에너지 · 열의 뜻</p>
+  <h2>뜨거운 쪽에서 차가운 쪽으로 이동하는 에너지</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 280" aria-label="80도 물체에서 20도 물체로 열이 이동하는 그림">
+      <defs><marker id="k02h-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <rect x="250" y="60" width="300" height="180" rx="20" fill="#ff8787"/>
+      <text x="400" y="160" font-size="40" font-weight="900" fill="#fff" text-anchor="middle">80 °C</text>
+      <rect x="850" y="60" width="300" height="180" rx="20" fill="#74c0fc"/>
+      <text x="1000" y="160" font-size="40" font-weight="900" fill="#fff" text-anchor="middle">20 °C</text>
+      <g data-step="1"><line x1="570" y1="150" x2="830" y2="150" stroke="#e03131" stroke-width="10" marker-end="url(#k02h-a)"/>
+      <text x="700" y="125" font-size="28" font-weight="800" fill="#e03131" text-anchor="middle">열</text></g>
+      <text x="700" y="270" font-size="22" fill="#1c3a5e" text-anchor="middle" data-step="2">두 물체의 온도가 같아지면(열평형) 이동이 멈춘다</text>
+    </svg>
+  </div>
+  <p class="big center" data-step="1"><b class="blank" data-n="5" data-step="1">온도</b>가 다른 두 물체 사이에서 이동하는 에너지 = 열</p>
+  <aside class="script">
+    <p>뜨거운 물체와 차가운 물체를 맞대어 둡니다.</p>
+    <p data-at="1">에너지가 뜨거운 쪽에서 차가운 쪽으로 옮겨 갑니다. 이렇게 빈칸 5번, 온도가 다른 물체 사이에서 이동하는 에너지를 열이라 합니다.</p>
+    <p data-at="2">온도가 같아지면 더는 이동하지 않습니다. 열평형이에요.</p>
+  </aside>
+</section>
+
+<!-- 8 열은 물질이 아니다 -->
+<section class="slide" id="k02-inner" data-title="열은 물질이 아니다" data-part="② 열과 내부 에너지">
+  <p class="kicker">② 열과 내부 에너지 · 흔한 오해</p>
+  <h2>열은 물체 속에 든 ‘물질’이 아니다</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <h3>예전 생각 · 열소</h3>
+      <p>뜨거운 물체에는 눈에 보이지 않는 ‘열 물질’이 많이 들어 있다?</p>
+      <p class="mt">→ 그렇다면 손을 비비기만 해도 열이 끝없이 나오는 것을 설명하기 어렵다</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>지금의 생각</h3>
+      <p>물체를 이루는 입자들의 운동 에너지와 퍼텐셜 에너지의 합 = <b class="blank" data-n="6" data-step="2">내부 에너지</b></p>
+      <p class="mt" data-step="3">마찰로 한 일 → 입자 운동이 활발해짐 → 내부 에너지 증가 → 온도 상승</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>열을 물체 안에 담긴 물질처럼 생각하기 쉽습니다.</p>
+    <p data-at="1">옛날에는 실제로 열소라는 물질이 있다고 생각했습니다. 하지만 비비기만 해도 열이 계속 나오죠.</p>
+    <p data-at="2">물체가 가진 것은 빈칸 6번, 내부 에너지입니다. 입자들이 가진 에너지의 합이에요. 열은 그 에너지가 이동하는 과정의 이름입니다.</p>
+    <p data-at="3">마찰로 일을 해 주면 입자 운동이 활발해져 온도가 오릅니다.</p>
+  </aside>
+</section>
+
+<!-- 9 줄의 실험 장치 -->
+<section class="slide soft" id="k02-joule" data-title="줄의 실험 장치" data-part="③ 줄의 실험">
+  <p class="kicker">③ 줄의 실험 · 장치 단면도</p>
+  <h2>추가 떨어지면 물이 따뜻해진다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 400" aria-label="떨어지는 추가 날개바퀴를 돌려 물의 온도를 올리는 줄의 실험 장치 단면">
+      <defs><marker id="k02j-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <rect x="545" y="165" width="310" height="215" rx="10" fill="#e9ecef" stroke="#495057" stroke-width="4"/>
+      <rect x="560" y="180" width="280" height="185" fill="#a5d8ff"/>
+      <line x1="700" y1="70" x2="700" y2="350" stroke="#495057" stroke-width="8"/>
+      <rect x="610" y="230" width="180" height="14" fill="#868e96"/><rect x="610" y="290" width="180" height="14" fill="#868e96"/>
+      <rect x="670" y="85" width="60" height="34" rx="6" fill="#adb5bd"/>
+      <circle cx="400" cy="100" r="24" fill="none" stroke="#495057" stroke-width="5"/><circle cx="1000" cy="100" r="24" fill="none" stroke="#495057" stroke-width="5"/>
+      <line x1="670" y1="76" x2="400" y2="76" stroke="#495057" stroke-width="3"/><line x1="730" y1="76" x2="1000" y2="76" stroke="#495057" stroke-width="3"/>
+      <line x1="376" y1="100" x2="376" y2="250" stroke="#495057" stroke-width="3"/><line x1="1024" y1="100" x2="1024" y2="250" stroke="#495057" stroke-width="3"/>
+      <rect x="346" y="250" width="60" height="70" rx="6" fill="#495057"/><rect x="994" y="250" width="60" height="70" rx="6" fill="#495057"/>
+      <line x1="815" y1="130" x2="815" y2="320" stroke="#c92a2a" stroke-width="6"/><circle cx="815" cy="328" r="11" fill="#e03131"/>
+      <g data-step="1" font-size="21" font-weight="800">
+        <line x1="300" y1="260" x2="300" y2="360" stroke="#e03131" stroke-width="6" marker-end="url(#k02j-a)"/><line x1="1100" y1="260" x2="1100" y2="360" stroke="#e03131" stroke-width="6" marker-end="url(#k02j-a)"/>
+        <text x="300" y="240" fill="#c92a2a" text-anchor="middle">추 낙하</text><text x="1100" y="240" fill="#c92a2a" text-anchor="middle">추 낙하</text>
+        <text x="535" y="302" fill="#1864ab" text-anchor="end">날개바퀴</text><text x="578" y="210" fill="#1864ab">물</text>
+        <text x="870" y="150" fill="#c92a2a">온도계</text>
+        <text x="866" y="372" fill="#495057">단열 용기</text>
+      </g>
+    </svg>
+  </div>
+  <p class="big center" data-step="2">추가 잃은 위치 에너지(일) → 물과의 마찰 → 물의 온도 상승: 일과 열은 <b class="blank" data-n="7" data-step="2">같은 종류</b>의 에너지</p>
+  <aside class="script">
+    <p>1840년대 영국의 줄이 만든 장치입니다. 단열된 통 속 물에 날개바퀴가 잠겨 있고, 양쪽 추가 떨어지면 줄이 풀리며 바퀴가 돕니다.</p>
+    <p data-at="1">추가 내려가면 날개가 물을 휘젓고, 온도계 눈금이 오릅니다.</p>
+    <p data-at="2">추가 한 일이 열로 바뀌었다는 뜻입니다. 빈칸 7번, 일과 열은 같은 종류의 에너지예요. 그래서 둘 다 J로 잴 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 열의 일당량 -->
+<section class="slide" id="k02-equiv" data-title="열의 일당량 계산" data-part="③ 줄의 실험">
+  <p class="kicker">③ 줄의 실험 · 열의 일당량</p>
+  <h2>일 몇 J이 열 1 cal가 될까</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>열의 일당량: 1 cal ≈ <b class="blank" data-n="8" data-step="1">4.2</b> J</p>
+      <p class="mt">1 cal = 물 1 g의 온도를 1 °C 올리는 열</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>추 합 21 kg이 2 m 떨어지기를 20번</p>
+      <p class="mt">일 = 21 × 10 × 2 × 20 = 8400 J</p>
+      <p class="mt" data-step="3">8400 ÷ 4.2 = <b class="blank" data-n="9" data-step="3">2000</b> cal</p>
+      <p class="mt" data-step="4">물 1 kg(1000 g)이면 온도 <b class="blank" data-n="10" data-step="4">2</b> °C 상승</p>
+    </div>
+  </div>
+  <p class="note">계산하기 쉽게 고른 값입니다. 실제 실험에서는 온도 변화가 작아 아주 정밀한 온도계를 썼습니다. 그릇이 얻는 열과 새는 열은 무시했습니다.</p>
+  <aside class="script">
+    <p>줄은 일과 열 사이의 환율을 쟀습니다.</p>
+    <p data-at="1">빈칸 8번, 4.2. 4.2 J의 일이 1 cal의 열과 같습니다.</p>
+    <p data-at="2">추 21 kg이 2 m씩 20번 떨어지면 8400 J의 일을 합니다.</p>
+    <p data-at="3">4.2로 나누면 빈칸 9번, 2000 cal.</p>
+    <p data-at="4">물 1000 g이면 1 g당 2 cal, 빈칸 10번, 2 °C 오릅니다.</p>
+  </aside>
+</section>
+
+<!-- 11 열로의 전환 사례 -->
+<section class="slide soft" id="k02-cases" data-title="열의 형태로 전환되는 곳" data-part="③ 줄의 실험">
+  <p class="kicker">에너지가 열의 형태로 나타나는 곳</p>
+  <h2>열전달 · 상태 변화 · 날씨</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>열전달</h3><p>뜨거운 국에 넣은 숟가락 손잡이까지 뜨거워진다</p></div>
+    <div class="card" data-step="2"><h3><b class="blank" data-n="11" data-step="2">상태 변화</b></h3><p>얼음이 녹는 동안은 열을 받아도 0 °C 그대로 — 받은 에너지가 입자 배열을 바꾸는 데 쓰인다</p></div>
+    <div class="card" data-step="3"><h3>날씨</h3><p>수증기가 <b class="blank" data-n="12" data-step="3">응결</b>해 구름이 될 때 내놓는 열이 태풍을 키운다</p></div>
+  </div>
+  <aside class="script">
+    <p>열의 형태로 바뀐 에너지는 여러 곳에서 보입니다.</p>
+    <p data-at="1">첫째, 열전달. 숟가락을 따라 에너지가 이동합니다.</p>
+    <p data-at="2">둘째, 빈칸 11번, 상태 변화. 녹는 동안 온도는 그대로지만 에너지는 들어가고 있어요.</p>
+    <p data-at="3">셋째, 날씨. 빈칸 12번, 응결. 수증기가 물방울이 되면서 내놓는 열이 태풍의 에너지원입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="k02-check" data-title="확인 — 튀는 공" data-part="정리">
+  <p class="kicker">확인 · 바닥에 떨어뜨린 공은 튈 때마다 낮아진다</p>
+  <h2>줄어든 역학적 에너지는?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 사라졌다</div>
+    <div class="opt right" data-step="1">㉡ 열과 소리로 바뀌었고 에너지 총량은 그대로다</div>
+    <div class="opt wrong" data-step="1">㉢ 공 속에 열 물질로 쌓여 있다가 나중에 다시 튀어 오른다</div>
+  </div>
+  <p class="big center mt2" data-step="2">역학적 에너지는 줄어도 <span class="c-orange">에너지 총량</span>은 보존된다</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉡. 공과 바닥이 찌그러질 때와 공기와 부딪칠 때 열이 나고, 통통 소리도 납니다. ㉢은 열을 물질로 보는 오해예요.</p>
+    <p data-at="2">에너지 총량은 그대로입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="k02-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>역학적 에너지 + 열 = 일정</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">마찰이 있으면 역학적 에너지 일부가 <b>열</b>·소리로 바뀐다 — 역학적 에너지는 줄어도 <b>에너지 총량은 보존</b></li>
+    <li data-k="2" data-step="2"><b>열</b>은 온도가 다른 물체 사이에서 이동하는 에너지 — 물질이 아니다 (물체가 가진 것은 <b>내부 에너지</b>)</li>
+    <li data-k="3" data-step="3"><b>줄의 실험</b>: 추가 한 일 → 물의 온도 상승 — 일과 열은 같은 종류의 에너지, <b>1 cal ≈ 4.2 J</b></li>
+    <li data-k="4" data-step="4">열로의 전환은 열전달, 상태 변화, 날씨에서도 나타난다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">처음 적은 첫 추리, 미끄럼틀에서 줄어든 1280 J이 어디로 갔는지 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="k02-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 마찰 있는 빗면 꼭대기에서 역학적 에너지 500 J, 바닥에서 운동 에너지 350 J. 열·소리로 바뀐 에너지는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 150 J</div>
+        <div class="opt wrong" data-step="1">㉡ 350 J</div>
+        <div class="opt wrong" data-step="1">㉢ 850 J</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 840 J의 일이 모두 열로 바뀌었다. 몇 cal일까? (1 cal ≈ 4.2 J)</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 200 cal</div>
+        <div class="opt wrong" data-step="2">㉡ 840 cal</div>
+        <div class="opt wrong" data-step="2">㉢ 3528 cal</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 500 − 350 = 150 J.</p>
+    <p data-at="2">2번은 ㉠. 840 ÷ 4.2 = 200 cal. 곱하면 ㉢이 되니 방향을 조심하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="k02-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>흔들면 따뜻해질까</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>뚜껑을 꼭 닫은 보온병에 모래를 반쯤 넣고 온도를 잰 뒤, 3분 동안 세게 위아래로 흔들고 다시 재어 보자. 온도가 조금 오른다면 그 에너지는 어디에서 왔을까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 열효율</h3><p>일은 모두 열이 될 수 있는데, 열은 모두 일이 될 수 있을까? 열기관과 영구기관 이야기를 합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>온도 변화는 1 °C 안팎으로 작습니다. 디지털 온도계를 쓰고, 손의 체온이 영향을 주지 않도록 보온병을 씁니다. 흔든 팔이 한 일이 모래 알갱이 사이 마찰로 열이 됩니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

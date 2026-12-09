@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 열효율 (물리학 Ⅰ-2 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">물리학 · Ⅰ-2 에너지와 열 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 열효율</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 열기관과 열효율</h2>
+  <ul>
+    <li>열을 받아 일을 하는 장치 → <b class="blank" data-n="1">열기관</b> (자동차 기관, 발전소 증기 터빈)</li>
+    <li>고온에서 열 Q₁을 받아 일부로 일 W를 하고, 나머지 열 Q₂를 <b class="blank" data-n="2">저온</b>(주위 공기, 냉각수)으로 내보낸다</li>
+    <li>에너지 보존: <span class="formula">Q₁ = W + Q₂</span> 예) Q₁ = 100 J, W = 30 J → Q₂ = <b class="blank" data-n="3">70</b> J</li>
+    <li>받은 열 가운데 일이 된 비율 → <b class="blank" data-n="4">열효율</b> <span class="formula">e = W ÷ Q₁</span> 예) 30 ÷ 100 = <b class="blank" data-n="5">30</b> %</li>
+    <li>Q₁ = 500 J, Q₂ = 400 J → W = <b class="blank" data-n="6">100</b> J, e = <b class="blank" data-n="7">20</b> % (Q₂가 작을수록 효율이 높다)</li>
+  </ul>
+
+  <h2>② 열역학 제2법칙</h2>
+  <ul>
+    <li>열은 저절로 고온에서 저온으로만 흐르고, 열기관은 그 흐름의 일부를 일로 바꾼다 → Q₂는 0이 될 수 없다</li>
+    <li>열을 모두 일로 바꾸는 열기관은 없다 → 열효율은 항상 <b class="blank" data-n="8">1</b> 보다 작다(100 % 미만): <b class="blank" data-n="9">열역학 제2법칙</b></li>
+    <li>자동차 가솔린 기관: 연료 에너지 100 중 일 약 25, 배기가스·냉각·마찰로 약 75가 빠져나감 → <b class="blank" data-n="10">손실 에너지</b>(대부분 열) (대략적 예시)</li>
+  </ul>
+
+  <h2>③ 영구 기관</h2>
+  <ul>
+    <li>에너지 공급 없이 계속 일하거나 열을 모두 일로 바꾸는 가상의 장치 → <b class="blank" data-n="11">영구 기관</b>: 만들 수 없다</li>
+    <li>공급 없이 일하는 기관 → 에너지 보존 법칙 위반 / 열을 모두 일로 바꾸는 기관 → 열역학 제2법칙 위반</li>
+    <li>에너지 총량은 보존되지만 <b class="blank" data-n="12">쓸 수 있는</b> 에너지는 줄어든다 → 절약과 효율 높이기가 필요</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 열 400 J을 받아 300 J을 저온으로 내보내는 열기관의 열효율은? <span class="ans">→ ㉠ 25 %</span><br>
+      ㉠ 25 % &nbsp; ㉡ 75 % &nbsp; ㉢ 133 %</p>
+    <p>2. 열효율 100 %인 열기관을 만들 수 없는 까닭은? <span class="ans">→ ㉡</span><br>
+      ㉠ 아직 재료 기술이 부족해서 &nbsp; ㉡ 저온으로 버리는 열이 꼭 있어서 &nbsp; ㉢ 에너지가 사라져서</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>기술이 발전하면 효율 100 % 엔진을 만들 수 있을까요? 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 물리학 Ⅰ-2 03 열효율</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

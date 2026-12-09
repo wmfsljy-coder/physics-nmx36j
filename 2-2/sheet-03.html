@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 전자기 유도 (물리학 Ⅱ-2 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-03.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">물리학 · Ⅱ-2 자기 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 전자기 유도</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 전자기 유도</h2>
+  <ul>
+    <li>코일 면을 지나는 자기력선의 양(자기장 세기 × 면적) = <b class="blank" data-n="1">자기 선속</b></li>
+    <li>자석이 코일에 가까워지면 자기 선속이 <b class="blank" data-n="2">증가</b>하고, 멀어지면 감소한다.</li>
+    <li>코일을 지나는 자기 선속이 변할 때 코일에 전류가 흐르는 현상 = <b class="blank" data-n="3">전자기 유도</b>, 이때 흐르는 전류 = <b class="blank" data-n="4">유도 전류</b></li>
+    <li>자석이 코일 안에 멈춰 있으면 자기 선속이 <b class="blank" data-n="5">변하지 않아</b> 전류가 흐르지 않는다. 넣을 때와 뺄 때는 전류 방향이 반대이다.</li>
+    <li>유도 전류는 자기 선속의 변화를 <b class="blank" data-n="6">방해</b>하는 방향으로 흐른다 = <b class="blank" data-n="7">렌츠 법칙</b></li>
+    <li>자기 선속의 변화가 <b class="blank" data-n="8">빠를수록</b> 유도 전압이 크다(감은 수가 많을수록, 센 자석일수록 커진다).</li>
+  </ul>
+  <table>
+    <tr><th>자석의 N극을</th><th>자기 선속</th><th>코일의 자석 쪽 끝</th><th>자석이 받는 힘</th></tr>
+    <tr><td>가까이 할 때</td><td>증가</td><td>N극</td><td>밀어냄</td></tr>
+    <tr><td>멀리 할 때</td><td>감소</td><td>S극</td><td>끌어당김</td></tr>
+    <tr><td>멈춰 둘 때</td><td>변화 없음</td><td>극 없음(전류 0)</td><td>없음</td></tr>
+  </table>
+
+  <h2>② 전자기 유도의 이용</h2>
+  <ul>
+    <li>자기장 속에서 코일을 돌려 자기 선속을 계속 바꾸어 전류를 얻는 장치 = <b class="blank" data-n="9">발전기</b></li>
+    <li>발전기의 에너지 전환: 운동 에너지 → <b class="blank" data-n="10">전기 에너지</b> (전동기와 반대)</li>
+    <li>무선 충전: 충전 패드 코일에 <b class="blank" data-n="11">교류</b>를 흘리면 변하는 <b class="blank" data-n="12">자기장</b>이 생기고, 이것이 휴대폰 코일에 유도 전류를 만든다(전기가 공기로 흐르는 것이 아니다).</li>
+    <li>교통 카드: 단말기의 변하는 자기장으로 카드 코일에 전류가 생겨 신호를 주고받는다 → <b class="blank" data-n="13">근거리 무선 통신</b>(NFC)</li>
+    <li>그 밖에 인덕션 레인지, 금속 탐지기, 변압기</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 검류계에 연결한 코일에서 유도 전류가 가장 크게 흐르는 경우는? &nbsp; 자석을 넣어 둔다 · 천천히 넣는다 · 빠르게 넣는다 <span class="ans">→ 빠르게 넣는다</span></p>
+    <p>2. 무선 충전 패드에 직류 전원을 연결하면 충전이 안 되는 까닭은? <span class="ans">→ ㉡</span><br>
+      ㉠ 직류는 전압이 낮아서 &nbsp; ㉡ 자기장이 변하지 않아 휴대폰 코일의 자기 선속이 변하지 않아서 &nbsp; ㉢ 직류는 공기 중으로 흐르지 못해서</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>자석이 코일 안에 멈춰 있을 때 전류가 흐르지 않는 까닭을 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 전자기 유도</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

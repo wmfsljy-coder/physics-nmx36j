@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 전류의 자기 작용 (물리학 Ⅱ-2 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .gtab { border-collapse: collapse; font-size: 27px; margin-top: 16px; width: 100%; }
+  .gtab th, .gtab td { border: 3px solid var(--line); padding: 11px 18px; text-align: left; line-height: 1.4; }
+  .gtab th { background: var(--soft); font-weight: 900; white-space: nowrap; }
+  .eq { font-size: 46px; font-weight: 900; text-align: center; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 690" aria-label="전류가 흐르는 곧은 도선 둘레를 원 모양의 자기장이 감싸고, 옆에 스피커가 있다">
+      <defs><marker id="cv-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffd43b"/></marker></defs>
+      <g transform="translate(0,120)">
+        <line x1="640" y1="520" x2="640" y2="250" stroke="#ffd43b" stroke-width="8" marker-end="url(#cv-ar)"/>
+        <g fill="none" stroke="#74c0fc" stroke-width="4"><ellipse cx="640" cy="330" rx="70" ry="18"/><ellipse cx="640" cy="400" rx="110" ry="26"/><ellipse cx="640" cy="470" rx="150" ry="34"/></g>
+        <rect x="900" y="330" width="50" height="120" fill="#868e96"/>
+        <polygon points="950,360 1060,290 1060,490 950,420" fill="#495057" stroke="#adb5bd" stroke-width="4"/>
+        <g fill="none" stroke="#adb5bd" stroke-width="4"><path d="M1090 340 Q1115 390 1090 440"/><path d="M1120 320 Q1155 390 1120 460"/></g>
+      </g>
+      <text x="1400" y="330" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 모양은 단순하게 그렸다</text>
+    </svg>
+  </div>
+  <p class="kicker">물리학 · Ⅱ-2 자기 · 02</p>
+  <h1>전류의 자기 작용</h1>
+  <p class="sub">전류가 만드는 자기장, 그 자기장이 돌리는 전동기와 울리는 스피커</p>
+  <aside class="script">
+    <p>오늘은 전류가 흐르는 도선 주위에 자기장이 생긴다는 것과, 자기장 속 전류가 받는 힘으로 전동기와 스피커가 움직이는 원리를 배웁니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="나침반 옆 도선" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>나침반 바로 위에 도선을 놓고 전류를 흘리면?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>남북 방향으로 놓인 나침반 바로 위에 도선을 나란히(남북 방향으로) 놓았다.</p>
+      <p class="mt">스위치를 닫아 도선에 센 전류를 흘린다.</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 바늘이 전류가 흐르는 방향을 그대로 가리킨다</div>
+        <div class="opt">㉡ 바늘이 돌아가 도선과 엇갈리는(수직에 가까운) 방향을 가리킨다</div>
+        <div class="opt">㉢ 도선은 자석이 아니니 바늘은 움직이지 않는다</div>
+      </div>
+      <p class="small mt" data-step="1">고른 까닭을 한 문장으로 말해 보세요. 답은 수업 중에 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1820년 외르스테드가 강의 중에 우연히 본 장면입니다. ㉠㉡㉢ 가운데 하나에 손을 들게 합니다.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>오른손 법칙</b><span>전류와 자기장 방향을 잇는 손 모양</span></div>
+    <div class="card"><b>솔레노이드</b><span>도선을 길게 감은 코일</span></div>
+    <div class="card"><b>자기력</b><span>자기장 속 전류가 받는 힘</span></div>
+    <div class="card"><b>전동기 · 스피커</b><span>그 힘으로 돌리고, 떨게 하는 장치</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 직선 전류의 자기장 -->
+<section class="slide" id="s-line" data-title="직선 전류의 자기장" data-part="① 전류가 만드는 자기장">
+  <p class="kicker">① 전류가 만드는 자기장</p>
+  <h2>곧은 도선 둘레에 원 모양의 자기장이 생긴다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="위로 전류가 흐르는 곧은 도선 둘레에 원 모양 자기장. 위에서 보면 화면에서 나오는 전류 둘레로 시계 반대 방향의 동심원 자기장이 생긴다">
+      <defs><marker id="s4-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <line x1="360" y1="310" x2="360" y2="30" stroke="#e03131" stroke-width="7" marker-end="url(#s4-ar)"/>
+      <text x="380" y="50" font-size="24" font-weight="900" fill="#e03131">전류 I</text>
+      <g data-step="1" fill="none" stroke="#1971c2" stroke-width="4">
+        <ellipse cx="360" cy="120" rx="120" ry="30"/><ellipse cx="360" cy="230" rx="180" ry="42"/>
+      </g>
+      <g data-step="1" fill="#1971c2">
+        <polygon points="436,143 418,135 418,151"/><polygon points="466,267 448,259 448,275"/>
+        <polygon points="284,97 302,89 302,105"/><polygon points="254,193 272,185 272,201"/>
+      </g>
+      <text data-step="1" x="560" y="235" font-size="22" font-weight="800" fill="#1971c2">자기장</text>
+      <g data-step="2">
+        <line x1="700" y1="20" x2="700" y2="310" stroke="#dee2e6" stroke-width="3"/>
+        <g fill="none" stroke="#1971c2" stroke-width="4"><circle cx="1000" cy="165" r="60"/><circle cx="1000" cy="165" r="115"/></g>
+        <g fill="#1971c2">
+          <polygon points="982,105 1000,96 1000,114"/><polygon points="982,50 1000,41 1000,59"/>
+          <polygon points="1018,225 1000,216 1000,234"/><polygon points="1018,280 1000,271 1000,289"/>
+        </g>
+        <circle cx="1000" cy="165" r="20" fill="#fff" stroke="#e03131" stroke-width="4"/><circle cx="1000" cy="165" r="6" fill="#e03131"/>
+        <text x="1135" y="160" font-size="22" font-weight="800" fill="#161b28">위에서 본 모습</text>
+        <text x="1135" y="192" font-size="20" fill="#495057">⊙ 전류가 화면에서</text>
+        <text x="1135" y="218" font-size="20" fill="#495057">나오는 방향</text>
+      </g>
+      <text x="10" y="20" font-size="18" fill="#5f6b80">⚠ 자기장은 모든 거리에 퍼져 있고, 몇 개의 선만 그렸다</text>
+    </svg>
+  </div>
+  <p data-step="1">전류가 흐르는 도선 주위에는 <b class="blank" data-n="1" data-step="1">자기장</b>이 생긴다 (외르스테드, 1820).</p>
+  <p data-step="2">곧은 도선의 자기장은 도선을 중심으로 한 <b class="blank" data-n="2" data-step="2">동심원</b> 모양이다.</p>
+  <aside class="script">
+    <p>위로 전류가 흐르는 곧은 도선입니다.</p>
+    <p data-at="1">빈칸 1번, 자기장. 도선 둘레에 나침반을 여러 개 놓으면 바늘들이 원을 그리며 늘어섭니다.</p>
+    <p data-at="2">빈칸 2번, 동심원. 위에서 보면 도선을 중심으로 한 여러 원입니다. 전류가 화면에서 나오면 시계 반대 방향이에요.</p>
+  </aside>
+</section>
+
+<!-- 5 오른손 법칙과 세기 -->
+<section class="slide" id="s-rule" data-title="방향과 세기" data-part="① 전류가 만드는 자기장">
+  <p class="kicker">① 방향과 세기</p>
+  <h2>오른손으로 방향을, 전류와 거리로 세기를</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>방향</h3>
+      <p data-step="1"><b class="blank" data-n="3" data-step="1">오른손</b> 엄지를 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이다.</p>
+      <div class="art" data-step="1">
+        <svg viewBox="0 0 600 170" aria-label="위쪽을 가리키는 엄지 화살표(전류)와 그 둘레를 감는 손가락 화살표(자기장)">
+          <line x1="150" y1="160" x2="150" y2="20" stroke="#e03131" stroke-width="10"/><polygon points="150,6 134,34 166,34" fill="#e03131"/>
+          <ellipse cx="150" cy="95" rx="80" ry="22" fill="none" stroke="#1971c2" stroke-width="5"/><polygon points="206,112 186,104 186,122" fill="#1971c2"/>
+          <text x="260" y="60" font-size="24" font-weight="900" fill="#e03131">엄지 = 전류</text>
+          <text x="260" y="110" font-size="24" font-weight="900" fill="#1971c2">네 손가락 = 자기장</text>
+        </svg>
+      </div>
+    </div>
+    <div class="card blue">
+      <h3>세기</h3>
+      <p class="eq" data-step="2">B ∝ I / r</p>
+      <p data-step="2">전류 I에 <b class="blank" data-n="4" data-step="2">비례</b>, 도선에서의 거리 r에 <b class="blank" data-n="5" data-step="2">반비례</b></p>
+      <p class="small mt" data-step="2">예: 전류 2배 → 자기장 2배 · 거리 2배 → 자기장 1/2배</p>
+    </div>
+  </div>
+  <div class="card yel mt" data-step="3"><p><b>첫 추리의 답 · ㉡</b> — 자기장은 전류 방향이 아니라 도선을 둘러싸는 방향이라, 도선 아래 나침반 바늘은 도선과 엇갈리게 돈다.</p></div>
+  <aside class="script">
+    <p>오른손을 들어 따라 하게 합니다.</p>
+    <p data-at="1">빈칸 3번, 오른손. 엄지는 전류, 감아쥔 네 손가락이 자기장입니다. 자기장 방향이 전류 방향과 같다는 생각이 가장 흔한 실수예요.</p>
+    <p data-at="2">빈칸 4번 비례, 5번 반비례. 전류가 셀수록, 도선에 가까울수록 자기장이 셉니다.</p>
+    <p data-at="3">첫 추리의 답은 ㉡입니다. 바늘이 도선 아래에서는 도선과 엇갈리는 방향으로 돌아요. 지구 자기장도 함께 작용해서 완전히 직각까지는 아닐 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 솔레노이드 -->
+<section class="slide" id="s-sol" data-title="솔레노이드" data-part="① 전류가 만드는 자기장">
+  <p class="kicker">① 감은 도선</p>
+  <h2>도선을 길게 감으면 막대자석 같은 자기장</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="여러 번 감은 코일. 앞쪽 도선에는 아래로 전류가 흐르고, 코일 안에는 오른쪽으로 곧고 나란한 자기장이, 바깥에는 오른쪽 끝에서 나와 왼쪽 끝으로 돌아가는 자기장이 생긴다. 오른쪽 끝이 N극이다">
+      <defs><marker id="s6-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker></defs>
+      <g fill="none" stroke-width="4">
+        <g stroke="#ced4da" stroke-dasharray="6 5"><path d="M470 85 A22 80 0 0 0 470 245"/><path d="M516 85 A22 80 0 0 0 516 245"/><path d="M562 85 A22 80 0 0 0 562 245"/><path d="M608 85 A22 80 0 0 0 608 245"/><path d="M654 85 A22 80 0 0 0 654 245"/><path d="M700 85 A22 80 0 0 0 700 245"/><path d="M746 85 A22 80 0 0 0 746 245"/><path d="M792 85 A22 80 0 0 0 792 245"/><path d="M838 85 A22 80 0 0 0 838 245"/><path d="M884 85 A22 80 0 0 0 884 245"/><path d="M930 85 A22 80 0 0 0 930 245"/></g>
+        <g stroke="#c2410c"><path d="M470 85 A22 80 0 0 1 470 245"/><path d="M516 85 A22 80 0 0 1 516 245"/><path d="M562 85 A22 80 0 0 1 562 245"/><path d="M608 85 A22 80 0 0 1 608 245"/><path d="M654 85 A22 80 0 0 1 654 245"/><path d="M700 85 A22 80 0 0 1 700 245"/><path d="M746 85 A22 80 0 0 1 746 245"/><path d="M792 85 A22 80 0 0 1 792 245"/><path d="M838 85 A22 80 0 0 1 838 245"/><path d="M884 85 A22 80 0 0 1 884 245"/><path d="M930 85 A22 80 0 0 1 930 245"/></g>
+      </g>
+      <g fill="#c2410c"><polygon points="492,178 484,160 500,160"/><polygon points="676,178 668,160 684,160"/><polygon points="860,178 852,160 868,160"/></g>
+      <text x="40" y="300" font-size="20" font-weight="800" fill="#c2410c">코일 앞쪽 도선의 전류 ↓</text>
+      <g data-step="1" stroke="#1971c2" stroke-width="4" fill="none">
+        <line x1="440" y1="135" x2="975" y2="135" marker-end="url(#s6-ar)"/><line x1="440" y1="165" x2="975" y2="165" marker-end="url(#s6-ar)"/><line x1="440" y1="195" x2="975" y2="195" marker-end="url(#s6-ar)"/>
+        <path d="M985 120 C1150 10, 250 10, 425 120" marker-end="url(#s6-ar)"/><path d="M985 210 C1150 320, 250 320, 425 210" marker-end="url(#s6-ar)"/>
+      </g>
+      <g data-step="2" font-size="40" font-weight="900"><text x="1010" y="180" fill="#e03131">N</text><text x="365" y="180" fill="#1971c2">S</text></g>
+      <text x="1400" y="320" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 감은 수와 자기력선 수는 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">도선을 원통 모양으로 길게 감은 코일 = <b class="blank" data-n="6" data-step="1">솔레노이드</b> → 내부에는 축과 나란하고 균일한 자기장이 생긴다.</p>
+  <p data-step="2">바깥 자기장은 <b class="blank" data-n="7" data-step="2">막대자석</b>과 비슷하다 — 오른손 네 손가락을 전류 방향으로 감아쥐면 엄지가 N극 쪽.</p>
+  <aside class="script">
+    <p>도선 한 바퀴(원형 전류)의 자기장을 여러 바퀴 겹친 것이 솔레노이드입니다.</p>
+    <p data-at="1">빈칸 6번, 솔레노이드. 안쪽은 곧고 나란한 균일한 자기장이에요.</p>
+    <p data-at="2">빈칸 7번, 막대자석. 이번에는 네 손가락이 전류, 엄지가 N극입니다. 안에 철심을 넣고 전류를 끊었다 켰다 하는 것이 전자석이에요.</p>
+  </aside>
+</section>
+
+<!-- 7 자기장 속 전류가 받는 힘 -->
+<section class="slide" id="s-force" data-title="자기장 속 전류가 받는 힘" data-part="② 자기장 속 전류가 받는 힘">
+  <p class="kicker">② 거꾸로 보기</p>
+  <h2>자기장 속에 놓인 전류는 힘을 받는다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="왼쪽 N극, 오른쪽 S극 사이 오른쪽 방향 자기장 속에 화면에서 나오는 전류가 흐르는 도선이 있고, 도선은 위쪽으로 힘을 받는다">
+      <defs><marker id="s7-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#74c0fc"/></marker><marker id="s7-fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f08c00"/></marker></defs>
+      <rect x="250" y="40" width="170" height="250" rx="10" fill="#e03131"/><text x="335" y="185" font-size="56" font-weight="900" fill="#fff" text-anchor="middle">N</text>
+      <rect x="980" y="40" width="170" height="250" rx="10" fill="#1971c2"/><text x="1065" y="185" font-size="56" font-weight="900" fill="#fff" text-anchor="middle">S</text>
+      <g stroke="#74c0fc" stroke-width="3" marker-end="url(#s7-ar)"><line x1="425" y1="70" x2="972" y2="70"/><line x1="425" y1="120" x2="640" y2="120"/><line x1="760" y1="120" x2="972" y2="120"/><line x1="425" y1="220" x2="972" y2="220"/><line x1="425" y1="270" x2="972" y2="270"/></g>
+      <circle cx="700" cy="170" r="28" fill="#fff" stroke="#c2410c" stroke-width="5"/><circle cx="700" cy="170" r="8" fill="#c2410c"/>
+      <text x="655" y="178" font-size="22" font-weight="800" fill="#c2410c" text-anchor="end">전류 ⊙ 화면에서 나옴</text>
+      <line data-step="1" x1="700" y1="136" x2="700" y2="28" stroke="#f08c00" stroke-width="10" marker-end="url(#s7-fr)"/>
+      <text data-step="1" x="640" y="40" font-size="26" font-weight="900" fill="#f08c00" text-anchor="end">힘</text>
+      <text x="1400" y="315" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 자석 사이 자기장을 화살표 몇 개로 나타냈다</text>
+    </svg>
+  </div>
+  <p data-step="1">자기장 속에서 전류가 흐르는 도선은 <b class="blank" data-n="8" data-step="1">자기력</b>을 받는다.</p>
+  <p data-step="2">힘의 방향은 전류 방향과 자기장 방향에 모두 <b class="blank" data-n="9" data-step="2">수직</b>이다. 전류나 자기장 중 하나를 반대로 하면 힘도 반대(아래쪽)가 된다.</p>
+  <p class="small" data-step="2">전류가 셀수록, 자기장이 셀수록 힘이 커진다.</p>
+  <aside class="script">
+    <p>전류가 자기장을 만든다면, 자석의 자기장도 전류에 힘을 줄 수 있겠죠.</p>
+    <p data-at="1">빈칸 8번, 자기력. 이 그림에서는 도선이 위로 밀려요.</p>
+    <p data-at="2">빈칸 9번, 수직. 힘은 전류와도, 자기장과도 수직입니다. 전류를 반대로 흘리면 아래로 밀립니다. 이 힘이 전동기와 스피커를 움직여요.</p>
+  </aside>
+</section>
+
+<!-- 8 전동기 -->
+<section class="slide" id="s-motor" data-title="전동기" data-part="② 자기장 속 전류가 받는 힘">
+  <p class="kicker">② 돌리다</p>
+  <h2>코일 양쪽이 반대로 힘을 받아 회전한다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="자석 사이 코일을 옆에서 본 모습. 왼쪽 변은 전류가 화면에서 나와 위로, 오른쪽 변은 전류가 화면으로 들어가 아래로 힘을 받아 코일이 시계 방향으로 돈다">
+      <defs><marker id="s8-fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f08c00"/></marker><marker id="s8-rt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2f9e44"/></marker></defs>
+      <rect x="200" y="40" width="140" height="250" rx="10" fill="#e03131"/><text x="270" y="185" font-size="50" font-weight="900" fill="#fff" text-anchor="middle">N</text>
+      <rect x="860" y="40" width="140" height="250" rx="10" fill="#1971c2"/><text x="930" y="185" font-size="50" font-weight="900" fill="#fff" text-anchor="middle">S</text>
+      <line x1="460" y1="170" x2="740" y2="170" stroke="#c2410c" stroke-width="6"/>
+      <circle cx="600" cy="170" r="10" fill="#495057"/>
+      <circle cx="460" cy="170" r="24" fill="#fff" stroke="#c2410c" stroke-width="5"/><circle cx="460" cy="170" r="7" fill="#c2410c"/>
+      <circle cx="740" cy="170" r="24" fill="#fff" stroke="#c2410c" stroke-width="5"/><g stroke="#c2410c" stroke-width="5"><line x1="726" y1="156" x2="754" y2="184"/><line x1="754" y1="156" x2="726" y2="184"/></g>
+      <g data-step="1"><line x1="460" y1="140" x2="460" y2="50" stroke="#f08c00" stroke-width="9" marker-end="url(#s8-fr)"/><line x1="740" y1="200" x2="740" y2="290" stroke="#f08c00" stroke-width="9" marker-end="url(#s8-fr)"/></g>
+      <path data-step="2" d="M520 95 A110 110 0 0 1 690 100" fill="none" stroke="#2f9e44" stroke-width="6" marker-end="url(#s8-rt)"/>
+      <g font-size="22" fill="#161b28"><text x="1040" y="90" font-weight="900">옆에서 본 코일</text><text x="1040" y="130">⊙ 왼쪽 변: 전류 나옴 → 위로</text><text x="1040" y="165">⊗ 오른쪽 변: 전류 들어감 → 아래로</text>
+        <text x="1040" y="215" data-step="2" font-weight="800" fill="#2f9e44">→ 축을 중심으로 회전</text><text x="1040" y="255" data-step="2">반 바퀴마다 정류자가</text><text x="1040" y="285" data-step="2">전류 방향을 바꿔 계속 돈다</text></g>
+    </svg>
+  </div>
+  <p data-step="2">자기장 속 코일이 받는 힘으로 회전하는 장치 = <b class="blank" data-n="10" data-step="2">전동기</b></p>
+  <p data-step="3">에너지 전환: 전기 에너지 → <b class="blank" data-n="11" data-step="3">운동 에너지</b> (선풍기, 전기 자동차, 세탁기)</p>
+  <aside class="script">
+    <p>자석 사이에 사각형 코일을 넣고 옆에서 본 그림입니다. 왼쪽 변은 전류가 나오고 오른쪽 변은 들어가요.</p>
+    <p data-at="1">앞 장면과 같은 배치이니 왼쪽 변은 위로, 오른쪽 변은 아래로 힘을 받습니다.</p>
+    <p data-at="2">빈칸 10번, 전동기. 두 힘이 코일을 돌리고, 정류자가 반 바퀴마다 전류 방향을 바꿔 한 방향으로 계속 돌게 합니다.</p>
+    <p data-at="3">빈칸 11번, 운동 에너지. 전기를 넣어 움직임을 얻습니다. 반대로 움직임에서 전기를 얻는 발전기는 다음 시간에 배워요.</p>
+  </aside>
+</section>
+
+<!-- 9 스피커 -->
+<section class="slide" id="s-speaker" data-title="스피커" data-part="② 자기장 속 전류가 받는 힘">
+  <p class="kicker">② 떨게 하다</p>
+  <h2>전기 신호가 바뀌면 코일이 받는 힘도 바뀐다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="스피커 단면: 뒤쪽 영구 자석, 자석 가운데에 끼워진 코일, 코일에 붙은 원뿔 모양 진동판이 앞뒤로 떨려 소리를 낸다">
+      <rect x="180" y="100" width="120" height="140" rx="6" fill="#868e96"/><rect x="300" y="146" width="80" height="48" fill="#495057"/>
+      <text x="240" y="275" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">영구 자석</text>
+      <polygon points="390,130 640,30 650,30 650,310 640,310 390,210" fill="#e9ecef" stroke="#495057" stroke-width="4"/>
+      <g fill="#c2410c"><rect x="340" y="124" width="56" height="18" rx="4"/><rect x="340" y="198" width="56" height="18" rx="4"/></g>
+      <text x="368" y="110" font-size="22" font-weight="800" fill="#c2410c" text-anchor="middle">코일</text>
+      <text x="560" y="175" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">진동판</text>
+      <g data-step="2" stroke="#2f9e44" stroke-width="6"><line x1="690" y1="170" x2="790" y2="170"/><polygon points="680,170 700,158 700,182" fill="#2f9e44"/><polygon points="800,170 780,158 780,182" fill="#2f9e44"/></g>
+      <g data-step="2" fill="none" stroke="#adb5bd" stroke-width="5"><path d="M840 110 Q870 170 840 230"/><path d="M880 85 Q920 170 880 255"/><path d="M920 60 Q970 170 920 280"/></g>
+      <g font-size="22" fill="#161b28"><text x="1010" y="80" font-weight="900">전기 신호(세기·방향이 바뀌는 전류)</text><text x="1010" y="120" data-step="1">→ 코일이 받는 힘의 세기·방향이 바뀜</text><text x="1010" y="160" data-step="2">→ 진동판이 앞뒤로 떨림</text><text x="1010" y="200" data-step="2">→ 공기가 떨려 소리</text></g>
+      <text x="1400" y="310" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 단면을 단순하게 그렸다 (실제 자석은 코일을 둘러싼 고리 모양)</text>
+    </svg>
+  </div>
+  <p data-step="1">자석의 자기장 속에서 전류가 흐르는 <b class="blank" data-n="12" data-step="1">코일</b>이 힘을 받는다. 전류가 바뀌면 힘도 바뀐다.</p>
+  <p data-step="2">코일에 붙은 <b class="blank" data-n="13" data-step="2">진동판</b>이 앞뒤로 떨려 공기를 흔들고 소리가 난다 (전기 에너지 → 소리 에너지).</p>
+  <aside class="script">
+    <p>스피커를 반으로 자른 모습입니다. 자석, 코일, 진동판 세 부분을 짚어 줍니다.</p>
+    <p data-at="1">빈칸 12번, 코일. 음악 신호는 세기와 방향이 계속 바뀌는 전류예요. 그래서 코일이 받는 힘도 앞뒤로 바뀝니다.</p>
+    <p data-at="2">빈칸 13번, 진동판. 코일과 함께 진동판이 떨려 소리가 납니다. 전동기와 같은 힘을 회전 대신 진동으로 쓰는 셈이에요.</p>
+  </aside>
+</section>
+
+<!-- 10 에너지 전환과 설계 -->
+<section class="slide soft" id="s-design" data-title="에너지 전환과 설계" data-part="② 자기장 속 전류가 받는 힘">
+  <p class="kicker">② 비교하고 설계하기</p>
+  <h2>무엇을 넣고 무엇을 얻을까</h2>
+  <table class="gtab">
+    <tr><th>장치</th><th>에너지 전환</th><th>원리</th></tr>
+    <tr><td>전동기</td><td>전기 → 운동(회전)</td><td>자기장 속 전류가 받는 힘</td></tr>
+    <tr><td>스피커</td><td>전기 → 소리(진동)</td><td>자기장 속 전류가 받는 힘</td></tr>
+    <tr data-step="1"><td>발전기 (다음 시간)</td><td>운동 → 전기</td><td>전자기 유도</td></tr>
+  </table>
+  <div class="card blue mt" data-step="2">
+    <h3>더 세게 돌리거나 크게 울리려면</h3>
+    <p>코일에 흐르는 전류를 늘린다 · 코일을 감은 수를 늘린다 · 더 센 자석을 쓴다</p>
+  </div>
+  <aside class="script">
+    <p>전동기와 스피커는 같은 원리를 씁니다.</p>
+    <p data-at="1">발전기는 방향이 반대입니다. 전동기와 발전기의 에너지 전환을 거꾸로 외우는 학생이 많으니 ‘전동기는 전기를 먹고 움직인다’로 기억하게 하세요.</p>
+    <p data-at="2">설계 질문: 장난감 전동기를 더 빠르게 돌리려면? 세 가지 방법이 모두 코일이 받는 힘을 키웁니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="확인" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>옳은 문장에 손을 드세요</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="opts">
+        <div class="opt">1. 직선 전류의 자기장 방향은 전류의 방향과 같다</div>
+        <div class="opt">2. 도선에서 멀어질수록 직선 전류의 자기장은 약해진다</div>
+        <div class="opt">3. 전동기는 운동 에너지를 전기 에너지로 바꾼다</div>
+        <div class="opt">4. 스피커는 자기장 속 코일이 받는 힘으로 진동판을 떨게 한다</div>
+      </div>
+    </div>
+    <div class="card yel" data-step="1">
+      <h3>답: 2, 4</h3>
+      <p>1 → 자기장은 도선을 둘러싸는 방향이다.</p>
+      <p>3 → 전동기는 전기 에너지를 운동 에너지로 바꾼다(반대는 발전기).</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>네 문장을 차례로 읽고 옳다고 생각하면 손을 들게 합니다.</p>
+    <p data-at="1">2와 4가 옳습니다. 1과 3은 오늘 짚은 오개념이에요.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">전류가 흐르는 도선 주위에는 자기장이 생기고, 방향은 오른손 법칙으로 정한다.</li>
+    <li data-k="2">직선 전류의 자기장은 전류에 비례하고 거리에 반비례한다 (B ∝ I/r).</li>
+    <li data-k="3">솔레노이드 내부에는 균일한 자기장이 생기고, 바깥은 막대자석과 비슷하다.</li>
+    <li data-k="4">자기장 속 전류가 받는 힘으로 전동기는 회전하고(전기→운동), 스피커는 진동판을 떨게 한다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 직선 도선의 전류를 2배로 하고, 도선에서 2배 먼 곳에서 자기장을 재면 세기는 처음의 몇 배?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">1/2배</div>
+        <div class="opt right" data-step="1">1배 (같다)</div>
+        <div class="opt wrong" data-step="1">4배</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 장난감 전동기를 더 빨리 돌게 하는 방법이 아닌 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 전지를 하나 더 직렬로 연결해 전류를 늘린다</div>
+        <div class="opt wrong" data-step="2">㉡ 더 센 자석으로 바꾼다</div>
+        <div class="opt right" data-step="2">㉢ 자석을 떼어 내고 코일만 남긴다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 같다. 전류 2배로 2배, 거리 2배로 1/2배가 되어 2 × 1/2 = 1입니다.</p>
+    <p data-at="2">2번은 ㉢. 자석이 없으면 자기장이 없어 코일이 힘을 받지 못합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="생각해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">생각해 보기</p>
+  <h2>교실 활동 · 다음 시간</h2>
+  <div class="cols">
+    <div class="card"><h3>종이컵 스피커 설계</h3><p>종이컵, 에나멜선 코일, 네오디뮴 자석으로 스피커를 만든다면 각각 스피커의 어느 부분 역할을 할지, 소리를 크게 하려면 무엇을 바꿀지 모둠별로 설계해 보세요.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 전자기 유도</h3><p>거꾸로, 자석을 움직여서 전류를 만들 수 있을까요? 발전기와 무선 충전의 원리를 찾아봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>종이컵은 진동판, 에나멜선 코일은 코일, 네오디뮴 자석은 영구 자석 역할입니다. 감은 수를 늘리거나 센 자석을 쓰면 소리가 커져요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

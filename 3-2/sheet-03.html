@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 특수 상대성 이론 (물리학 Ⅲ-2 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-03.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<style>/* 이 학습지는 내용이 많아 A4 한 장에 맞게 줄 간격을 조금 줄인다 */ p, li { line-height: 1.74; } td, th { padding: 3px 8px; line-height: 1.5; } h2 { margin: 9px 0 4px; } .write { height: 46px; }</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">물리학 · Ⅲ-2 물질의 이해 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 특수 상대성 이론</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 두 가지 원리</h2>
+  <ul>
+    <li>정지해 있거나 등속도 운동을 하는, 관성 법칙이 성립하는 기준 → <b class="blank" data-n="1">관성계</b> (관성 좌표계)</li>
+    <li>모든 관성계에서 물리 법칙은 같다 → <b class="blank" data-n="2">상대성 원리</b> · 정지와 등속도 운동은 구별할 수 없다</li>
+    <li>300 km/h 기차에서 앞으로 100 km/h로 던진 공 → 밖의 S가 재면 <b class="blank" data-n="3">400 km/h</b></li>
+    <li>빛의 속력 c는 관찰자·광원의 운동과 관계없이 항상 같다(300 km/h + c 아님) → <b class="blank" data-n="4">광속 불변 원리</b> · c ≈ 3 × 10⁸ m/s</li>
+  </ul>
+
+  <h2>② 시간 팽창과 길이 수축</h2>
+  <ul>
+    <li>빛 시계: 기차 안 S'에게 빛은 같은 자리에서 출발·도착 → <b class="blank" data-n="5">고유 시간</b> Δt<sub>고유</sub> = 2L'/c</li>
+    <li>밖의 S에게 빛은 비스듬히 더 긴 2L, 속력은 그대로 c → Δt = 2L/c &gt; Δt<sub>고유</sub></li>
+    <li>정지한 관찰자가 보면 운동하는 쪽의 시간이 <b class="blank" data-n="6">느리게</b> 간다 → <b class="blank" data-n="7">시간 팽창</b></li>
+    <li>서로 상대적 · 착각이나 고장이 아님 · 속력이 <b class="blank" data-n="8">빛의 속력</b>에 가까울수록 효과가 크다 (0.8c에서 약 1.7배)</li>
+    <li>정지한 물체를 잰 길이 → <b class="blank" data-n="9">고유 길이</b> · 움직이는 물체는 <b class="blank" data-n="10">운동 방향</b>으로만 짧게 측정 → <b class="blank" data-n="11">길이 수축</b></li>
+  </ul>
+
+  <h2>③ 자연과 사회 속 상대성</h2>
+  <ul>
+    <li>뮤온(고유 수명 약 2.2 μs): 지표에서 보면 시간 팽창, 뮤온이 보면 대기 두께의 길이 수축 → 지표 도달 = 특수 상대성 이론의 <b class="blank" data-n="12">증거</b></li>
+    <li>빠르게 도는 위성의 시계는 천천히 감 → 보정하지 않으면 위치 오차가 쌓이는 <b class="blank" data-n="13">GPS</b></li>
+    <li>1983년부터 빛의 속력을 <b class="blank" data-n="14">상수</b>로 정의 → 1 m = 빛이 진공에서 1/299 792 458 초 동안 가는 거리 · E = mc²</li>
+  </ul>
+
+  <h2>문제로 확인하기 <span style="font-weight:400">(정지한 A에 대해 B가 탄 우주선이 0.8c로 날아간다.)</span></h2>
+  <div class="q">
+    <p>1. A가 우주선 쪽으로 쏜 빛의 속력을 B가 재면? <span class="ans">→ ㉠</span> &nbsp; ㉠ c &nbsp; ㉡ 1.8c &nbsp; ㉢ 0.2c</p>
+    <p>2. A가 잰 우주선의 길이는 B가 잰 길이보다? <span class="ans">→ ㉠</span> &nbsp; ㉠ 짧다 &nbsp; ㉡ 같다 &nbsp; ㉢ 길다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>빛 시계에서 밖의 관찰자가 잰 시간이 더 긴 까닭을 ‘광속 불변’을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 물리학 Ⅲ-2 03 특수 상대성 이론</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

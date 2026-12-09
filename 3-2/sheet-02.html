@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 에너지띠와 반도체 (물리학 Ⅲ-2 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-02.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<style>/* 이 학습지는 내용이 많아 A4 한 장에 맞게 줄 간격을 조금 줄인다 */ p, li { line-height: 1.74; } td, th { padding: 3px 8px; line-height: 1.5; } h2 { margin: 9px 0 4px; } .write { height: 46px; }</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">물리학 · Ⅲ-2 물질의 이해 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 에너지띠와 반도체</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 고체의 에너지띠</h2>
+  <ul>
+    <li>원자 1개: 띄엄띄엄한 준위 → 원자가 수없이 많은 고체: 준위가 촘촘히 모여 <b class="blank" data-n="1">에너지띠</b> · 띠 사이에는 전자가 있을 수 없다</li>
+    <li>전자가 완전히 채워진 띠 중 맨 위의 띠 → <b class="blank" data-n="2">원자가 띠</b> · 그 바로 위의 띠 → <b class="blank" data-n="3">전도띠</b></li>
+    <li>두 띠 사이, 전자가 있을 수 없는 에너지 구간 → <b class="blank" data-n="4">띠 간격</b> (띠틈)</li>
+    <li>띠 간격 이상의 에너지(열·빛)를 흡수한 전자는 전도띠로 올라가 자유롭게 이동 · 남은 빈자리 → <b class="blank" data-n="5">양공</b> ((+)전하처럼 움직임)</li>
+  </ul>
+
+  <h2>② 도체와 반도체</h2>
+  <table>
+    <tr><th style="width:18%">구분</th><th>도체 (구리)</th><th>반도체 (규소)</th><th>부도체 (다이아몬드)</th></tr>
+    <tr><td>에너지띠</td><td>띠가 일부만 참(또는 겹침)</td><td>띠 간격 작음 (약 1.1 eV)</td><td>띠 간격 큼 (약 5.5 eV)</td></tr>
+  </table>
+  <ul>
+    <li>띠 간격이 커서 전자가 전도띠로 거의 못 올라감 → <b class="blank" data-n="6">부도체</b> · 띠 간격이 작아 일부 전자가 올라감 → <b class="blank" data-n="7">반도체</b> (섞은 물질 아님)</li>
+    <li>순수한 반도체에 불순물을 조금 넣어 전도성 조절 → <b class="blank" data-n="8">도핑</b></li>
+    <li>n형: 인(P, 원자가 전자 5개) → 남는 <b class="blank" data-n="9">전자</b>가 주로 전류를 나름 · p형: 붕소(B, 3개) → 양공이 주로 나름</li>
+    <li>p형·n형 반도체 전체는 전기적으로 <b class="blank" data-n="10">중성</b></li>
+  </ul>
+
+  <h2>③ 반도체 소자</h2>
+  <ul>
+    <li>p-n 접합 다이오드: p형에 (+)극, n형에 (−)극 → 전류가 잘 흐르는 <b class="blank" data-n="11">순방향</b> · 반대는 역방향(거의 안 흐름)</li>
+    <li>한쪽 방향으로만 전류를 흐르게 하는 작용 → <b class="blank" data-n="12">정류 작용</b> (교류 → 직류)</li>
+    <li>전자가 양공과 만나며 띠 간격만큼의 빛 방출 → <b class="blank" data-n="13">발광 다이오드</b>(LED) · 빛을 받아 전자와 양공이 생겨 전류 → <b class="blank" data-n="14">태양 전지</b></li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 순수한 규소에 넣어 p형 반도체를 만드는 원소는? <span class="ans">→ ㉡</span> &nbsp; ㉠ 인(P) &nbsp; ㉡ 붕소(B) &nbsp; ㉢ 저마늄(Ge)</p>
+    <p>2. 다이오드에 전류가 잘 흐르게 연결한 것은? <span class="ans">→ ㉠</span> &nbsp; ㉠ p형에 (+)극 &nbsp; ㉡ p형에 (−)극 &nbsp; ㉢ 어느 쪽이든 같다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>반도체의 전기 전도도가 도체와 부도체 사이인 까닭을 ‘띠 간격’을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 물리학 Ⅲ-2 02 에너지띠와 반도체</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>
